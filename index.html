@@ -2978,7 +2978,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       if (!AC) return;
       actx = actx || new AC();
       if (actx.state === 'suspended') actx.resume();
-      var dur = soft ? 0.3 : 0.5, sr = actx.sampleRate, n = Math.floor(sr * dur);
+      var dur = soft ? 0.32 : 0.45, sr = actx.sampleRate, n = Math.floor(sr * dur);
       var buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0), lp = 0, lp2 = 0;
       for (var i = 0; i < n; i++) {
         var t = i / n;
@@ -2989,13 +2989,15 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
         d[i] = (lp2 * 0.9 + w * 0.18) * env;
       }
       var src = actx.createBufferSource(); src.buffer = buf;
-      var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = soft ? 900 : 1500; bp.Q.value = 0.9;
-      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 260;
-      var lp3 = actx.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = soft ? 2600 : 3600;
-      var g = actx.createGain(); g.gain.value = soft ? 0.045 : 0.075;
-      g.gain.setValueAtTime(g.gain.value, actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0008, actx.currentTime + dur);
-      src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(actx.destination);
+      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = soft ? 240 : 300;
+      var lp3 = actx.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = soft ? 2800 : 3400;
+      var peak = soft ? 0.3 : 0.45, hold = soft ? 0.14 : 0.22, t0 = actx.currentTime;
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.02);
+      g.gain.setValueAtTime(peak, t0 + hold);
+      g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+      src.connect(hp); hp.connect(lp3); lp3.connect(g); g.connect(actx.destination);
       src.start();
     } catch (e) { /* silent if audio is unavailable */ }
   }
