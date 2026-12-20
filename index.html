@@ -1599,6 +1599,33 @@ body.in-reader .nav{display:none}
 .inst-step b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;
   background:rgba(198,161,91,.2);color:var(--gold-3);margin-top:4px}
 .inst-note{font-size:11px;line-height:1.85;color:var(--muted);margin-top:10px}
+
+/* ---- radio picker ---- */
+.rd-pick{display:flex;gap:8px;align-items:center;margin:12px 0 2px;width:100%}
+.rd-pick select{flex:1;min-width:0;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;padding:0 10px}
+.rd-nav{display:flex;gap:6px;flex:none}
+.rd-nav button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--gold-2);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+/* ---- حفظ بالتكرار ---- */
+.hz-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hz-two .tz-row{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.hz-two .tz-row>span{font-size:11px;color:var(--muted)}
+.hz-btns{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0 2px}
+.hz-btns .btn-gold{margin:0;width:100%}
+.hz-stop{padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13px}
+.hz-list{margin:10px 18px 130px}
+.hz-bas{text-align:center;color:var(--gold-2);font-size:15px;margin:6px 0 12px;line-height:2}
+.hz-ayah{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;margin-bottom:6px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.hz-ayah .hz-t{flex:1;font-size:17px;line-height:2.05;color:var(--ink)}
+.hz-ayah .hz-n{flex:none;font-size:11px;color:var(--gold-2);border:1px solid rgba(198,161,91,.35);border-radius:999px;padding:2px 7px;margin-top:7px}
+.hz-ayah.on{background:rgba(198,161,91,.14);border-color:rgba(198,161,91,.45)}
+.hz-ayah.dim{opacity:.4}
+.hz-bar{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;display:flex;align-items:center;gap:7px;padding:9px 11px;background:var(--panel);border-top:1px solid var(--line);z-index:60}
+.hz-bar[hidden]{display:none}
+.hz-bar .hzb-t{flex:1;min-width:0}
+.hz-bar .hzb-t b{display:block;font-size:12.5px;color:var(--ink);font-weight:700}
+.hz-bar .hzb-t i{display:block;font-size:10.5px;color:var(--muted);font-style:normal;margin-top:2px}
+.hz-bar button{flex:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--gold-2);font-size:13px;display:flex;align-items:center;justify-content:center}
+.hz-bar button.hzb-sp{width:auto;padding:0 10px;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -2149,7 +2176,8 @@ body.in-reader .nav{display:none}
       <button class="row-item as-btn" onclick="go('settings')"><span>الإعدادات — المدينة والحساب</span><span class="rt" id="moreCity">الإسكندرية</span></button>
       <button class="row-item as-btn" onclick="go('sources')"><span>المصادر والنسخ</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('adhan')"><span>صوت الأذان وتجربته</span><span class="rt">‹</span></button>
-      <button class="row-item as-btn" type="button" onclick="go('radio')"><span>إذاعة القرآن الكريم من القاهرة</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('radio')"><span>إذاعة القرآن الكريم — اختار القارئ</span><span class="rt">‹</span></button>
+       <button class="row-item as-btn" type="button" onclick="go('hifz')"><span>حفظ بالتكرار — تكرار الآية والمقطع</span><span class="rt">‹</span></button>
     </div>
     <button class="stats-card" onclick="go('stats')">
       <div class="sc-top"><span>طاب يومك</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><path d="M12 8v6M9 11h6"/></svg></div>
@@ -2391,7 +2419,8 @@ body.in-reader .nav{display:none}
     <label class="tz-row" style="margin:6px 18px 0"><span>السورة</span>
       <select id="tmSurah" onchange="window.tmSurahPick && window.tmSurahPick(this.value)"></select>
     </label>
-    <button class="st-open" style="margin:12px 18px 14px" onclick="go('voice')">سمّع بصوتك 🎙</button>
+    <button class="st-open" style="margin:12px 18px 8px" onclick="go('hifz')">حفظ بالتكرار 🔊</button>
+    <button class="st-open" style="margin:0 18px 14px" onclick="go('voice')">سمّع بصوتك 🎙</button>
     <div class="tm-list" id="tmList"></div>
   </section>
 
@@ -2413,11 +2442,46 @@ body.in-reader .nav{display:none}
     <div class="block" id="statsBody"></div>
   </section>
 
+
+  <!-- ===================== HIFZ (memorise by repetition) ===================== -->
+  <section class="screen" id="s-hifz">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">حفظ بالتكرار</div><div class="page-sub">كل آية تتكرر، وبعدين المقطع كله يتكرر — اسمع وردّد</div></div>
+    </div>
+    <div class="block hz-set">
+      <label class="tz-row"><span>السورة</span><select id="hzSurah"></select></label>
+      <label class="tz-row"><span>القارئ</span><select id="hzRec"></select></label>
+      <div class="hz-two">
+        <label class="tz-row"><span>تكرار كل آية</span><select id="hzRepA"></select></label>
+        <label class="tz-row"><span>تكرار المقطع</span><select id="hzRepS"></select></label>
+      </div>
+      <div class="hz-two">
+        <label class="tz-row"><span>من آية</span><select id="hzFrom"></select></label>
+        <label class="tz-row"><span>إلى آية</span><select id="hzTo"></select></label>
+      </div>
+      <div class="hz-btns">
+        <button class="btn-gold" type="button" id="hzStart">إبدأ</button>
+        <button class="hz-stop" type="button" id="hzStop">وقّف</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">التكرار بيشتغل آية بآية من أول «من آية» لآخر «إلى آية»، وبعد ما المقطع يخلص بيرجع من الأول لحد ما دورات المقطع تخلص. دوس على أي آية عشان تبدأ منها.</p>
+    </div>
+    <div class="hz-list" id="hzList"></div>
+    <div class="hz-bar" id="hzBar" hidden>
+      <button type="button" id="hzBarPrev" aria-label="الآية اللي فاتت">‹</button>
+      <button type="button" id="hzBarPlay" aria-label="وقّف مؤقت"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="hzBarPlayIcon" d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg></button>
+      <button type="button" id="hzBarNext" aria-label="الآية اللي بعدها">›</button>
+      <span class="hzb-t"><b id="hzBarSurah">—</b><i id="hzBarRep">—</i></span>
+      <button type="button" class="hzb-sp" id="hzBarSpeed" aria-label="سرعة التلاوة">×١</button>
+      <button type="button" id="hzBarClose" aria-label="إغلاق">✕</button>
+    </div>
+  </section>
+
   <!-- ===================== RADIO ===================== -->
   <section class="screen" id="s-radio">
     <div class="page-head">
       <button class="icon-btn" onclick="go('home')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">إذاعة القرآن الكريم</div><div class="page-sub">من القاهرة · بث مباشر</div></div>
+      <div><div class="page-title">إذاعة القرآن الكريم</div><div class="page-sub">اختار القارئ من القائمة · بث مباشر</div></div>
     </div>
 
     <div class="rd-hero" id="rdHero">
@@ -2441,9 +2505,16 @@ body.in-reader .nav{display:none}
           </g>
         </svg>
       </div>
-      <div class="rd-name">إذاعة القرآن الكريم من القاهرة</div>
-      <div class="rd-sub">بث مباشر على مدار الساعة</div>
+      <div class="rd-name" id="rdName">إذاعة القرآن الكريم من القاهرة</div>
+      <div class="rd-sub" id="rdSub">بث مباشر على مدار الساعة</div>
       <div class="rd-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="rd-pick">
+        <select id="rdPick" aria-label="اختار الإذاعة أو القارئ"></select>
+        <div class="rd-nav">
+          <button type="button" id="rdPrev" aria-label="الإذاعة السابقة">‹</button>
+          <button type="button" id="rdNext" aria-label="الإذاعة اللي بعدها">›</button>
+        </div>
+      </div>
       <button type="button" class="rd-play" id="rdPlay" aria-label="تشغيل الإذاعة">
         <svg class="rd-i-play" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2v13.6L19.5 12z"/></svg>
         <svg class="rd-i-stop" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.4"/></svg>
@@ -2453,7 +2524,7 @@ body.in-reader .nav{display:none}
 
     <div class="block">
       <h3>عن البث</h3>
-      <p>بث حي لإذاعة القرآن الكريم من القاهرة، بيشتغل على مدار الساعة. محتاج إنترنت، ولو الشبكة ضعيفة البث بيتهزّ.</p>
+      <p>اختار القارئ اللي تحبه من القائمة، وهيشغّل لك إذاعته المرتّلة على مدار الساعة. أول اختيار في القائمة «إذاعة القرآن الكريم من القاهرة». محتاج إنترنت، ولو الشبكة ضعيفة البث بيتهزّ.</p>
       <button class="row-item as-btn" onclick="go('sources')"><span>مصدر البث والنسخ</span><span class="rt">‹</span></button>
     </div>
     <div class="note">لو البث وقف لوحده، دوس تشغيل تاني. الصوت بيتوقف لوحده لما يبدأ الأذان.</div>
@@ -2461,7 +2532,7 @@ body.in-reader .nav{display:none}
 
   <div class="rd-mini" id="rdMini" hidden>
     <span class="rdm-dot" aria-hidden="true"></span>
-    <span class="rdm-t"><b>إذاعة القرآن الكريم</b><i>بث مباشر من القاهرة</i></span>
+    <span class="rdm-t" id="rdmT"><b>إذاعة القرآن الكريم</b><i>بث مباشر من القاهرة</i></span>
     <button type="button" class="rdm-stop" id="rdMiniStop">إيقاف</button>
   </div>
 
@@ -3679,6 +3750,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       ['الأذكار والأدعية', '«حصن المسلم من أذكار الكتاب والسنة» — سعيد بن علي بن وهف القحطاني، من النسخة الرقمية المنشورة على hisnmuslim.com.', 'https://hisnmuslim.com'],
       ['الصوت', 'تلاوات آية بآية من everyayah.com — ملفات mp3 لكل آية، وبتتحمّل من الإنترنت وقت التشغيل.', 'https://everyayah.com'],
       ['صوت العصافير في الشاشة الأولى', 'تسجيل غناء كناري من ويكيميديا كومنز، مقطوع ١٠ ثواني ومحوّل إلى MP3 أحادي القناة.', 'https://commons.wikimedia.org/wiki/File:Canari_hartz_2.ogg'],
+      ['إذاعات القرآن (اختيار القارئ)', 'قائمة الإذاعات المرتّلة من mp3quran.net (واجهة radios v3)، والبث بيتحمّل من سيرفراتهم وقت التشغيل.', 'https://mp3quran.net'],
       ['إذاعة القرآن الكريم من القاهرة', 'البث المباشر بيتبعت من استضافة RadioJar، والتطبيق بيوصّل عليه مباشرة. البث مش ملف عندنا، ومحتاج إنترنت.', 'https://stream.radiojar.com/8s5u5tpdtwzuv'],
       ['حجم الملف', 'كل النصوص (القرآن والأذكار والتفسير) محفوظة جوه الملف مضغوطة، وبتتفك على الجهاز لحظة الفتح. مفيش أي حاجة بتتحمّل من الإنترنت غير الصوت.', ''],
       ['مواقيت الصلاة', 'حساب فلكي على الجهاز: زوايا الفجر والعشاء حسب طريقة الحساب المختارة، والعصر حسب المذهب المختار، والتوقيت الزمني للمدينة المختارة بما فيه التوقيت الصيفي.', ''],
@@ -3836,7 +3908,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -3862,6 +3934,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'kids') renderKids();
     if (name !== 'kid') kidStop();
     if (name === 'radio') radioInit();
+    if (name === 'hifz') { try { window.HZ && window.HZ.init(); } catch (e) { } }
+    else { try { if (window.HZ && window.HZ.isOn()) window.HZ.stop(); } catch (e) { } }
     if (name === 'voice') vcInit();
     else if (vcOn || vcPending) vcStop();
     if (name === 'reader') { var pg = document.getElementById('pager'); if (pg && !pg.children.length) openMushaf(curPage || 1); }
@@ -4011,14 +4085,65 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     rdPlay();
   }
   function radioInit() {
+    RD.sel = rdSaved();
+    rdLoadList();
     rdPaint();
     if (RD.state === 'on') rdClock();
     else if (RD.state === 'idle') rdText('دوس تشغيل');
     var b = rdEl('rdPlay');
     if (b && !b.__wired) { b.__wired = 1; b.addEventListener('click', radioToggle); }
+    var pv = rdEl('rdPrev');
+    if (pv && !pv.__wired) { pv.__wired = 1; pv.addEventListener('click', function () { rdStep(-1); }); }
+    var nx = rdEl('rdNext');
+    if (nx && !nx.__wired) { nx.__wired = 1; nx.addEventListener('click', function () { rdStep(1); }); }
     var m = rdEl('rdMiniStop');
     if (m && !m.__wired) { m.__wired = 1; m.addEventListener('click', function () { radioPause(); toast('وقفنا الإذاعة'); }); }
   }
+
+  /* ---------------- اختيار الإذاعة / القارئ ---------------- */
+  var RD_CAIRO = ['https://stream.radiojar.com/8s5u5tpdtwzuv', 'https://n0a.radiojar.com/8s5u5tpdtwzuv',
+    'https://n0c.radiojar.com/8s5u5tpdtwzuv', 'https://n0e.radiojar.com/8s5u5tpdtwzuv'];
+  var RD_LIST = null;
+  function rdSaved() { try { return +localStorage.getItem('aqbel_radio_v1') || 0; } catch (e) { return 0; } }
+  function rdLoadList() {
+    if (RD_LIST) { rdFill(); return; }
+    fetch('./radios.json').then(function (r) { return r.json(); }).then(function (d) {
+      RD_LIST = (d && d.radios) || [];
+      rdFill();
+      if (RD.sel) rdChoose(RD.sel, true);
+    })['catch'](function () { });
+  }
+  function rdFill() {
+    var sel = rdEl('rdPick');
+    if (!sel || sel.__filled || !RD_LIST) return;
+    sel.__filled = 1;
+    sel.innerHTML = RD_LIST.map(function (x, i) {
+      return '<option value="' + i + '">' + x.name + '</option>';
+    }).join('');
+    sel.value = String(RD.sel || 0);
+    sel.addEventListener('change', function () { rdChoose(+this.value); });
+  }
+  function rdChoose(i, quiet) {
+    if (!RD_LIST || !RD_LIST[i]) return;
+    RD.sel = i;
+    var st = RD_LIST[i];
+    RD.urls = (i === 0) ? RD_CAIRO.slice() : [st.url];
+    RD.idx = 0;
+    var nm = rdEl('rdName'); if (nm) nm.textContent = st.name;
+    var sb = rdEl('rdSub'); if (sb) sb.textContent = (i === 0 ? 'بث مباشر من القاهرة' : 'بث مباشر · تلاوة مرتّلة');
+    var mt = rdEl('rdmT'); if (mt) mt.innerHTML = '<b>' + st.name + '</b><i>بث مباشر</i>';
+    var pk = rdEl('rdPick'); if (pk) pk.value = String(i);
+    try { localStorage.setItem('aqbel_radio_v1', String(i)); } catch (e) { }
+    var was = (RD.state === 'on' || RD.state === 'load');
+    rdClear();
+    rdSet('idle', 'دوس تشغيل');
+    if (was && !quiet) rdPlay();
+  }
+  function rdStep(d) {
+    if (!RD_LIST || !RD_LIST.length) return;
+    rdChoose((RD.sel + d + RD_LIST.length) % RD_LIST.length);
+  }
+  window.rdStep = rdStep;
   window.radioToggle = radioToggle;
   window.radioPause = radioPause;
   window.radioInit = radioInit;
@@ -5742,5 +5867,6 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
 <script src="stage2.js"></script>
 <script src="stories.js"></script>
 <script src="tajweed.js"></script>
+<script src="hifz.js"></script>
 </body>
 </html>
