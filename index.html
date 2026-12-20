@@ -1495,7 +1495,8 @@ body{background:var(--bg-deep);color:var(--ink)}
 @keyframes spMoon{0%{opacity:0;transform:translateX(-50%) scale(.92)}35%{opacity:.62}70%{opacity:.34}100%{opacity:0;transform:translateX(-50%) scale(1.04)}}
 @keyframes spShine{0%{opacity:0;transform:translateX(-70%)}24%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
 
-.ad-block h3{margin-bottom:7px}.ad-block{margin-bottom:13px}.ad-hint{font-size:12px;line-height:1.9;color:var(--body);margin:6px 0 11px}.ad-toggle{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;cursor:pointer}.ad-toggle input,.ad-voice input{accent-color:var(--gold-2);inline-size:17px;block-size:17px;flex:none}.ad-test{width:100%;margin:3px 0 0;color:var(--on-gold);background:var(--gold-2)}.ad-voice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line-2)}.ad-voice label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.5;min-height:25px}.ad-source{display:inline-block;margin-inline-end:7px;color:var(--gold-2);font-size:10px;line-height:1.7;text-underline-offset:2px}.ad-all-source{margin-top:8px}.follow{margin:0 18px 18px;display:flex;flex-direction:column;gap:8px}
+.ad-block h3{margin-bottom:7px}.ad-block{margin-bottom:13px}.ad-hint{font-size:12px;line-height:1.9;color:var(--body);margin:6px 0 11px}.ad-toggle{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;cursor:pointer}.ad-toggle input,.ad-voice input{accent-color:var(--gold-2);inline-size:17px;block-size:17px;flex:none}.ad-test{width:100%;margin:3px 0 0;color:var(--on-gold);background:var(--gold-2)}.ad-note{font-size:11px;line-height:1.5;opacity:.62;margin:2px 0 0 0}
+.ad-voice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line-2)}.ad-voice label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.5;min-height:25px}.ad-source{display:inline-block;margin-inline-end:7px;color:var(--gold-2);font-size:10px;line-height:1.7;text-underline-offset:2px}.ad-all-source{margin-top:8px}.follow{margin:0 18px 18px;display:flex;flex-direction:column;gap:8px}
 .follow-a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;
   background:var(--panel-2);border:1px solid var(--line);color:var(--gold-2);font-size:12.5px;font-weight:600;
   text-decoration:none;line-height:1.6}
@@ -2090,9 +2091,14 @@ body.in-reader .nav{display:none}
     <div class="block">
       <h3>الصوت</h3>
       <label class="ad-toggle"><input type="checkbox" id="soundToggle"><span>صوت الافتتاح والترحيب</span></label>
-      <p class="hint" style="margin:6px 0 12px">صوت الترحيب وصوت العصافير وقت ما تفتح التطبيق.</p>
-      <label class="ad-toggle"><input type="checkbox" id="ambToggle"><span>همس العصافير في الخلفية</span></label>
-      <p class="hint" style="margin:6px 0 0">صوت هادي جداً. بيتوقف لوحده جوه المصحف ووقت الأذان أو القرآن.</p>
+      <p class="hint" style="margin:6px 0 0">صوت الترحيب وقت ما تفتح التطبيق.</p>
+    </div>
+
+    <div class="block">
+      <h3>صوت العصافير</h3>
+      <p class="hint" style="margin:0 0 10px">همس عصافير هادي في الخلفية، مفعّل من الأول. بيتوقف لوحده جوه المصحف ووقت الأذان أو القرآن.</p>
+      <label class="ad-toggle"><input type="checkbox" id="ambToggle"><span>شغّل صوت العصافير في الخلفية</span></label>
+      <button type="button" class="mini-btn" id="ambSample" style="margin-top:10px">جرّبه ٦ ثواني</button>
     </div>
     <div class="block">
       <h3>الخلفية الزخرفية</h3>
@@ -2178,7 +2184,7 @@ body.in-reader .nav{display:none}
     <div class="note">أقبل — النسخة الثانية. المواقيت والقرآن والأذكار والتفسير كلها على جهازك من غير إنترنت. الصوت بس محتاج نت.</div>
     <p class="app-credit">© 2026 — Karam Eid Ai<br>جميع حقوق الملكية والنشر محفوظة<br>01094123335</p>
     <div class="follow">
-      <a class="follow-a" href="https://www.facebook.com/share/1Cu1WqHgxK/" target="_blank" rel="noopener noreferrer">
+      <a class="follow-a" href="https://www.facebook.com/profile.php?id=100011148364754" target="_blank" rel="noopener noreferrer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.5 1.6-1.5H16.7V5.1C16.4 5.1 15.5 5 14.4 5c-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.7v7z"/></svg>
         <span>صفحتي على فيسبوك</span>
       </a>
@@ -2198,7 +2204,7 @@ body.in-reader .nav{display:none}
     <div class="src-list" id="srcList"></div>
     <p class="app-credit">© 2026 — Karam Eid Ai<br>جميع حقوق الملكية والنشر محفوظة<br>01094123335</p>
     <div class="follow">
-      <a class="follow-a" href="https://www.facebook.com/share/1Cu1WqHgxK/" target="_blank" rel="noopener noreferrer">
+      <a class="follow-a" href="https://www.facebook.com/profile.php?id=100011148364754" target="_blank" rel="noopener noreferrer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.5 1.6-1.5H16.7V5.1C16.4 5.1 15.5 5 14.4 5c-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.7v7z"/></svg>
         <span>صفحتي على فيسبوك</span>
       </a>
@@ -2355,7 +2361,7 @@ body.in-reader .nav{display:none}
   <section class="screen" id="s-kids">
     <div class="page-head">
       <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">حكايات الأطفال</div><div class="page-sub">٢٢ حكاية قصيرة من القرآن والسنة الصحيحة</div></div>
+      <div><div class="page-title">حكايات الأطفال</div><div class="page-sub">٣٠ حكاية قصيرة من القرآن والسنة الصحيحة</div></div>
     </div>
     <div class="kd-grid" id="kdGrid"></div>
     <div class="note">كل حكاية مكتوبة بلغة سهلة للصغار، وفي آخرها القيمة اللي بتعلّمها، وتحت كل حكاية مصدرها. والرسومات مرسومة خصيصًا للتطبيق، مفيش صور من النت.</div>
@@ -3182,27 +3188,35 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       if (!AC) return;
       actx = actx || new AC();
       if (actx.state === 'suspended') actx.resume();
-      var dur = soft ? 0.32 : 0.45, sr = actx.sampleRate, n = Math.floor(sr * dur);
-      var buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0), lp = 0, lp2 = 0;
+      var dur = soft ? 0.26 : 0.34, sr = actx.sampleRate, n = Math.floor(sr * dur);
+      var buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0), lp = 0, lp2 = 0, lp3 = 0;
       for (var i = 0; i < n; i++) {
         var t = i / n;
-        var env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 1.6);
+        /* soft bell: slow enough attack that there is no click, long smooth tail */
+        var env = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.85)), 2.4);
+        /* slow wobble so the sheet slides instead of hitting */
+        var wob = 0.82 + 0.18 * Math.sin(t * 6.2832 * 3.2);
         var w = Math.random() * 2 - 1;
-        lp = lp * 0.62 + w * 0.38;
-        lp2 = lp2 * 0.9 + lp * 0.1;
-        d[i] = (lp2 * 0.9 + w * 0.18) * env;
+        lp = lp * 0.85 + w * 0.15;
+        lp2 = lp2 * 0.93 + lp * 0.07;
+        lp3 = lp3 * 0.70 + lp2 * 0.30;
+        d[i] = lp3 * env * wob;
       }
+      /* وحّدنا الذروة الأول عشان الصوت يبقى مسموع من غير ما يبقى حاد */
+      var mx = 0;
+      for (var k = 0; k < n; k++) { var av = Math.abs(d[k]); if (av > mx) mx = av; }
+      if (mx > 0) { var norm = 1 / mx; for (var k2 = 0; k2 < n; k2++) d[k2] *= norm; }
       var src = actx.createBufferSource(); src.buffer = buf;
-      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = soft ? 240 : 300;
-      var lp3 = actx.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = soft ? 2800 : 3400;
-      var peak = soft ? 0.3 : 0.45, hold = soft ? 0.14 : 0.22, t0 = actx.currentTime;
+      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90;
+      var lpF = actx.createBiquadFilter(); lpF.type = 'lowpass'; lpF.frequency.value = soft ? 1100 : 1500; lpF.Q.value = 0.4;
+      var peak = soft ? 0.13 : 0.18, t0 = actx.currentTime;
       var g = actx.createGain();
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.02);
-      g.gain.setValueAtTime(peak, t0 + hold);
-      g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
-      src.connect(hp); hp.connect(lp3); lp3.connect(g); g.connect(actx.destination);
-      src.start();
+      g.gain.linearRampToValueAtTime(peak, t0 + 0.06);
+      g.gain.linearRampToValueAtTime(peak * 0.55, t0 + dur * 0.55);
+      g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(hp); hp.connect(lpF); lpF.connect(g); g.connect(actx.destination);
+      src.start(t0); src.stop(t0 + dur + 0.02);
     } catch (e) { /* silent if audio is unavailable */ }
   }
   window.__rustle = rustle;
@@ -3241,7 +3255,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     var inc = pageEl(target);
     fitPage(inc.querySelector('.ms-text'));
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var dur = still ? 1 : (window.__flipDur || 620);
+    var dur = still ? 1 : (window.__flipDur || 700);
     var moving, under, from, to;
     if (dir > 0) {
       inc.style.zIndex = 1; curEl.style.zIndex = 2;
@@ -3258,17 +3272,17 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       : [{ opacity: 0.3, offset: 0 }, { opacity: 1, offset: 0.28 }, { opacity: 1, offset: 1 }];
     var a = moving.animate([
       { transform: 'rotateY(' + from + 'deg) translateZ(0px)', clipPath: FLIP_FLAT, opacity: opa[0].opacity, offset: 0 },
-      { transform: 'rotateY(' + mid + 'deg) translateZ(24px)', clipPath: FLIP_BEND, opacity: 1, offset: 0.5 },
+      { transform: 'rotateY(' + mid + 'deg) translateZ(18px)', clipPath: FLIP_BEND, opacity: 1, offset: 0.5 },
       { transform: 'rotateY(' + to + 'deg) translateZ(0px)', clipPath: FLIP_FLAT, opacity: opa[2].opacity, offset: 1 }
-    ], { duration: dur, easing: 'cubic-bezier(.36,.04,.24,1)', fill: 'both' });
+    ], { duration: dur, easing: 'cubic-bezier(.32,.42,.22,1)', fill: 'both' });
     moving.animate(opa, { duration: dur, easing: 'linear', fill: 'both' });
     var sh = moving.querySelector('.shade');
-    if (sh) sh.animate([{ opacity: 0 }, { opacity: .5, offset: .5 }, { opacity: .85 }], { duration: dur, easing: 'ease-in', fill: 'both' });
+    if (sh) sh.animate([{ opacity: 0 }, { opacity: .34, offset: .5 }, { opacity: .58 }], { duration: dur, easing: 'ease-in-out', fill: 'both' });
     var cl = moving.querySelector('.curl');
-    if (cl) cl.animate([{ opacity: 0, transform: 'translateX(-10%)' }, { opacity: .9, offset: .45, transform: 'translateX(0%)' }, { opacity: 0, transform: 'translateX(8%)' }], { duration: dur, easing: 'ease-in-out', fill: 'both' });
+    if (cl) cl.animate([{ opacity: 0, transform: 'translateX(-10%)' }, { opacity: .62, offset: .45, transform: 'translateX(0%)' }, { opacity: 0, transform: 'translateX(8%)' }], { duration: dur, easing: 'ease-in-out', fill: 'both' });
     var extras = [];
     var ish = under.querySelector('.shade');
-    if (ish) extras.push(ish.animate([{ opacity: dir > 0 ? .38 : .1 }, { opacity: 0 }], { duration: dur, easing: 'ease-out', fill: 'both' }));
+    if (ish) extras.push(ish.animate([{ opacity: dir > 0 ? .26 : .08 }, { opacity: 0 }], { duration: dur, easing: 'ease-out', fill: 'both' }));
     rustle(false);
     a.onfinish = function () {
       try { a.cancel(); } catch (e) { }
@@ -3658,7 +3672,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   /* ---------------- sources ---------------- */
   function renderSources() {
     var src = [
-      ['صفحة المطوّر', 'صفحة المطوّر على فيسبوك — التطبيق وأي جديد عليه بيظهر عليها الأول.', 'https://www.facebook.com/share/1Cu1WqHgxK/'],
+      ['صفحة المطوّر', 'صفحة المطوّر على فيسبوك — التطبيق وأي جديد عليه بيظهر عليها الأول.', 'https://www.facebook.com/profile.php?id=100011148364754'],
       ['صفحة صدقة جارية', 'صفحة صدقة جارية على فيسبوك.', 'https://www.facebook.com/share/1KR2L7J4QA/'],
       ['نص القرآن الكريم', 'الرسم العثماني من مشروع تنزيل (Tanzil.net)، الإصدار 1.1، مرخّص للاستخدام مع ذكر المصدر. تم فحصه آية بآية مقابل نص Quran.com (واجهة v4) للتأكد من العدد والرسم.', 'https://tanzil.net'],
       ['تفسير الشعراوي', '«خواطر الشعراوي حول القرآن الكريم» — الشيخ محمد متولي الشعراوي (١٣٢٩–١٤١٩هـ)، مطابع أخبار اليوم، ٢٠ جزءاً. النص الرقمي من الموسوعة القرآنية quranpedia.net، إصدار 2026-08-10، وأرقام الأجزاء والصفحات من الطبعة المذكورة. التغطية: ٦١ سورة (١–٦٠ و٦٦) و٤٨٧٤ آية، آية بآية؛ والآية اللي ملهاش نص موثّق بيظهر مكانها تنبيه صريح.', 'https://quranpedia.net'],
@@ -3685,7 +3699,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
 
   /* ---------------- Adhan, foreground only ---------------- */
   var AD = {ctx:null, buffers:{}, mode:'', voice:'', source:null, serial:0, last:0, sig:'', lastSave:0, hidden:false, message:'', deadline:null};
-  var AD_VOICES = [{"id": "makkah", "ar": "أذان الحرم المكي", "credit": "3omar Faruq · تسجيل أذان المغرب في الحرم المكي، ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram%2C_Mecca_-_25_Feb%2C_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/makkah.mp3"}, {"id": "medina", "ar": "أذان الحرم النبوي", "credit": "ejaz215 · تسجيل من المسجد النبوي", "source": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/medina.mp3"}, {"id": "fajr", "ar": "أذان الفجر · مسجد مالمو", "credit": "المركز الإسلامي في مالمو · تسجيل فجر عيد الفطر ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/fajr.mp3"}, {"id": "casablanca", "ar": "أذان مسجد الحسن الثاني", "credit": "Fraguando · أذان مسجد الحسن الثاني، الدار البيضاء، ٢٠١٩", "source": "https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav", "licenceName": "CC BY-SA 4.0", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "./audio/hassan2.mp3"}];
+  var AD_VOICES = [{"id": "makkah", "ar": "أذان الحرم المكي", "credit": "3omar Faruq · تسجيل أذان المغرب في الحرم المكي، ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram%2C_Mecca_-_25_Feb%2C_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/makkah.mp3"}, {"id": "medina", "ar": "أذان الحرم النبوي", "credit": "ejaz215 · تسجيل من المسجد النبوي", "source": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/medina.mp3"}, {"id": "fajr", "ar": "أذان الفجر · مسجد مالمو", "credit": "المركز الإسلامي في مالمو · تسجيل فجر عيد الفطر ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/fajr.mp3"}, {"id": "casablanca", "ar": "أذان مسجد الحسن الثاني", "credit": "Fraguando · أذان مسجد الحسن الثاني، الدار البيضاء، ٢٠١٩", "source": "https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav", "licenceName": "CC BY-SA 4.0", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "./audio/hassan2.mp3"}, {"id": "alafasy", "ar": "أذان مشاري راشد العفاسي", "credit": "تسجيل منشور باسم مشاري راشد العفاسي على aladhan.com", "source": "https://aladhan.com/download-adhans", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/alafasy.mp3", "note": "تسجيلات الأذان الشعبية — الترخيص غير معلن"}, {"id": "basit", "ar": "أذان عبد الباسط عبد الصمد", "credit": "تسجيل منسوب للشيخ عبد الباسط عبد الصمد، منشور باسمه على archive.org", "source": "https://archive.org/details/adhanABDULBASIT", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/basit.mp3", "note": "تسجيلات الأذان الشعبية — الترخيص غير معلن"}];
   var AD_MEM = KEY + '.adhan-session';
   function adVoice(id) { return AD_VOICES.filter(function (v) { return v.id===id; })[0] || AD_VOICES[0]; }
   function adSig() {return [S.city.lat,S.city.lon,S.city.tz,S.method,S.asr].join('|');}
@@ -3789,7 +3803,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     AD.sig=adSig();
     var now=Date.now(), mem=adMem();
     AD.last=mem.sig===AD.sig&&mem.at>0&&mem.at<=now?mem.at:now;
-    document.getElementById('adhanChoices').innerHTML=AD_VOICES.map(function(v){return '<div class="ad-voice"><div><label>'+(v.id==='fajr'?'':'<input type="radio" name="adhanVoice" value="'+v.id+'"> ')+'<span>'+v.ar+'</span></label></div><button type="button" class="mini-btn ad-preview" data-ad-preview="'+v.id+'" aria-label="اسمع عينة: '+v.ar+'" aria-pressed="false">اسمع عينة</button></div>';}).join('');
+    document.getElementById('adhanChoices').innerHTML=AD_VOICES.map(function(v){return '<div class="ad-voice"><div><label>'+(v.id==='fajr'?'':'<input type="radio" name="adhanVoice" value="'+v.id+'"> ')+'<span>'+v.ar+'</span></label>'+(v.note?'<div class="ad-note">'+v.note+'</div>':'')+'</div><button type="button" class="mini-btn ad-preview" data-ad-preview="'+v.id+'" aria-label="اسمع عينة: '+v.ar+'" aria-pressed="false">اسمع عينة</button></div>';}).join('');
     adTick(now,true); adRemember(now); adRender();
     function unlock(e){if(!e.isTrusted)return; if(AD.ctx&&AD.ctx.state==='running')return; adPrime().then(adWarm).catch(function(){});}
     document.addEventListener('pointerup',unlock,true);
@@ -4068,8 +4082,9 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- background ambience ---------------- */
-  var AMB = { on: false, snd: null, ramp: null, level: 0.06, blocked: false };
-  try { AMB.on = localStorage.getItem('aqbel_ambience') === 'on'; } catch (e) { }
+  var AMB = { on: true, snd: null, ramp: null, level: 0.07, blocked: false };
+  /* شغّال افتراضيًا؛ بيتقفل بس لو هو قفله بنفسه من الإعدادات */
+  try { if (localStorage.getItem('aqbel_ambience') === 'off') AMB.on = false; } catch (e) { }
   function ambFadeTo(a, to, ms, thenPause) {
     if (AMB.ramp) { clearInterval(AMB.ramp); AMB.ramp = null; }
     var from = a.volume, t0 = Date.now();
@@ -4128,11 +4143,21 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (AMB.blocked) { AMB.blocked = false; ambSync(); }
   }, { passive: true });
   window.__ambSync = ambSync;
+  window.__ambSample = function () {
+    if (AMB.snd) { ambStop(300); toast('صوت العصافير وقف'); return; }
+    var was = AMB.on;
+    AMB.on = true; AMB.blocked = false; ambStart();
+    toast('صوت العصافير شغال — هيقف لوحده بعد ٦ ثواني');
+    setTimeout(function () { if (!was) { AMB.on = false; } ambStop(500); }, 6000);
+  };
   window.__ambToggle = function (on) {
     AMB.on = !!on;
     try { localStorage.setItem('aqbel_ambience', AMB.on ? 'on' : 'off'); } catch (e) { }
     ambSync();
   };
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'ambSample') { try { window.__ambSample(); } catch (err) { } }
+  });
   function applySoundPrefs() {
     var sndOn = true;
     try { sndOn = localStorage.getItem('aqbel_sound') !== 'off'; } catch (e) { }
@@ -4154,6 +4179,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
         if (!e.target.checked) { try { birdStop(200); } catch (err) { } }
         toast(e.target.checked ? 'صوت الافتتاح شغال' : 'صوت الافتتاح مقفول');
       }
+      if (e.target.id === 'ambSample') { window.__ambSample(); }
       if (e.target.id === 'ambToggle') {
         window.__ambToggle(e.target.checked);
         toast(e.target.checked ? 'همس العصافير شغال في الخلفية' : 'همس العصافير مقفول');
@@ -5168,7 +5194,10 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     shukr: 'audio/stories/shukr.mp3', ibrahim: 'audio/stories/ibrahim.mp3', ghar: 'audio/stories/ghar.mp3',
     musa: 'audio/stories/musa.mp3', kahf: 'audio/stories/kahf.mp3',
     yusuf: 'audio/stories/yusuf.mp3', luqman: 'audio/stories/luqman.mp3', ansar: 'audio/stories/ansar.mp3',
-    dawood: 'audio/stories/dawood.mp3', madyan: 'audio/stories/madyan.mp3', hudaybiya: 'audio/stories/hudaybiya.mp3' };
+    dawood: 'audio/stories/dawood.mp3', madyan: 'audio/stories/madyan.mp3', hudaybiya: 'audio/stories/hudaybiya.mp3',
+    sadd: 'audio/stories/sadd.mp3', duyuf: 'audio/stories/duyuf.mp3', anas: 'audio/stories/anas.mp3',
+    taif: 'audio/stories/taif.mp3', khadem: 'audio/stories/khadem.mp3', shawk: 'audio/stories/shawk.mp3',
+    istidhan: 'audio/stories/istidhan.mp3', adam: 'audio/stories/adam.mp3' };
   var KID_EL = null;
   function kidStop() {
     try { if (KID_EL) { KID_EL.pause(); } } catch (e) { }
