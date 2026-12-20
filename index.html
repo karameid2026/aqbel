@@ -3354,25 +3354,37 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   /* ---------------- share the app ---------------- */
   var APP_LINK = 'https://karameid2026.github.io/aqbel/';
   var APP_SHARE_TEXT = 'أقبل — تطبيق إسلامي مجاني بدون إعلانات';
-  function copyText(t) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(t);
-    }
-    return new Promise(function (res, rej) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = t; ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-        document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        ok ? res() : rej(new Error('copy'));
-      } catch (e) { rej(e); }
-    });
-  }
   function copyAppLink() {
-    copyText(APP_LINK).then(function () { toast('اتنسخ لينك التطبيق'); })
-      ['catch'](function () { toast('مش قادر أنسخ — اللينك: ' + APP_LINK); });
+    var done = false;
+    function ok() { if (done) return; done = true; toast('اتنسخ لينك التطبيق'); }
+    function fail() { if (done) return; done = true; toast('مش قادر أنسخ — اللينك: ' + APP_LINK); }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = APP_LINK; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, APP_LINK.length);
+      var okc = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (okc) {
+        ok();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { navigator.clipboard.writeText(APP_LINK)['catch'](function () { }); } catch (e) { }
+        }
+        return;
+      }
+    } catch (e) { }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; fail(); } }, 1500);
+      navigator.clipboard.writeText(APP_LINK).then(function () {
+        if (!settled) { settled = true; clearTimeout(timer); ok(); }
+      })['catch'](function () {
+        if (!settled) { settled = true; clearTimeout(timer); fail(); }
+      });
+      return;
+    }
+    fail();
   }
   function shareAppLink() {
     if (navigator.share) {
