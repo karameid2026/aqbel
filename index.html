@@ -1536,6 +1536,16 @@ body.in-reader .nav{display:none}
 #s-reader .pg-edge{position:absolute;top:0;bottom:30px;width:34px;z-index:5;border:0;background:transparent;padding:0;-webkit-tap-highlight-color:transparent}
 #s-reader .pg-edge.l{left:0}
 #s-reader .pg-edge.r{right:0}
+
+/* ---- share card (المزيد) ---- */
+.share-card{margin:14px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);
+  border:1px solid var(--line);text-align:center}
+.share-card .shc-t{font-family:var(--display);font-weight:700;font-size:15px;color:var(--green-800)}
+.share-card .shc-s{font-size:11.5px;font-weight:500;color:var(--muted);margin-top:4px}
+.share-card .shc-u{margin-top:9px;font-size:11.5px;direction:ltr;unicode-bidi:isolate;
+  font-family:var(--ui);color:var(--gold-3);word-break:break-all}
+.share-card .shc-b{display:flex;gap:8px;justify-content:center;margin-top:11px}
+.share-card .mini-btn{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -2086,6 +2096,15 @@ body.in-reader .nav{display:none}
       <h3>القرآن</h3>
       <button class="row-item as-btn" onclick="go('tasmee')"><span>تسميع — اختبر حفظك</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('fav')"><span>الآيات المفضلة</span><span class="rt">‹</span></button>
+    </div>
+    <div class="share-card">
+      <div class="shc-t">شارك أقبل</div>
+      <div class="shc-s">تطبيق إسلامي مجاني بدون إعلانات</div>
+      <div class="shc-u" id="appLinkText">karameid2026.github.io/aqbel</div>
+      <div class="shc-b">
+        <button class="mini-btn" type="button" id="copyLinkBtn">نسخ اللينك</button>
+        <button class="mini-btn" type="button" id="shareLinkBtn" hidden>مشاركة</button>
+      </div>
     </div>
     <div class="note">أقبل — النسخة الثانية. المواقيت والقرآن والأذكار والتفسير كلهم على جهازك من غير إنترنت. الصوت بس محتاج نت.</div>
     <p class="app-credit">© 2026 — Karam Eid Ai<br>جميع حقوق الملكية والنشر محفوظة<br>01094123335</p>
@@ -3330,6 +3349,47 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     });
     toast('بيتشغّل: ' + r.ar + ' · آية ' + arNum(cur.a));
   }
+
+
+  /* ---------------- share the app ---------------- */
+  var APP_LINK = 'https://karameid2026.github.io/aqbel/';
+  var APP_SHARE_TEXT = 'أقبل — تطبيق إسلامي مجاني بدون إعلانات';
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t);
+    }
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej(new Error('copy'));
+      } catch (e) { rej(e); }
+    });
+  }
+  function copyAppLink() {
+    copyText(APP_LINK).then(function () { toast('اتنسخ لينك التطبيق'); })
+      ['catch'](function () { toast('مش قادر أنسخ — اللينك: ' + APP_LINK); });
+  }
+  function shareAppLink() {
+    if (navigator.share) {
+      navigator.share({ title: 'أقبل', text: APP_SHARE_TEXT, url: APP_LINK })
+        ['catch'](function () { });
+    } else { copyAppLink(); }
+  }
+  window.copyAppLink = copyAppLink; window.shareAppLink = shareAppLink;
+  (function () {
+    var c = document.getElementById('copyLinkBtn');
+    var sh = document.getElementById('shareLinkBtn');
+    if (c) c.addEventListener('click', copyAppLink);
+    if (sh) {
+      if (navigator.share) { sh.hidden = false; sh.addEventListener('click', shareAppLink); }
+      else sh.hidden = true;
+    }
+  })();
 
   /* ---------------- adhkar ---------------- */
   var adhkarGroup = 'أذكار';
