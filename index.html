@@ -1521,7 +1521,22 @@ body{background:var(--bg-deep);color:var(--ink)}
 }
 </style>
 <style id="s2imgedge">.sp-shot,.sp-stage,.sp-base,.sp-bg{outline:0!important;border:0!important;box-shadow:none!important}.sp-base{clip-path:inset(2px 0 2px 0);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}.sp-bg{clip-path:inset(2px 0 2px 0)}</style>
-<style id="spbrand">.sp-brand{position:relative;display:block;text-align:center;margin:4px 0 0;pointer-events:none}.sp-brand b{display:block;font-family:"Amiri",serif;font-weight:700;font-size:clamp(30px,9.4vmin,44px);line-height:1.15;background:linear-gradient(180deg,#FFF8E2,#E8CE93 52%,#B08A42);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #6B4E17) drop-shadow(0 4px 8px rgba(0,0,0,.42))}.sp-brand i{display:block;font-style:normal;font-family:var(--ui);font-size:clamp(10.5px,2.85vmin,13px);color:rgba(240,220,168,.84);margin-top:1px;letter-spacing:.2px}.sp-go{position:absolute;left:50%;top:87.6%;transform:translateX(-50%);z-index:6;cursor:pointer;min-width:124px;height:41px;padding:0 28px;border-radius:13px;font-family:"Amiri",serif;font-weight:700;font-size:18px;letter-spacing:.02em;color:#F6E7C2;background:linear-gradient(180deg,rgba(12,52,34,.97),rgba(5,26,17,.98));border:1.4px solid rgba(214,178,105,.9);box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 22px rgba(198,161,91,.22);-webkit-tap-highlight-color:transparent;animation:spGoPulse 2.6s ease-in-out infinite}@keyframes spGoPulse{0%,100%{box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(198,161,91,.16)}50%{box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 30px rgba(198,161,91,.42)}}.sp-go:active{transform:translateX(-50%) scale(.97)}.splash.spin .sp-go{opacity:0;transition:opacity .35s ease}.sp-cta{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;margin:13px auto 0;padding:8px 32px;border-radius:10px;font-family:var(--ui);font-weight:600;font-size:clamp(12.5px,3.5vmin,15px);color:#F6EBD2;letter-spacing:.03em;background:linear-gradient(180deg,#0E3A28,#06190F);border:1.3px solid rgba(214,178,105,.85);box-shadow:inset 0 0 18px rgba(198,161,91,.18),0 8px 20px rgba(0,0,0,.45);transition:opacity .5s ease}</style>
+<style id="spbrand">.sp-brand{position:relative;display:block;text-align:center;margin:4px 0 0;pointer-events:none}.sp-brand b{display:block;font-family:"Amiri",serif;font-weight:700;font-size:clamp(30px,9.4vmin,44px);line-height:1.15;background:linear-gradient(180deg,#FFF8E2,#E8CE93 52%,#B08A42);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #6B4E17) drop-shadow(0 4px 8px rgba(0,0,0,.42))}.sp-brand i{display:block;font-style:normal;font-family:var(--ui);font-size:clamp(10.5px,2.85vmin,13px);color:rgba(240,220,168,.84);margin-top:1px;letter-spacing:.2px}.sp-go{position:absolute;left:50%;top:87.6%;transform:translateX(-50%);z-index:6;cursor:pointer;min-width:124px;height:41px;padding:0 28px;border-radius:13px;font-family:"Amiri",serif;font-weight:700;font-size:18px;letter-spacing:.02em;color:#F6E7C2;background:linear-gradient(180deg,rgba(12,52,34,.97),rgba(5,26,17,.98));border:1.4px solid rgba(214,178,105,.9);box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 22px rgba(198,161,91,.22);-webkit-tap-highlight-color:transparent;animation:spGoPulse 2.6s ease-in-out infinite}@keyframes spGoPulse{0%,100%{box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(198,161,91,.16)}50%{box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 30px rgba(198,161,91,.42)}}.sp-go:active{transform:translateX(-50%) scale(.97)}.splash.spin .sp-go{opacity:0;transition:opacity .35s ease}.sp-cta{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;margin:13px auto 0;padding:8px 32px;border-radius:10px;font-family:var(--ui);font-weight:600;font-size:clamp(12.5px,3.5vmin,15px);color:#F6EBD2;letter-spacing:.03em;background:linear-gradient(180deg,#0E3A28,#06190F);border:1.3px solid rgba(214,178,105,.85);box-shadow:inset 0 0 18px rgba(198,161,91,.18),0 8px 20px rgba(0,0,0,.45);transition:opacity .5s ease}
+/* ---- mushaf full-screen reading ---- */
+body.in-reader{overflow:hidden}
+body.in-reader .nav{display:none}
+#s-reader.active{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;
+  width:100%;max-width:430px;margin:0 auto;height:100dvh;max-height:100dvh;overflow:hidden;
+  background:var(--cream);padding-bottom:env(safe-area-inset-bottom)}
+#s-reader .page-head{flex:0 0 auto;padding:10px 14px 2px}
+#s-reader .reader{flex:1 1 auto;min-height:0;margin:2px 6px 0;display:flex;flex-direction:column}
+#s-reader .mushaf-wrap{flex:1 1 auto;min-height:0;margin:0;display:flex;flex-direction:column}
+#s-reader .pager{flex:1 1 auto;min-height:0;height:auto}
+#s-reader .ms-frame{margin:6px;padding:11px 9px 6px}
+#s-reader .pg-edge{position:absolute;top:0;bottom:30px;width:34px;z-index:5;border:0;background:transparent;padding:0;-webkit-tap-highlight-color:transparent}
+#s-reader .pg-edge.l{left:0}
+#s-reader .pg-edge.r{right:0}
+</style>
 </head>
 <body>
 
@@ -1883,6 +1898,8 @@ body{background:var(--bg-deep);color:var(--ink)}
     <div class="reader" id="readerBody">
       <div class="mushaf-wrap">
         <div class="pager" id="pager"></div>
+        <button class="pg-edge l" id="pgEdgeL" aria-label="الصفحة التالية" onclick="flipTo(1)"></button>
+        <button class="pg-edge r" id="pgEdgeR" aria-label="الصفحة السابقة" onclick="flipTo(-1)"></button>
         <div class="pager-bar">
           <button class="pg-btn" id="pgPrev" onclick="flipTo(-1)" aria-label="الصفحة السابقة">&#8250;</button>
           <span id="pgNum">صفحة ١ من ٦٠٤</span>
@@ -2342,6 +2359,11 @@ body{background:var(--bg-deep);color:var(--ink)}
     </div>
     <div class="sheet-ayah" id="sheetAyah"></div>
 
+    <div class="sheet-label">القارئ</div>
+    <div class="reciters circles" id="reciters"></div>
+    <div class="hint center">الصوت بيتحمّل من الإنترنت، وبيحتاج اتصال.</div>
+
+
     <div class="act-grid">
       <button class="act" id="actPlay"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg><span>تشغيل</span></button>
       <button class="act" id="actTafsir"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>تفسير</span></button>
@@ -2355,10 +2377,6 @@ body{background:var(--bg-deep);color:var(--ink)}
       <span class="sheet-label" style="margin:0">علامة ملوّنة</span>
       <div class="mark-row" id="markRow"></div>
     </div>
-
-    <div class="sheet-label">القارئ</div>
-    <div class="reciters circles" id="reciters"></div>
-    <div class="hint center">الصوت بيتحمّل من الإنترنت، وبيحتاج اتصال.</div>
 
     <button class="waqfa-btn" id="waqfaBtn" onclick="markWaqfa()">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>
@@ -2873,14 +2891,55 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       '<div class="ms-text">' + body + '</div><div class="ms-foot">' + arNum(p) + '</div></div><span class="curl"></span>';
   }
 
+  var MS_SIZE = 0;
+  function fitSizeFor(el) {
+    var hi = 34, lo = 9.5, best = lo, i, mid;
+    el.style.fontSize = hi + 'px';
+    if (el.scrollHeight <= el.clientHeight + 1) return hi;
+    for (i = 0; i < 8; i++) {
+      mid = (lo + hi) / 2;
+      el.style.fontSize = mid + 'px';
+      if (el.scrollHeight <= el.clientHeight + 1) { best = mid; lo = mid; } else { hi = mid; }
+    }
+    return best;
+  }
   function fitPage(el) {
     if (!el) return;
-    var size = 20, guard = 0;
-    el.style.fontSize = size + 'px';
-    while (el.scrollHeight > el.clientHeight + 1 && size > 12 && guard++ < 40) {
-      size -= 0.4;
-      el.style.fontSize = size + 'px';
+    var base = MS_SIZE || 20;
+    el.style.fontSize = base + 'px';
+    if (el.scrollHeight > el.clientHeight + 1) {
+      var s2 = fitSizeFor(el);
+      el.style.fontSize = Math.floor(s2 * 10) / 10 + 'px';
+      if (el.scrollHeight > el.clientHeight + 1) el.style.fontSize = '9.5px';
+      return;
     }
+  }
+  function densestPage() {
+    buildPages();
+    var best = 1, maxc = -1;
+    for (var p = 1; p <= 604; p++) {
+      var i = PAGE_NUM.indexOf(p);
+      var st = PAGE_START[p], en = PAGE_NUM[i + 1] ? PAGE_START[PAGE_NUM[i + 1]] : { s: 114, a: 7 };
+      var c = 0, s = st.s, a = st.a, g = 0;
+      while ((s < en.s || (s === en.s && a < en.a)) && g++ < 400) {
+        c += D.quran.surahs[s - 1].ayahs[a - 1].length;
+        a++; if (a > D.quran.surahs[s - 1].count) { s++; a = 1; }
+      }
+      if (c > maxc) { maxc = c; best = p; }
+    }
+    return best;
+  }
+  function measureMushafSize(pager) {
+    if (!pager || !pager.clientHeight) return 0;
+    try {
+      var el0 = pageEl(densestPage());
+      pager.innerHTML = '';
+      pager.appendChild(el0);
+      var t = el0.querySelector('.ms-text');
+      var sz = fitSizeFor(t);
+      MS_SIZE = Math.max(11, Math.floor(sz * 10) / 10);
+    } catch (e) { MS_SIZE = 18; }
+    return MS_SIZE;
   }
 
   function pageEl(p) {
@@ -2918,6 +2977,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     buildPages();
     var pager = document.getElementById('pager');
     if (!pager) return;
+    if (!MS_SIZE) measureMushafSize(pager);
     pager.innerHTML = '';
     var el = pageEl(p);
     pager.appendChild(el);
@@ -2937,10 +2997,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     var pr = document.getElementById('pager');
     function sizePager() {
       if (!pr) return;
-      var top = pr.getBoundingClientRect().top;
-      if (top <= 0) top = 78;
-      var navH = (document.querySelector('.nav') || {}).offsetHeight || 74;
-      pr.style.height = Math.max(320, window.innerHeight - top - navH - 12) + 'px';
+      pr.style.height = '';
+      if (!MS_SIZE) { measureMushafSize(pr); renderPager(curPage); }
       var t = pr.querySelector('.ms-text');
       if (t) { t.style.fontSize = ''; fitPage(t); }
     }
@@ -2951,9 +3009,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       window.addEventListener('resize', function () {
         var p2 = document.getElementById('pager');
         if (!p2) return;
-        var top2 = p2.getBoundingClientRect().top || 78;
-        var nh = (document.querySelector('.nav') || {}).offsetHeight || 74;
-        p2.style.height = Math.max(320, window.innerHeight - top2 - nh - 12) + 'px';
+        p2.style.height = '';
+        MS_SIZE = 0; measureMushafSize(p2); renderPager(curPage);
         var t2 = p2.querySelector('.ms-text');
         if (t2) { t2.style.fontSize = ''; fitPage(t2); }
       });
@@ -3571,6 +3628,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) {
       s.classList.toggle('active', s.id === 's-' + name);
     });
+    document.body.classList.toggle('in-reader', name === 'reader');
     Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-go') === name);
     });
