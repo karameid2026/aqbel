@@ -1519,6 +1519,32 @@ body{background:var(--bg-deep);color:var(--ink)}
   .fx-layer{display:none}
   .cta::after,.mini-btn::after{display:none}
 }
+  /* ===================== حكايات الأطفال ===================== */
+  .kd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 18px 0}
+  .kd-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:18px;background:var(--panel-2);
+    border:1px solid var(--line);text-align:right;font-family:inherit;cursor:pointer}
+  .kd-card:active{border-color:rgba(var(--glow),.55)}
+  .kd-art{display:block;line-height:0;background:#06231A}
+  .kd-art svg{display:block;width:100%;height:auto}
+  .kd-meta{padding:9px 11px 11px}
+  .kd-n{font-family:var(--display);font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;display:block}
+  .kd-v{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:99px;font-size:9.5px;font-weight:600;
+    color:var(--gold-2);background:rgba(var(--glow),.12);border:1px solid rgba(var(--glow),.22)}
+  .kd-hero{margin:12px 18px 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);line-height:0;background:#06231A}
+  .kd-hero svg{display:block;width:100%;height:auto}
+  .kd-h{margin:14px 18px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .kd-h-n{font-family:var(--display);font-size:17px;font-weight:700;color:var(--ink);line-height:1.3}
+  .kd-body{margin:10px 18px 0}
+  .kd-body p{font-size:13.5px;line-height:2;color:var(--body);margin:0 0 10px}
+  .kd-audio{margin:14px 18px 0;padding:12px 13px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line)}
+  .kd-au-top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:9px}
+  .kd-tag{font-size:9.5px;font-weight:600;color:var(--gold-2);background:rgba(var(--glow),.12);
+    border:1px solid rgba(var(--glow),.22);border-radius:99px;padding:2px 8px}
+  .kd-audio audio{width:100%;height:34px;accent-color:var(--gold-2)}
+  .kd-wait{font-size:12px;color:var(--muted);line-height:1.7}
+  .kd-src{margin:12px 18px 24px;font-size:11px;color:var(--muted);line-height:1.8}
+  .kd-src a{color:var(--gold-2);text-decoration:none;border-bottom:1px dotted rgba(var(--glow),.5)}
+
 </style>
 <style id="s2imgedge">.sp-shot,.sp-stage,.sp-base,.sp-bg{outline:0!important;border:0!important;box-shadow:none!important}.sp-base{clip-path:inset(2px 0 2px 0);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}.sp-bg{clip-path:inset(2px 0 2px 0)}</style>
 <style id="spbrand">.sp-brand{position:relative;display:block;text-align:center;margin:4px 0 0;pointer-events:none}.sp-brand b{display:block;font-family:"Amiri",serif;font-weight:700;font-size:clamp(30px,9.4vmin,44px);line-height:1.15;background:linear-gradient(180deg,#FFF8E2,#E8CE93 52%,#B08A42);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #6B4E17) drop-shadow(0 4px 8px rgba(0,0,0,.42))}.sp-brand i{display:block;font-style:normal;font-family:var(--ui);font-size:clamp(10.5px,2.85vmin,13px);color:rgba(240,220,168,.84);margin-top:1px;letter-spacing:.2px}.sp-go{position:absolute;left:50%;top:87.6%;transform:translateX(-50%);z-index:6;cursor:pointer;min-width:124px;height:41px;padding:0 28px;border-radius:13px;font-family:"Amiri",serif;font-weight:700;font-size:18px;letter-spacing:.02em;color:#F6E7C2;background:linear-gradient(180deg,rgba(12,52,34,.97),rgba(5,26,17,.98));border:1.4px solid rgba(214,178,105,.9);box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 22px rgba(198,161,91,.22);-webkit-tap-highlight-color:transparent;animation:spGoPulse 2.6s ease-in-out infinite}@keyframes spGoPulse{0%,100%{box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(198,161,91,.16)}50%{box-shadow:0 0 0 1px rgba(6,37,26,.85) inset,0 6px 18px rgba(0,0,0,.45),0 0 30px rgba(198,161,91,.42)}}.sp-go:active{transform:translateX(-50%) scale(.97)}.splash.spin .sp-go{opacity:0;transition:opacity .35s ease}.sp-cta{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;margin:13px auto 0;padding:8px 32px;border-radius:10px;font-family:var(--ui);font-weight:600;font-size:clamp(12.5px,3.5vmin,15px);color:#F6EBD2;letter-spacing:.03em;background:linear-gradient(180deg,#0E3A28,#06190F);border:1.3px solid rgba(214,178,105,.85);box-shadow:inset 0 0 18px rgba(198,161,91,.18),0 8px 20px rgba(0,0,0,.45);transition:opacity .5s ease}
@@ -2125,6 +2151,10 @@ body.in-reader .nav{display:none}
       <button class="row-item as-btn" onclick="go('stories')"><span>قصص الأنبياء</span><span class="rt">‹</span></button>
     </div>
     <div class="block">
+      <h3>للأطفال</h3>
+      <button class="row-item as-btn" onclick="go('kids')"><span>حكايات الأطفال — قصص قصيرة بالصور</span><span class="rt">‹</span></button>
+    </div>
+    <div class="block">
       <h3>القرآن</h3>
       <button class="row-item as-btn" onclick="go('tasmee')"><span>تسميع — اختبر حفظك</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('fav')"><span>الآيات المفضلة</span><span class="rt">‹</span></button>
@@ -2290,6 +2320,32 @@ body.in-reader .nav{display:none}
     <div class="st-body" id="storyBody"></div>
     <button class="st-open" id="stOpenBtn">افتح القصة في المصحف</button>
     <div class="st-src" id="stSrc"></div>
+  </section>
+
+
+  <!-- ===================== حكايات الأطفال ===================== -->
+  <section class="screen" id="s-kids">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">حكايات الأطفال</div><div class="page-sub">حكايات قصيرة من القرآن والسنة الصحيحة</div></div>
+    </div>
+    <div class="kd-grid" id="kdGrid"></div>
+    <div class="note">كل حكاية مكتوبة بلغة سهلة للصغار، وفي آخرها القيمة اللي بتعلّمها، وتحت كل حكاية مصدرها. والرسومات مرسومة خصيصًا للتطبيق، مفيش صور من النت.</div>
+  </section>
+
+  <section class="screen" id="s-kid">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('kids')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title" id="kdHead">حكاية</div><div class="page-sub">حكايات الأطفال</div></div>
+    </div>
+    <div class="kd-hero" id="kdHero"></div>
+    <div class="kd-h"><div class="kd-h-n" id="kdTitle"></div><span class="kd-v" id="kdValue"></span></div>
+    <div class="kd-body" id="kdBody"></div>
+    <div class="kd-audio">
+      <div class="kd-au-top"><span class="kd-tag">صوت آلي</span><span>الحكاية بصوت واضح للصغار</span></div>
+      <div id="kdAudioWrap"></div>
+    </div>
+    <div class="kd-src" id="kdSrc"></div>
   </section>
 
   <!-- ===================== TASMEE3 ===================== -->
@@ -3736,7 +3792,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'voice', 'adhan', 'radio'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -3759,6 +3815,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'stats') renderStats();
     if (name === 'names') renderNames();
     if (name === 'stories') renderStories();
+    if (name === 'kids') renderKids();
+    if (name !== 'kid') kidStop();
     if (name === 'radio') radioInit();
     if (name === 'voice') vcInit();
     else if (vcOn || vcPending) vcStop();
@@ -5072,6 +5130,52 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     return '<span class="st-ic ' + (cls || '') + '"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
       'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (ST_IC[k] || '') + '</svg></span>';
   }
+  /* ---------------- حكايات الأطفال ---------------- */
+  var KID_AUDIO = { hajar: 'audio/stories/hajar.mp3', ayyub: 'audio/stories/ayyub.mp3', yunus: 'audio/stories/yunus.mp3',
+    cave: 'audio/stories/cave.mp3', kab: 'audio/stories/kab.mp3', ghulam: 'audio/stories/ghulam.mp3',
+    naml: 'audio/stories/naml.mp3', ummusa: 'audio/stories/ummusa.mp3' };
+  var KID_EL = null;
+  function kidStop() {
+    try { if (KID_EL) { KID_EL.pause(); } } catch (e) { }
+  }
+  function renderKids() {
+    var el = document.getElementById('kdGrid');
+    if (!el || !window.STORIES || el.innerHTML) return;
+    el.innerHTML = window.STORIES.map(function (x, i) {
+      return '<button class="kd-card" data-kid="' + i + '">' +
+        '<span class="kd-art">' + x.svg + '</span>' +
+        '<span class="kd-meta"><span class="kd-n">' + x.title + '</span>' +
+        '<span class="kd-v">' + x.value + '</span></span></button>';
+    }).join('');
+  }
+  function openKid(i) {
+    var x = window.STORIES && window.STORIES[i];
+    if (!x) return;
+    kidStop();
+    document.getElementById('kdHead').textContent = x.title;
+    document.getElementById('kdTitle').textContent = x.title;
+    document.getElementById('kdValue').textContent = x.value;
+    document.getElementById('kdHero').innerHTML = x.svg;
+    document.getElementById('kdBody').innerHTML = '<p>' + x.text + '</p>';
+    var wrap = document.getElementById('kdAudioWrap');
+    var src = KID_AUDIO[x.id];
+    if (src) {
+      wrap.innerHTML = '<audio id="kdAudio" controls preload="none" src="' + src + '"></audio>';
+      KID_EL = document.getElementById('kdAudio');
+    } else {
+      wrap.innerHTML = '<div class="kd-wait">الصوت لسه بيتسجل — هتلاقيه هنا أول ما يخلص.</div>';
+      KID_EL = null;
+    }
+    var srcHtml = 'المصدر: ' + x.src;
+    if (x.srcu) srcHtml += '<br><span dir="ltr"><a href="' + x.srcu + '" target="_blank" rel="noopener">' + x.srcu.replace(/^https?:\/\//, '') + '</a></span>';
+    document.getElementById('kdSrc').innerHTML = srcHtml + '<br>الرسمة مرسومة خصيصًا للتطبيق، وكل النصوص مكتوبة من المصدر المذكور.';
+    go('kid');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-kid]');
+    if (b) openKid(+b.getAttribute('data-kid'));
+  });
+
   function renderStories() {
     var el = document.getElementById('stGrid');
     if (!el || !D.stories || el.innerHTML) return;
@@ -5572,6 +5676,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
 </script>
 <script src="stage1.js"></script>
 <script src="stage2.js"></script>
+<script src="stories.js"></script>
 <script src="tajweed.js"></script>
 </body>
 </html>
