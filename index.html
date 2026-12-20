@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أقبل">
-<meta name="description" content="أقبل — القرآن برواية حفص عن عاصم، ومواقيت الصلاة والتقويم الهجري، تعمل من غير إنترنت.">
+<meta name="description" content="أقبل — القرآن برواية حفص عن عاصم، ومواقيت الصلاة والتقويم الهجري، وبيشتغل من غير إنترنت.">
 <title>أقبل</title>
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
@@ -1546,6 +1546,25 @@ body.in-reader .nav{display:none}
   font-family:var(--ui);color:var(--gold-3);word-break:break-all}
 .share-card .shc-b{display:flex;gap:8px;justify-content:center;margin-top:11px}
 .share-card .mini-btn{flex:0 0 auto}
+
+/* ---- install card ---- */
+.install-card{margin:10px 18px 4px;padding:13px 14px;border-radius:20px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(160deg,rgba(198,161,91,.18),rgba(198,161,91,.06));
+  border:1px solid rgba(198,161,91,.45);box-shadow:0 14px 26px -22px rgba(20,45,30,.7)}
+.install-card .ic-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);box-shadow:0 8px 16px -10px rgba(198,161,91,.9)}
+.install-card .ic-txt{flex:1 1 auto;min-width:0}
+.install-card .ic-t{font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--green-800)}
+.install-card .ic-s{font-size:10.5px;font-weight:500;color:var(--muted);margin-top:3px;line-height:1.6}
+.install-card .ic-btn{flex:0 0 auto;border:0;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:700;
+  font-family:var(--ui);background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);
+  box-shadow:0 10px 18px -12px rgba(198,161,91,.9)}
+.install-card.done{border-color:rgba(198,161,91,.25);background:var(--paper)}
+.install-card.done .ic-btn{display:none}
+.inst-step{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:12.5px;line-height:1.9;color:var(--body)}
+.inst-step b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+  background:rgba(198,161,91,.2);color:var(--gold-3);margin-top:4px}
+.inst-note{font-size:11px;line-height:1.85;color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -1896,7 +1915,7 @@ body.in-reader .nav{display:none}
       <input id="surahSearch" type="text" inputmode="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off">
     </div>
     <div class="surah-list" id="surahList"></div>
-    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار 1.1، وتم التحقق منه آية بآية مقابل نص Quran.com.</div>
+    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com.</div>
   </section>
 
   <!-- ===================== READER ===================== -->
@@ -1937,7 +1956,7 @@ body.in-reader .nav{display:none}
   <section class="screen" id="s-tasbih">
     <div class="page-head">
       <button class="icon-btn" onclick="go('home')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">المسبحة</div><div class="page-sub">اضغط الدايرة عشان تعد</div></div>
+      <div><div class="page-title">المسبحة</div><div class="page-sub">دوس الدايرة عشان تعد</div></div>
     </div>
     <div class="tasbih-wrap">
       <button class="tasbih-ring" id="tasbihBtn" aria-label="عد">
@@ -1946,7 +1965,7 @@ body.in-reader .nav{display:none}
           <circle id="tasbihArc" cx="115" cy="115" r="103" fill="none" stroke="url(#goldRing)" stroke-width="9"
                   stroke-linecap="round" transform="rotate(-90 115 115)" stroke-dasharray="647.2" stroke-dashoffset="647.2"/>
         </svg>
-        <span class="tasbih-count"><em id="dhikrPhrase">سبحان الله</em><b id="tasbihCount">0</b><span>من 33</span></span>
+        <span class="tasbih-count"><em id="dhikrPhrase">سبحان الله</em><b id="tasbihCount">0</b><span>من ٣٣</span></span>
       </button>
       <div class="dhikr-tabs" id="dhikrTabs">
         <button class="on" data-d="0">سبحان الله</button>
@@ -1959,7 +1978,7 @@ body.in-reader .nav{display:none}
         <div><b id="tasbihRounds">0</b><span>دورة كاملة</span></div>
         <div><b id="tasbihTotal">0</b><span>إجمالي التسبيح</span></div>
       </div>
-      <div class="note">اضغط الدايرة في النص عشان تعد. كل 33 تسبيحة تتحسب دورة كاملة، والعد بيرجع لصفر لما تقفل التطبيق.</div>
+      <div class="note">دوس الدايرة في النص عشان تعد. كل ٣٣ تسبيحة تتحسب دورة كاملة، والعد بيرجع لصفر لما تقفل التطبيق.</div>
     </div>
   </section>
 
@@ -2036,6 +2055,13 @@ body.in-reader .nav{display:none}
     </div>
 
     <div class="block">
+      <h3>الصوت</h3>
+      <label class="ad-toggle"><input type="checkbox" id="soundToggle"><span>صوت الافتتاح والترحيب</span></label>
+      <p class="hint" style="margin:6px 0 12px">صوت الترحيب وصوت العصافير وقت ما تفتح التطبيق.</p>
+      <label class="ad-toggle"><input type="checkbox" id="ambToggle"><span>همس العصافير في الخلفية</span></label>
+      <p class="hint" style="margin:6px 0 0">صوت هادي جداً. بيتوقف لوحده جوه المصحف ووقت الأذان أو القرآن.</p>
+    </div>
+    <div class="block">
       <h3>الخلفية الزخرفية</h3>
       <p class="hint" style="margin:0 0 10px">زخرفة إسلامية خفيفة ورا شاشات التطبيق، وإطار ذهبي رفيع عند الأطراف. لو حسّيت إنها بتشوّش القراءة اقفلها من هنا.</p>
       <label class="ad-toggle"><input type="checkbox" id="patToggle"><span>خلفية زخرفية</span></label>
@@ -2071,14 +2097,20 @@ body.in-reader .nav{display:none}
       <button class="icon-btn" onclick="go('home')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
       <div><div class="page-title">المزيد</div><div class="page-sub">الإعدادات والمصادر</div></div>
     </div>
+    <div class="install-card" id="installCard">
+      <span class="ic-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.2h3"/></svg></span>
+      <div class="ic-txt">
+        <div class="ic-t" id="installTitle">ثبّت التطبيق على شاشتك</div>
+        <div class="ic-s" id="installSub">يفتح من الأيقونة زي أي تطبيق، وبيشتغل من غير نت.</div>
+      </div>
+      <button class="ic-btn" type="button" id="installBtn">ثبّت الآن</button>
+    </div>
     <div class="block">
       <h3>التطبيق</h3>
       <button class="row-item as-btn" onclick="go('settings')"><span>الإعدادات — المدينة والحساب</span><span class="rt" id="moreCity">الإسكندرية</span></button>
       <button class="row-item as-btn" onclick="go('sources')"><span>المصادر والنسخ</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('adhan')"><span>صوت الأذان وتجربته</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('radio')"><span>إذاعة القرآن الكريم من القاهرة</span><span class="rt">‹</span></button>
-      <button class="row-item as-btn" id="appInstall" type="button"><span>ثبّت أقبل على الموبايل</span><span class="rt">↓</span></button>
-      <p class="hint" id="appInstallHelp" style="margin:8px 0" role="status" hidden></p>
     </div>
     <button class="stats-card" onclick="go('stats')">
       <div class="sc-top"><span>طاب يومك</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><path d="M12 8v6M9 11h6"/></svg></div>
@@ -2106,7 +2138,7 @@ body.in-reader .nav{display:none}
         <button class="mini-btn" type="button" id="shareLinkBtn" hidden>مشاركة</button>
       </div>
     </div>
-    <div class="note">أقبل — النسخة الثانية. المواقيت والقرآن والأذكار والتفسير كلهم على جهازك من غير إنترنت. الصوت بس محتاج نت.</div>
+    <div class="note">أقبل — النسخة الثانية. المواقيت والقرآن والأذكار والتفسير كلها على جهازك من غير إنترنت. الصوت بس محتاج نت.</div>
     <p class="app-credit">© 2026 — Karam Eid Ai<br>جميع حقوق الملكية والنشر محفوظة<br>01094123335</p>
   </section>
 
@@ -2326,7 +2358,7 @@ body.in-reader .nav{display:none}
         <svg class="rd-i-play" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2v13.6L19.5 12z"/></svg>
         <svg class="rd-i-stop" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.4"/></svg>
       </button>
-      <div class="rd-state" id="rdState">اضغط تشغيل</div>
+      <div class="rd-state" id="rdState">دوس تشغيل</div>
     </div>
 
     <div class="block">
@@ -2334,7 +2366,7 @@ body.in-reader .nav{display:none}
       <p>بث حي لإذاعة القرآن الكريم من القاهرة، بيشتغل على مدار الساعة. محتاج إنترنت، ولو الشبكة ضعيفة البث بيتهزّ.</p>
       <button class="row-item as-btn" onclick="go('sources')"><span>مصدر البث والنسخ</span><span class="rt">‹</span></button>
     </div>
-    <div class="note">لو البث وقف لوحده، اضغط تشغيل تاني. الصوت بيتوقف لوحده لما يبدأ الأذان.</div>
+    <div class="note">لو البث وقف لوحده، دوس تشغيل تاني. الصوت بيتوقف لوحده لما يبدأ الأذان.</div>
   </section>
 
   <div class="rd-mini" id="rdMini" hidden>
@@ -2368,6 +2400,18 @@ body.in-reader .nav{display:none}
   </div>
 </div>
 
+
+<!-- ===================== INSTALL SHEET ===================== -->
+<div class="sheet-bg" id="installSheet" onclick="closeInstallSheet(event)">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="sheet-grab"><span></span></div>
+    <div class="sheet-head">
+      <span class="sheet-ref" id="instTitle">تثبيت أقبل على شاشتك</span>
+      <button class="icon-btn small" onclick="closeInstallSheet()" aria-label="إغلاق"><svg width="15" height="15"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="instBody"></div>
+  </div>
+</div>
 <!-- ===================== AYAH SHEET ===================== -->
 <div class="sheet-bg" id="sheetBg" onclick="closeSheet(event)">
   <div class="sheet" id="sheet" role="dialog" aria-modal="true">
@@ -3613,7 +3657,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     return req;
   }
   function adWarm(){if(AD.ctx && S.adhanOn){adLoad(adVoice(S.adhanVoice)).catch(function(){});adLoad(adVoice('fajr')).catch(function(){});}}
-  function adLocked(){return 'المتصفح مش سامح بتشغيل الأذان تلقائي. اضغط «جرّب الأذان» من مواقيت الصلاة وسيب التطبيق مفتوح قدامك.';}
+  function adLocked(){return 'المتصفح مش بيسمح بتشغيل الأذان تلقائي. دوس «جرّب الأذان» من مواقيت الصلاة وسيب التطبيق مفتوح قدامك.';}
   function adMiss(id){return 'فات تشغيل أذان '+NAME[id]+'. التطبيق كان في الخلفية أو ما قدرش يشغّله في وقته. مش هشغّله متأخر.';}
   function adStart(v,mode,prayer,at){
     if(AD.mode===mode&&(mode==='test'||mode==='preview'&&AD.voice===v.id)){adEnd('وقفنا الصوت.');return;}
@@ -3625,7 +3669,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     var token=AD.serial;
     AD.mode=mode; AD.voice=v.id; AD.deadline=mode==='auto'?{at:at,prayer:prayer}:null;
     adSay('بنجهّز صوت الأذان…');
-    var guard=setTimeout(function(){if(token===AD.serial&&AD.mode&&!AD.source){adEnd(mode==='auto'?adMiss(prayer):AD.ctx&&AD.ctx.state!=='running'?adLocked():'الصوت ما حمّلش. اتأكد من الإنترنت واضغط جرّب تاني.');}},mode==='auto'?3500:8000);
+    var guard=setTimeout(function(){if(token===AD.serial&&AD.mode&&!AD.source){adEnd(mode==='auto'?adMiss(prayer):AD.ctx&&AD.ctx.state!=='running'?adLocked():'الصوت ما حمّلش. اتأكد من الإنترنت ودوس جرّب تاني.');}},mode==='auto'?3500:8000);
     var go=mode==='auto'?Promise.resolve():adPrime();
     go.then(function(){if(token!==AD.serial)return null;return adLoad(v);}).then(function(buffer){
       if(token!==AD.serial||!buffer)return;
@@ -3636,7 +3680,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       node.onended=function(){if(AD.source===node)adEnd(mode==='auto'?'خلص أذان '+NAME[prayer]+'.':'');};
       if(mode==='preview')node.start(0,0,Math.min(10,buffer.duration));else node.start();
       adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar);
-    }).catch(function(e){if(token===AD.serial)adEnd(AD.ctx&&AD.ctx.state!=='running'||e.name==='NotAllowedError'?adLocked():'الصوت ما اشتغلش. اتأكد من الإنترنت واضغط جرّب تاني.');}).finally(function(){clearTimeout(guard);});
+    }).catch(function(e){if(token===AD.serial)adEnd(AD.ctx&&AD.ctx.state!=='running'||e.name==='NotAllowedError'?adLocked():'الصوت ما اشتغلش. اتأكد من الإنترنت ودوس جرّب تاني.');}).finally(function(){clearTimeout(guard);});
   }
   function adTick(now,resuming) {
     if(!ST.times)return;
@@ -3701,6 +3745,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       s.classList.toggle('active', s.id === 's-' + name);
     });
     document.body.classList.toggle('in-reader', name === 'reader');
+    if (window.__ambSync) window.__ambSync();
     Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-go') === name);
     });
@@ -3855,7 +3900,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   function radioPause() {
     rdClear(); rdStopTimer();
     RD.state = 'idle'; rdPaint();
-    rdText('متوقف — اضغط تشغيل');
+    rdText('متوقف — دوس تشغيل');
   }
   function radioToggle() {
     if (RD.state === 'on' || RD.state === 'load') { radioPause(); return; }
@@ -3866,7 +3911,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   function radioInit() {
     rdPaint();
     if (RD.state === 'on') rdClock();
-    else if (RD.state === 'idle') rdText('اضغط تشغيل');
+    else if (RD.state === 'idle') rdText('دوس تشغيل');
     var b = rdEl('rdPlay');
     if (b && !b.__wired) { b.__wired = 1; b.addEventListener('click', radioToggle); }
     var m = rdEl('rdMiniStop');
@@ -3934,13 +3979,100 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     }, 30);
   }
 
+  /* ---------------- background ambience ---------------- */
+  var AMB = { on: false, snd: null, ramp: null, level: 0.06, blocked: false };
+  try { AMB.on = localStorage.getItem('aqbel_ambience') === 'on'; } catch (e) { }
+  function ambFadeTo(a, to, ms, thenPause) {
+    if (AMB.ramp) { clearInterval(AMB.ramp); AMB.ramp = null; }
+    var from = a.volume, t0 = Date.now();
+    AMB.ramp = setInterval(function () {
+      if (AMB.snd !== a) { clearInterval(AMB.ramp); AMB.ramp = null; return; }
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) { }
+      if (k >= 1) {
+        clearInterval(AMB.ramp); AMB.ramp = null;
+        if (thenPause) { try { a.pause(); } catch (e) { } }
+      }
+    }, 60);
+  }
+  function ambStart() {
+    if (!AMB.on || AMB.snd || AMB.blocked) return;
+    try {
+      var a = new Audio('./audio/birds.mp3');
+      a.loop = true; a.preload = 'auto'; a.volume = 0;
+      a.setAttribute('playsinline', ''); a.setAttribute('webkit-playsinline', '');
+      AMB.snd = a;
+      var p = a.play();
+      if (p && p.then) {
+        p.then(function () { if (AMB.snd === a) ambFadeTo(a, AMB.level, 1200); })['catch'](function () {
+          if (AMB.snd === a) { AMB.snd = null; try { a.pause(); } catch (e) { } }
+          AMB.blocked = true;
+        });
+      } else { ambFadeTo(a, AMB.level, 1200); }
+    } catch (e) { AMB.snd = null; }
+  }
+  function ambStop(ms) {
+    var a = AMB.snd; AMB.snd = null;
+    if (AMB.ramp) { clearInterval(AMB.ramp); AMB.ramp = null; }
+    if (!a) return;
+    if (a.paused) { try { a.pause(); } catch (e) { } return; }
+    var v = a.volume, dur = ms || 400, t0 = Date.now();
+    var id = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / dur);
+      try { a.volume = Math.max(0, v * (1 - k)); } catch (e) { }
+      if (k >= 1) { clearInterval(id); try { a.pause(); } catch (e) { } }
+    }, 40);
+  }
+  function ambBusy() {
+    try {
+      if (document.body.classList.contains('in-reader')) return true;
+      if (typeof audio !== 'undefined' && audio && !audio.paused) return true;
+      if (typeof adhSnd !== 'undefined' && adhSnd && !adhSnd.paused) return true;
+      if (typeof RD !== 'undefined' && RD && RD.snd && !RD.snd.paused) return true;
+      if (typeof AD !== 'undefined' && AD && AD.mode) return true;
+    } catch (e) { }
+    return false;
+  }
+  function ambSync() {
+    if (!AMB.on || ambBusy()) ambStop(400); else ambStart();
+  }
+  document.addEventListener('pointerdown', function () {
+    if (AMB.blocked) { AMB.blocked = false; ambSync(); }
+  }, { passive: true });
+  window.__ambSync = ambSync;
+  window.__ambToggle = function (on) {
+    AMB.on = !!on;
+    try { localStorage.setItem('aqbel_ambience', AMB.on ? 'on' : 'off'); } catch (e) { }
+    ambSync();
+  };
+  function applySoundPrefs() {
+    var sndOn = true;
+    try { sndOn = localStorage.getItem('aqbel_sound') !== 'off'; } catch (e) { }
+    var st = document.getElementById('soundToggle');
+    if (st) st.checked = sndOn;
+    var at = document.getElementById('ambToggle');
+    if (at) at.checked = AMB.on;
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     applyTheme();
     applyPattern();
     document.addEventListener('change', function (e) {
-      if (e.target && e.target.id === 'patToggle') { S.pattern = e.target.checked; save(); applyPattern(); }
+      if (!e.target) return;
+      if (e.target.id === 'patToggle') { S.pattern = e.target.checked; save(); applyPattern(); }
+      if (e.target.id === 'soundToggle') {
+        try { localStorage.setItem('aqbel_sound', e.target.checked ? 'on' : 'off'); } catch (err) { }
+        if (!e.target.checked) { try { birdStop(200); } catch (err) { } }
+        toast(e.target.checked ? 'صوت الافتتاح شغال' : 'صوت الافتتاح مقفول');
+      }
+      if (e.target.id === 'ambToggle') {
+        window.__ambToggle(e.target.checked);
+        toast(e.target.checked ? 'همس العصافير شغال في الخلفية' : 'همس العصافير مقفول');
+      }
     });
+    applySoundPrefs();
+    setInterval(function () { if (window.__ambSync) window.__ambSync(); }, 1500);
     applyPaper();
     /* splash */
     var splash = document.getElementById('splash');
@@ -4288,7 +4420,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (!absolute) {
       if (QB.absAt && QB.last - QB.absAt < 2500) return;
       QB.live = false; qbPaint();
-      qbState('قراءة البوصلة مش مطلقة على الشمال، فمش هعتمد عليها. السهم بيشاور على القبلة من الشمال. حرّك الموبايل على شكل ٨ وجرّب تاني.');
+      qbState('قراءة البوصلة مش مظبوطة على الشمال، فمش هعتمد عليها. السهم بيشاور على القبلة من الشمال. حرّك الموبايل على شكل ٨ وجرّب تاني.');
       return;
     }
     if (acc !== null && acc < 0) {
@@ -4331,7 +4463,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   function qbNeedGesture() {
     var btn = document.getElementById('qbEnable');
     if (btn) btn.hidden = false;
-    qbState('البوصلة محتاجة إذن من المتصفح. اضغط «شغّل البوصلة».');
+    qbState('البوصلة محتاجة إذن من المتصفح. دوس «شغّل البوصلة».');
   }
   function qbStart() {
     if (QB.on) return;
@@ -4660,7 +4792,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (!el) return;
     var f = (S.fav || []).slice().reverse();
     if (!f.length) {
-      el.innerHTML = '<div class="note">مفيش آيات في المفضلة. افتح أي آية واضغط «مفضلة».</div>';
+      el.innerHTML = '<div class="note">مفيش آيات في المفضلة. افتح أي آية ودوس «مفضلة».</div>';
       return;
     }
     el.innerHTML = f.map(function (x) {
@@ -4854,7 +4986,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       return '<div class="tm-card hide" data-tm="' + (i + 1) + '">' +
         '<span class="tm-n">' + arNum(i + 1) + '</span>' +
         '<span class="tm-t">' + t + '</span>' +
-        '<span class="tm-hint">اضغط للكشف</span></div>';
+        '<span class="tm-hint">دوس للكشف</span></div>';
     }).join('');
     var sel = document.getElementById('tmSurah');
     if (sel) sel.value = String(tmSurah);
@@ -5059,15 +5191,15 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       origin: 'المايك مش متاح من طريقة الفتح دي. افتح لينك التطبيق اللي بيبدأ بـ https في Chrome نفسه، مش من معاينة الملف جوّه التطبيق.',
       unsupported: 'المتصفح ده مفيهوش خدمة التعرّف على الكلام. افتح التطبيق في Chrome نفسه وحدّثه من Google Play لو على أندرويد.',
       policy: 'المعاينة دي مانعة المايك. افتح لينك التطبيق مباشرة في تبويب Chrome بدل معاينة الصفحة.',
-      permission: 'الإذن للمايك مش متاح. في Chrome، اضغط الرمز جنب العنوان، وافتح «الأذونات» واسمح بالميكروفون. ولو لسه، من إعدادات التليفون: التطبيقات ← Chrome ← الأذونات ← الميكروفون. بعدها اضغط المايك تاني.',
+      permission: 'الإذن للمايك مش متاح. في Chrome، دوس الرمز جنب العنوان، وافتح «الأذونات» واسمح بالميكروفون. ولو لسه، من إعدادات التليفون: التطبيقات ← Chrome ← الأذونات ← الميكروفون. بعدها دوس المايك تاني.',
       service: 'المتصفح مش قادر يشغّل خدمة التعرّف على الكلام، وده مش نفس إذن المايك. حدّث Chrome وجرّب في تبويب عادي. لو استمرت المشكلة، الخدمة ممكن ما تكونش متاحة على الجهاز ده.',
       capture: 'المتصفح مش قادر يوصل للمايك. اتأكد إن الميكروفون شغّال من إعدادات التليفون، واقفل أي تطبيق تاني بيستخدمه وجرّب تاني.',
       network: 'خدمة التعرّف على الكلام مردّتش. اتأكد من الإنترنت وجرّب تاني. لو النت شغّال، الخدمة نفسها ممكن تكون مش متاحة دلوقتي.',
       language: 'خدمة التعرّف على الكلام مش بتدعم العربي على الجهاز ده. جرّب تحديث المتصفح.',
-      quiet: 'مسمعناش كلام واضح. قرّب من المايك، واضغط عليه واقرأ الآية تاني.',
-      aborted: 'التسميع اتوقف قبل ما يكمّل. اضغط المايك لو عايز تبدأ تاني.',
-      ended: 'التسميع وقف. اضغط المايك لو عايز تكمّل.',
-      failed: 'مقدرناش نبدأ التسميع. جرّب تفتح التطبيق في Chrome نفسه واضغط المايك تاني.',
+      quiet: 'مسمعناش كلام واضح. قرّب من المايك، ودوس عليه واقرأ الآية تاني.',
+      aborted: 'التسميع اتوقف قبل ما يكمّل. دوس المايك لو عايز تبدأ تاني.',
+      ended: 'التسميع وقف. دوس المايك لو عايز تكمّل.',
+      failed: 'مقدرناش نبدأ التسميع. جرّب تفتح التطبيق في Chrome نفسه ودوس المايك تاني.',
       prompt: 'لو ظهر طلب إذن من Chrome، اختار «سماح» عشان يبدأ التسميع.'
     };
     var status = document.getElementById('vcFeedback');
@@ -5097,7 +5229,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     vcBtn(true);
     vcFeedback('prompt');
     var st = document.getElementById('vcState');
-    st.textContent = 'جاري فتح المايك…';
+    st.textContent = 'بنفتح المايك…';
     function mappedError(err) {
       if (err === 'not-allowed') return location.protocol === 'file:' || location.protocol === 'content:' ? 'origin' : 'permission';
       return ({'service-not-allowed':'service','audio-capture':'capture','network':'network','language-not-supported':'language','no-speech':'quiet','aborted':'aborted'})[err] || 'failed';
@@ -5271,14 +5403,14 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (nmT) { openName(+nmT.getAttribute('data-nm')); return; }
     if (t.closest('#nmCopy')) {
       var txtN = nameText();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txtN).then(function () { toast('اتنسخ'); }, function () { toast('مش قادر ينسخ'); });
-      else toast('مش قادر ينسخ');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txtN).then(function () { toast('اتنسخ'); }, function () { toast('مش قادر أنسخ'); });
+      else toast('مش قادر أنسخ');
       return;
     }
     if (t.closest('#nmShare')) {
       var txtS = nameText();
       if (navigator.share) navigator.share({ text: txtS }).catch(function () { });
-      else if (navigator.clipboard) navigator.clipboard.writeText(txtS).then(function () { toast('اتنسخ — الصقه في أي مكان'); }, function () { });
+      else if (navigator.clipboard) navigator.clipboard.writeText(txtS).then(function () { toast('اتنسخ — ألصقه في أي مكان'); }, function () { });
       return;
     }
     if (t.closest('#actPlay')) { playAyah(); return; }
@@ -5305,23 +5437,72 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
 </script>
 <script>
 (function () {
-  var prompt, row=document.getElementById('appInstall'), msg=document.getElementById('appInstallHelp');
-  function installed() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
-  function render() {
-    row.querySelector('span').textContent=installed() ? 'أقبل على شاشتك الرئيسية' : 'ثبّت أقبل على الموبايل';
-    row.disabled=installed();
+  var prompt = null;
+  var card = document.getElementById('installCard');
+  var btn = document.getElementById('installBtn');
+  var titleEl = document.getElementById('installTitle');
+  var subEl = document.getElementById('installSub');
+  var bodyEl = document.getElementById('instBody');
+  var sheetEl = document.getElementById('installSheet');
+
+  function installed() {
+    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   }
-  window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); prompt=event; });
-  window.addEventListener('appinstalled', function () { prompt=null; msg.hidden=true; render(); });
-  row.addEventListener('click', async function () {
-    if (installed()) return;
-    if (prompt) { var next=prompt; prompt=null; try { await next.prompt(); return; } catch (e) {} }
-    msg.textContent='في Chrome، اضغط ⋮ وبعدين «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق». على آيفون افتحه في Safari واضغط مشاركة ← «إضافة إلى الشاشة الرئيسية».';
-    msg.hidden=false;
+  function refresh() {
+    if (!card) return;
+    if (installed()) {
+      card.classList.add('done');
+      titleEl.textContent = 'أقبل متثبت على شاشتك';
+      subEl.textContent = 'بتفتحه من الأيقونة زي أي تطبيق.';
+    }
+  }
+  function steps() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var iosSafari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    var android = /Android/.test(ua);
+    var s = '';
+    if (iosSafari) {
+      s = '<div class="inst-step"><b>١</b><span>دوس زرار المشاركة في تحت الشاشة (المربع اللي فيه سهم لفوق).</span></div>' +
+          '<div class="inst-step"><b>٢</b><span>انزل في القائمة واختار «إضافة إلى الشاشة الرئيسية».</span></div>' +
+          '<div class="inst-step"><b>٣</b><span>دوس «إضافة» — الأيقونة هتظهر على شاشتك.</span></div>';
+    } else if (ios) {
+      s = '<div class="inst-step"><b>١</b><span>افتح اللينك في Safari — آيفون مش بيسمح بالتثبيت من كروم أو غيره.</span></div>' +
+          '<div class="inst-step"><b>٢</b><span>دوس زرار المشاركة، واختار «إضافة إلى الشاشة الرئيسية».</span></div>' +
+          '<div class="inst-step"><b>٣</b><span>دوس «إضافة».</span></div>';
+    } else if (android) {
+      s = '<div class="inst-step"><b>١</b><span>دوس النقط التلاتة ⋮ فوق على اليمين.</span></div>' +
+          '<div class="inst-step"><b>٢</b><span>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</span></div>' +
+          '<div class="inst-step"><b>٣</b><span>أكّد بـ«تثبيت» أو «إضافة».</span></div>';
+    } else {
+      s = '<div class="inst-step"><b>١</b><span>من قائمة المتصفح (⋮ أو المزيد) اختار «تثبيت أقبل» أو «إضافة إلى الشاشة الرئيسية».</span></div>' +
+          '<div class="inst-step"><b>٢</b><span>أكّد التثبيت — هيبقى ليه أيقونة زي أي تطبيق.</span></div>';
+    }
+    s += '<p class="inst-note">لو مش لاقي الخيار: اتأكد إنك فاتح اللينك في المتصفح نفسه، مش من جوه تطبيق تاني (زي واتساب أو فيسبوك).</p>' +
+         '<p class="inst-note">التثبيت بيدّي التطبيق أيقونة على شاشتك وبيخليه يشتغل من غير نت، وأحيانًا بيسمح بالصوت من أول لحظة.</p>';
+    return s;
+  }
+  window.openInstallSheet = function () {
+    if (!sheetEl) return;
+    bodyEl.innerHTML = steps();
+    sheetEl.classList.add('open');
+  };
+  window.closeInstallSheet = function (ev) {
+    if (ev && ev.target && ev.target.id !== 'installSheet') return;
+    if (sheetEl) sheetEl.classList.remove('open');
+  };
+  window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); prompt = event; });
+  window.addEventListener('appinstalled', function () { prompt = null; refresh(); });
+  if (btn) btn.addEventListener('click', async function () {
+    if (installed()) { refresh(); return; }
+    if (prompt) {
+      var next = prompt; prompt = null;
+      try { await next.prompt(); return; } catch (e) { }
+    }
+    window.openInstallSheet();
   });
-  render();
-  if ('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); },{once:true});
-})();
+  refresh();
+  if ('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); },{once:true});})();
 </script>
 <script>
 /* tap light: a small burst from the touched spot, never blocking the action */
