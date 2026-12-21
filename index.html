@@ -1681,6 +1681,8 @@ body.in-reader .nav{display:none}
 .rem-bar .rb-t{flex:1;font-family:var(--display);font-size:13px;line-height:1.8;color:#F6EBCF}
 .rem-bar button{border:1px solid rgba(198,161,91,.5);background:rgba(198,161,91,.14);color:var(--gold-2);font-family:var(--ui);font-size:11px;font-weight:700;padding:6px 11px;border-radius:9px}
 
+.block p.priv-line{margin:9px 0 2px;font-size:10.5px;line-height:1.9;color:var(--muted);font-weight:500}
+
 /* ---- نوع تنبيه الأذان ---- */
 .ad-prayers{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
 .ad-prayers button{padding:7px 11px;border-radius:11px;border:1px solid var(--line);background:var(--cream-2);font-family:var(--ui);font-size:11.5px;font-weight:700;color:#8B8471}
@@ -2293,36 +2295,6 @@ body.in-reader .nav{display:none}
     <button type="button" id="remStop">وقّف</button>
   </div>
 
-  <!-- ===================== PRIVACY (v52.2) ===================== -->
-  <section class="screen" id="s-privacy">
-    <div class="page-head">
-      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">الخصوصية</div><div class="page-sub">إيه اللي بنجمعه وإيه اللي مش بنجمعه</div></div>
-    </div>
-    <div class="block">
-      <h3>إحصائيات مجهولة الهوية بس</h3>
-      <p>بنستخدم Google Analytics عشان نعرف التطبيق بيتستخدم إزاي ونحسّنه. اللي بيتسجّل:</p>
-      <p>• عدد الزيارات وعدد الناس اللي بتفتح التطبيق.<br>
-      • الأقسام اللي بتتفتح (زي الأذكار أو المواقيت أو المكتبة) — أسماء الأقسام بس.<br>
-      • نوع الجهاز والمتصفح، والبلد تقريباً (مش العنوان بالتفصيل).</p>
-    </div>
-    <div class="block">
-      <h3>اللي مش بيتسجّل أبداً</h3>
-      <p>• أي حاجة عن صلاتك أو مواقيتك أو أذكارك أو قراءتك أو تسميعك أو حفظك.<br>
-      • أي نص بتكتبه في التطبيق: البحث، الملاحظات، أي حاجة.<br>
-      • اسمك أو إيميلك أو رقم تليفونك أو أي بيانات شخصية. مفيش تسجيل دخول في التطبيق أصلاً.</p>
-    </div>
-    <div class="block">
-      <h3>مفيش إعلانات ومفيش بيع بيانات</h3>
-      <p>مفيش إعلانات في أقبل، ومفيش أي بيانات بتتباع أو بتتشارك مع حد لأي غرض تجاري. الإحصائيات بتتظبط بحيث عنوان الـIP يتحذف قبل التخزين، وإشارات الإعلانات والتخصيص مقفولة.</p>
-    </div>
-    <div class="block">
-      <h3>لو مش عايز الإحصائيات</h3>
-      <p>تقدر تمنعها من إعدادات المتصفح: خيار «Do Not Track»، أو مانع الإعلانات، أو حجب google-analytics.com. التطبيق بيفضل شغال عادي بكل حاجة.</p>
-    </div>
-    <div class="note">الأذكار والقرآن والتفسير والكتب كلها بتتحمّل على جهازك، والبحث اللي بتكتبه بيفضل في المتصفح ومش بيتبعت لأي مكان. الإحصائيات بتتظبط على <b>anonymize_ip</b> ومن غير إشارات إعلانات أو تخصيص.</div>
-  </section>
-
   <!-- ===================== MORE ===================== -->
   <section class="screen" id="s-more">
     <div class="page-head">
@@ -2341,7 +2313,7 @@ body.in-reader .nav{display:none}
       <h3>التطبيق</h3>
       <button class="row-item as-btn" onclick="go('settings')"><span>الإعدادات — المدينة والحساب</span><span class="rt" id="moreCity">الإسكندرية</span></button>
       <button class="row-item as-btn" onclick="go('sources')"><span>المصادر والنسخ</span><span class="rt">‹</span></button>
-      <button class="row-item as-btn" type="button" onclick="go('privacy')"><span>الخصوصية — إيه اللي بنجمعه وإيه اللي مش بنجمعه</span><span class="rt">‹</span></button>
+      <p class="priv-line">إحصائيات مجهولة الهوية تساعدنا نطوّر التطبيق، من غير أي بيانات شخصية.</p>
       <button class="row-item as-btn" type="button" onclick="go('adhan')"><span>صوت الأذان وتجربته</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('radio')"><span>إذاعة القرآن الكريم — اختار القارئ</span><span class="rt">‹</span></button>
        <button class="row-item as-btn" type="button" onclick="go('hifz')"><span>حفظ بالتكرار — تكرار الآية والمقطع</span><span class="rt">‹</span></button>
@@ -4599,7 +4571,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'privacy'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
