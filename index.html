@@ -2122,6 +2122,12 @@ body.in-reader .nav{display:none}
     </div>
 
     <div class="block">
+      <h3>صوت العصافير</h3>
+      <p class="hint" style="margin:0 0 10px">همس عصافير هادي في الخلفية، مقفول من الأول. لو حبيته شغّله من هنا، وبيتوقف لوحده جوه المصحف ووقت الأذان أو القرآن.</p>
+      <label class="ad-toggle"><input type="checkbox" id="ambToggle"><span>شغّل صوت العصافير في الخلفية</span></label>
+      <button type="button" class="mini-btn" id="ambSample" style="margin-top:10px">جرّبه ٦ ثواني</button>
+    </div>
+    <div class="block">
       <h3>الخلفية الزخرفية</h3>
       <p class="hint" style="margin:0 0 10px">زخرفة إسلامية خفيفة ورا شاشات التطبيق، وإطار ذهبي رفيع عند الأطراف. لو حسّيت إنها بتشوّش القراءة اقفلها من هنا.</p>
       <label class="ad-toggle"><input type="checkbox" id="patToggle"><span>خلفية زخرفية</span></label>
@@ -4200,14 +4206,90 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     }, 30);
   }
 
-  /* العصافير في الخلفية اتشالت بطلب من صاحب التطبيق — صوت العصافير بقى في شاشة البداية بس. */
-  window.__ambSync = function () { };
-
+  /* ---------------- background ambience ---------------- */
+  var AMB = { on: false, snd: null, ramp: null, level: 0.07, blocked: false };
+  /* مقفول من الأول — اللي يفتح التطبيق ما يسمعش عصافير. بيفتحه هو بنفسه من الإعدادات. */
+  try { AMB.on = localStorage.getItem('aqbel_ambience') === 'on'; } catch (e) { }
+  function ambFadeTo(a, to, ms, thenPause) {
+    if (AMB.ramp) { clearInterval(AMB.ramp); AMB.ramp = null; }
+    var from = a.volume, t0 = Date.now();
+    AMB.ramp = setInterval(function () {
+      if (AMB.snd !== a) { clearInterval(AMB.ramp); AMB.ramp = null; return; }
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) { }
+      if (k >= 1) {
+        clearInterval(AMB.ramp); AMB.ramp = null;
+        if (thenPause) { try { a.pause(); } catch (e) { } }
+      }
+    }, 60);
+  }
+  function ambStart() {
+    if (!AMB.on || AMB.snd || AMB.blocked) return;
+    try {
+      var a = new Audio('./audio/birds.mp3');
+      a.loop = true; a.preload = 'auto'; a.volume = 0;
+      a.setAttribute('playsinline', ''); a.setAttribute('webkit-playsinline', '');
+      AMB.snd = a;
+      var p = a.play();
+      if (p && p.then) {
+        p.then(function () { if (AMB.snd === a) ambFadeTo(a, AMB.level, 1200); })['catch'](function () {
+          if (AMB.snd === a) { AMB.snd = null; try { a.pause(); } catch (e) { } }
+          AMB.blocked = true;
+        });
+      } else { ambFadeTo(a, AMB.level, 1200); }
+    } catch (e) { AMB.snd = null; }
+  }
+  function ambStop(ms) {
+    var a = AMB.snd; AMB.snd = null;
+    if (AMB.ramp) { clearInterval(AMB.ramp); AMB.ramp = null; }
+    if (!a) return;
+    if (a.paused) { try { a.pause(); } catch (e) { } return; }
+    var v = a.volume, dur = ms || 400, t0 = Date.now();
+    var id = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / dur);
+      try { a.volume = Math.max(0, v * (1 - k)); } catch (e) { }
+      if (k >= 1) { clearInterval(id); try { a.pause(); } catch (e) { } }
+    }, 40);
+  }
+  function ambBusy() {
+    try {
+      if (document.body.classList.contains('in-reader')) return true;
+      if (typeof audio !== 'undefined' && audio && !audio.paused) return true;
+      if (typeof adhSnd !== 'undefined' && adhSnd && !adhSnd.paused) return true;
+      if (typeof RD !== 'undefined' && RD && RD.snd && !RD.snd.paused) return true;
+      if (typeof AD !== 'undefined' && AD && AD.mode) return true;
+    } catch (e) { }
+    return false;
+  }
+  function ambSync() {
+    if (!AMB.on || ambBusy()) ambStop(400); else ambStart();
+  }
+  document.addEventListener('pointerdown', function () {
+    if (AMB.blocked) { AMB.blocked = false; ambSync(); }
+  }, { passive: true });
+  window.__ambSync = ambSync;
+  window.__ambSample = function () {
+    if (AMB.snd) { ambStop(300); toast('صوت العصافير وقف'); return; }
+    var was = AMB.on;
+    AMB.on = true; AMB.blocked = false; ambStart();
+    toast('صوت العصافير شغال — هيقف لوحده بعد ٦ ثواني');
+    setTimeout(function () { if (!was) { AMB.on = false; } ambStop(500); }, 6000);
+  };
+  window.__ambToggle = function (on) {
+    AMB.on = !!on;
+    try { localStorage.setItem('aqbel_ambience', AMB.on ? 'on' : 'off'); } catch (e) { }
+    ambSync();
+  };
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'ambSample') { try { window.__ambSample(); } catch (err) { } }
+  });
   function applySoundPrefs() {
     var sndOn = true;
     try { sndOn = localStorage.getItem('aqbel_sound') !== 'off'; } catch (e) { }
     var st = document.getElementById('soundToggle');
     if (st) st.checked = sndOn;
+    var at = document.getElementById('ambToggle');
+    if (at) at.checked = AMB.on;
   }
 
   /* ---------------- boot ---------------- */
@@ -4222,8 +4304,14 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
         if (!e.target.checked) { try { birdStop(200); } catch (err) { } }
         toast(e.target.checked ? 'صوت الافتتاح شغال' : 'صوت الافتتاح مقفول');
       }
+      if (e.target.id === 'ambSample') { window.__ambSample(); }
+      if (e.target.id === 'ambToggle') {
+        window.__ambToggle(e.target.checked);
+        toast(e.target.checked ? 'همس العصافير شغال في الخلفية' : 'همس العصافير مقفول — مش هيشتغل غير لما تفتحه من هنا');
+      }
     });
     applySoundPrefs();
+    setInterval(function () { if (window.__ambSync) window.__ambSync(); }, 1500);
     applyPaper();
     /* splash */
     var splash = document.getElementById('splash');
