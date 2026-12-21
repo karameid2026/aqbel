@@ -1626,6 +1626,71 @@ body.in-reader .nav{display:none}
 .hz-bar .hzb-t i{display:block;font-size:10.5px;color:var(--muted);font-style:normal;margin-top:2px}
 .hz-bar button{flex:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--gold-2);font-size:13px;display:flex;align-items:center;justify-content:center}
 .hz-bar button.hzb-sp{width:auto;padding:0 10px;font-size:11.5px}
+/* ================= v52: أذكار بأقسام · مكتبة كتب · منبهات · نوع التنبيه ================= */
+/* ---- أذكار ---- */
+.adh-search{margin:12px 18px 0;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.adh-search input{flex:1;border:0;background:transparent;font-family:var(--ui);font-size:12.5px;color:var(--ink);outline:none}
+.adh-search input::placeholder{color:var(--muted)}
+.adh-search .ads-x{width:22px;height:22px;border-radius:50%;border:0;background:rgba(198,161,91,.16);color:var(--gold-3);font-size:13px;line-height:1;padding:0}
+.adh-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 18px 0}
+.adh-cat{display:flex;flex-direction:column;gap:4px;padding:12px 13px;border-radius:16px;text-align:start;border:1px solid var(--line);background:linear-gradient(180deg,var(--paper),var(--cream-2));box-shadow:var(--shadow-soft)}
+.adh-cat b{font-family:var(--display);font-size:14.5px;font-weight:700;color:var(--green-800);line-height:1.5}
+.adh-cat small{font-size:10px;font-weight:600;color:var(--gold-3)}
+.adh-crumb{display:flex;align-items:center;gap:7px;margin:12px 18px 0;padding:8px 12px;border-radius:12px;background:rgba(198,161,91,.1);border:1px solid rgba(198,161,91,.24);font-size:11.5px;font-weight:600;color:var(--green-800)}
+.adh-crumb button{border:0;background:transparent;font-family:var(--ui);font-size:11.5px;font-weight:700;color:var(--gold-3);padding:0}
+.adh-crumb .ac-sep{color:rgba(198,161,91,.6)}
+.adh-res-h{margin:14px 18px 0;font-size:11px;font-weight:700;color:var(--gold-3)}
+.adh-item .adh-tag{font-size:9px;color:var(--muted);font-weight:600;margin-inline-start:6px}
+
+/* ---- مكتبة الكتب ---- */
+.vol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 18px 0}
+.vol-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 6px 11px;border-radius:15px;border:1px solid rgba(198,161,91,.4);background:linear-gradient(180deg,#144C34,#07241A);box-shadow:var(--shadow-soft);color:#F3E3BB}
+.vol-card b{font-family:var(--display);font-size:17px;line-height:1.3;color:#E8CE93}
+.vol-card small{font-size:9px;color:rgba(243,227,187,.8);font-weight:600}
+.vol-card .vc-rule{width:26px;height:1px;background:rgba(198,161,91,.5);margin:3px 0}
+.lib-res{margin:10px 18px 0}
+.lib-res .lr{display:flex;flex-direction:column;gap:2px;width:100%;text-align:start;padding:11px 13px;border-bottom:1px solid var(--line-soft);background:transparent;border-left:0;border-right:0;border-top:0}
+.lib-res .lr b{font-size:12.5px;font-weight:600;color:var(--green-800);line-height:1.7}
+.lib-res .lr small{font-size:9.5px;color:var(--gold-3);font-weight:700}
+.bk-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 18px 0;padding:7px 9px;border-radius:13px;background:var(--panel,#FFFDF8);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.bk-bar .bk-t{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-bar .bk-btns{display:flex;gap:5px;flex:0 0 auto}
+.bk-bar button{border:1px solid rgba(198,161,91,.45);background:rgba(198,161,91,.12);color:var(--gold-3);font-family:var(--ui);font-size:10.5px;font-weight:700;padding:5px 7px;border-radius:9px;white-space:nowrap}
+.bk-bar button:disabled{opacity:.35}
+.bk-body{margin:12px 18px 0}
+.bk-sec{margin:0 0 18px}
+.bk-sec h4{margin:0 0 7px;font-family:var(--display);font-size:15px;font-weight:700;color:var(--green-700);line-height:1.7;padding-inline-start:11px;border-inline-start:3px solid var(--gold)}
+.bk-sec p{margin:0 0 9px;font-family:"Scheherazade","Amiri",serif;line-height:2.15;color:var(--body);white-space:pre-line;text-align:justify}
+.bk-more{display:block;width:calc(100% - 36px);margin:6px 18px 18px;padding:12px;border-radius:13px;border:1px dashed rgba(198,161,91,.5);background:rgba(198,161,91,.08);font-family:var(--ui);font-size:12px;font-weight:700;color:#8A6A2F}
+
+/* ---- منبهات ---- */
+.rem-card{margin:12px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.rem-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rem-top b{font-family:var(--display);font-size:15px;font-weight:700;color:var(--green-800)}
+.rem-top small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:2px}
+.rem-sw{position:relative;width:46px;height:26px;flex:none;border-radius:20px;background:#E3D9C2;border:0;transition:background .18s}
+.rem-sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.rem-sw.on{background:#1A5C40}
+.rem-sw.on:after{transform:translateX(-20px)}
+.rem-rows{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+.rem-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:11.5px;font-weight:600;color:var(--green-800)}
+.rem-row select,.rem-row input[type=time]{font-family:var(--ui);font-size:11.5px;font-weight:700;color:var(--green-700);background:var(--cream-2);border:1px solid var(--line);border-radius:9px;padding:5px 8px}
+.rem-next{margin-top:8px;font-size:10.5px;color:var(--gold-3);font-weight:700}
+.rem-bar{position:fixed;inset-inline:12px;bottom:84px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,var(--green-800),var(--green-950));color:var(--gold-4);box-shadow:0 18px 40px -18px rgba(7,36,26,.9);border:1px solid rgba(198,161,91,.4)}
+.rem-bar[hidden]{display:none}
+.rem-bar .rb-t{flex:1;font-family:var(--display);font-size:13px;line-height:1.8;color:#F6EBCF}
+.rem-bar button{border:1px solid rgba(198,161,91,.5);background:rgba(198,161,91,.14);color:var(--gold-2);font-family:var(--ui);font-size:11px;font-weight:700;padding:6px 11px;border-radius:9px}
+
+/* ---- نوع تنبيه الأذان ---- */
+.ad-prayers{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.ad-prayers button{padding:7px 11px;border-radius:11px;border:1px solid var(--line);background:var(--cream-2);font-family:var(--ui);font-size:11.5px;font-weight:700;color:#8B8471}
+.ad-prayers button.on{background:#1A5C40;border-color:#1A5C40;color:#E8CE93}
+
+.bk-bar .bk-t{background:transparent;border:0;font-family:var(--ui);text-align:start;padding:0;cursor:pointer;text-decoration:underline dotted rgba(198,161,91,.6);text-underline-offset:3px}
+.bk-idx-h{margin:4px 0 10px;font-size:12px;font-weight:700;color:var(--gold-3)}
+.bk-idx{display:flex;flex-direction:column}
+.bk-idx button{width:100%;text-align:start;padding:10px 12px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;font-family:var(--display);font-size:13.5px;line-height:1.7;color:var(--ink)}
+.vol-grid{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -2000,17 +2065,18 @@ body.in-reader .nav{display:none}
   </section>
 
   <!-- ===================== ADHKAR ===================== -->
+    <!-- ===================== ADHKAR (v52) ===================== -->
   <section class="screen" id="s-adhkar">
     <div class="page-head">
       <button class="icon-btn" onclick="go('home')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">الأذكار</div><div class="page-sub">من كتاب حصن المسلم</div></div>
+      <div><div class="page-title">الأذكار</div><div class="page-sub">حصن المسلم — ١٣٢ باباً · ٢٦٧ ذكر</div></div>
     </div>
-    <div class="seg" id="adhkarSeg">
-      <button class="on" data-seg="أذكار">أذكار</button>
-      <button data-seg="أدعية">أدعية</button>
+    <div class="adh-search">
+      <input id="adhQ" type="search" inputmode="search" placeholder="دوّر على ذكر… (مثال: السفر)" aria-label="بحث في الأذكار">
+      <button class="ads-x" type="button" id="adhQx" aria-label="مسح البحث">×</button>
     </div>
     <div id="adhkarList"></div>
-    <div class="note">المصدر: «حصن المسلم من أذكار الكتاب والسنة» — سعيد بن علي بن وهف القحطاني، من النسخة المنشورة على hisnmuslim.com. كل ذكر مكتوب تحته بابه في الكتاب.</div>
+    <div class="note">المصدر: «حصن المسلم من أذكار الكتاب والسنة» — سعيد بن علي بن وهف القحطاني، ١٣٢ باباً و٢٦٧ ذكراً، من النسخة الرقمية على hisnmuslim.com. التقسيم للأبواب (١٢ قسم) ترتيب في التطبيق لتسهيل الوصول، والنص زي ما هو في الكتاب، وكل ذكر مكتوب تحته بابه.</div>
   </section>
 
   <!-- ===================== TASBIH ===================== -->
@@ -2151,12 +2217,75 @@ body.in-reader .nav{display:none}
       <button class="mini-btn ad-test" type="button" id="adhanTest" aria-pressed="false">جرّب الأذان</button>
     </div>
     <div class="block ad-block">
+      <h3>نوع التنبيه</h3>
+      <div class="seg" id="adTypeSeg">
+        <button type="button" data-adtype="full" class="on">أذان كامل</button>
+        <button type="button" data-adtype="takbir">تكبيرات فقط</button>
+        <button type="button" data-adtype="notify">إشعار</button>
+        <button type="button" data-adtype="off">بدون</button>
+      </div>
+      <p class="ad-hint">«تكبيرات فقط» بيشغّل أول ٣٠ ثانية من الأذان — التكبيرات الافتتاحية. «إشعار» بيهزّ الموبايل ويظهر تنبيه من غير صوت. «بدون» بيقفل التنبيه خالص.</p>
+    </div>
+    <div class="block ad-block">
+      <h3>الأذان لأي صلاة</h3>
+      <p class="ad-hint">دوس على اسم الصلاة عشان تشيل الأذان منها أو ترجّعه.</p>
+      <div class="ad-prayers" id="adPrayers"></div>
+    </div>
+    <div class="block ad-block">
       <h3>صوت الظهر والعصر والمغرب والعشاء</h3>
       <p class="ad-hint">اسمع أول ١٠ ثواني قبل ما تختار. للفجر تسجيل مخصوص فيه «الصلاة خير من النوم».</p>
       <div id="adhanChoices" role="group" aria-label="أصوات الأذان"></div>
       <p class="ad-credit">التسجيلات من ويكيميديا كومنز وفري ساوند · <button type="button" class="ad-credit-btn" data-go="sources">المصادر والتراخيص</button></p>
     </div>
   </section>
+  <!-- ===================== LIBRARY (v52) ===================== -->
+  <section class="screen" id="s-library">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">مكتبة الكتب</div><div class="page-sub">البداية والنهاية — ابن كثير</div></div>
+    </div>
+    <div class="adh-search">
+      <input id="libQ" type="search" inputmode="search" placeholder="دوّر في فهرس الكتاب… (مثال: خلق العرش)" aria-label="بحث في الفهرس">
+      <button class="ads-x" type="button" id="libQx" aria-label="مسح البحث">×</button>
+    </div>
+    <div class="lib-res" id="libRes"></div>
+    <div class="vol-grid" id="libVols"></div>
+    <div class="note" id="libNote">البداية والنهاية للإمام ابن كثير (ت ٧٧٤هـ) — النص الكامل ٢٠ جزءاً، مقسّم على الأجزاء. النص من طبعة دار هجر (تحقيق عبد الله بن عبد المحسن التركي) كما هو في نسخة المكتبة الشاملة، ومنسوخ بلا صور صفحات. الجزء بيتحمّل أول مرة تفتحه وبعد كده بيفضل على جهازك.</div>
+  </section>
+
+  <!-- ===================== BOOK READER (v52) ===================== -->
+  <section class="screen" id="s-bookread">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('library')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title" id="bkTitle">البداية والنهاية</div><div class="page-sub" id="bkSub">الجزء الأول</div></div>
+    </div>
+    <div class="bk-bar">
+      <button class="bk-t" id="bkPos" type="button" aria-label="فهرس الجزء">—</button>
+      <span class="bk-btns">
+        <button id="bkPrev" type="button" aria-label="الجزء السابق">‹ السابق</button>
+        <button id="bkFont" type="button" aria-label="حجم الخط">حجم الخط</button>
+        <button id="bkNext" type="button" aria-label="الجزء التالي">التالي ›</button>
+      </span>
+    </div>
+    <div class="bk-body" id="bkBody"></div>
+    <button class="bk-more" id="bkMore" type="button" hidden>كمّل القراءة</button>
+  </section>
+
+  <!-- ===================== REMINDERS (v52) ===================== -->
+  <section class="screen" id="s-remind">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">منبهات التذكير</div><div class="page-sub">ذكر الله والصلاة على النبي على فترات</div></div>
+    </div>
+    <div id="remCards"></div>
+    <div class="note">المنبه بيشتغل والتطبيق مفتوح قدامك، أو مفتوح في الخلفية والموبايل صاحي. المتصفح مش بيسمح للتطبيق يشغّل صوت وهو مقفول خالص، فسيب أقبل مفتوح لو عايزه يفضل يذكّرك. الصوت من تسجيلات الأذكار اللي جوه التطبيق وبيشتغل من غير نت.</div>
+  </section>
+
+  <div class="rem-bar" id="remBar" hidden>
+    <span class="rb-t" id="remTxt"></span>
+    <button type="button" id="remStop">وقّف</button>
+  </div>
+
   <!-- ===================== MORE ===================== -->
   <section class="screen" id="s-more">
     <div class="page-head">
@@ -2178,6 +2307,7 @@ body.in-reader .nav{display:none}
       <button class="row-item as-btn" type="button" onclick="go('adhan')"><span>صوت الأذان وتجربته</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('radio')"><span>إذاعة القرآن الكريم — اختار القارئ</span><span class="rt">‹</span></button>
        <button class="row-item as-btn" type="button" onclick="go('hifz')"><span>حفظ بالتكرار — تكرار الآية والمقطع</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('remind')"><span>منبهات التذكير — ذكر وصلاة على النبي</span><span class="rt">‹</span></button>
     </div>
     <button class="stats-card" onclick="go('stats')">
       <div class="sc-top"><span>طاب يومك</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><path d="M12 8v6M9 11h6"/></svg></div>
@@ -2188,6 +2318,7 @@ body.in-reader .nav{display:none}
       <h3>المعرفة</h3>
       <button class="row-item as-btn" onclick="go('qa')"><span>أسئلة وأجوبة ومسابقات</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('books')"><span>مكتبة التفسير</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('library')"><span>مكتبة الكتب — البداية والنهاية بالأجزاء</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('names')"><span>أسماء الله الحسنى</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('stories')"><span>قصص الأنبياء</span><span class="rt">‹</span></button>
     </div>
@@ -2652,6 +2783,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     asr: 1,
     reciter: 'minshawi',
     adhanOn: false,
+    adhanType: 'full',
+    adhanPrayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
     adhanVoice: 'makkah',
     waqfa: null,
     theme: 'green',
@@ -2679,6 +2812,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
             asr: o.asr || DEF.asr,
             reciter: o.reciter || DEF.reciter,
             adhanOn: o.adhanOn === true,
+            adhanType: (o.adhanType === 'takbir' || o.adhanType === 'notify' || o.adhanType === 'off') ? o.adhanType : 'full',
+            adhanPrayers: (o.adhanPrayers && typeof o.adhanPrayers === 'object') ? o.adhanPrayers : JSON.parse(JSON.stringify(DEF.adhanPrayers)),
             adhanVoice: typeof o.adhanVoice === 'string' && o.adhanVoice !== 'fajr' ? o.adhanVoice : DEF.adhanVoice,
             waqfa: o.waqfa || null,
             theme: o.theme || DEF.theme,
@@ -3656,29 +3791,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
 
-  function renderAdhkar() {
-    var box = document.getElementById('adhkarList');
-    var html = '';
-    D.adhkar.forEach(function (ch) {
-      if (ch.group !== adhkarGroup) return;
-      html += '<div class="adh-card" data-ch="' + ch.id + '">' +
-        '<button class="adh-head"><span>' + ch.title + '</span>' +
-        '<span class="adh-count">' + ch.items.length + ' ذكر ‹</span></button>' +
-        '<div class="adh-body">';
-      ch.items.forEach(function (it, ii) {
-        var aid = ch.id + '-' + ii;
-        var hasSnd = ADH_AUDIO.indexOf(aid) >= 0;
-        html += '<div class="adh-item"><div class="adh-text">' + it.t + '</div>' +
-          '<div class="adh-foot"><span class="adh-src">حصن المسلم — ' + ch.title + '</span>' +
-          (hasSnd ? '<button class="adh-play" data-adh-play="' + aid + '" aria-label="اسمع الذكر">' +
-            '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5.6v12.8l10-6.4z" fill="currentColor"/></svg></button>' +
-            '<span class="adh-ai">صوت آلي</span>' : '') +
-          (it.r > 1 ? '<span class="adh-rep">×' + it.r + '</span>' : '') + '</div></div>';
-      });
-      html += '</div></div>';
-    });
-    box.innerHTML = html;
-  }
+  function renderAdhkar() { try { window.ADHX && window.ADHX.init(); } catch (e) { } }
 
   /* ---------------- settings ---------------- */
   function renderCities() {
@@ -3834,6 +3947,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   function adStart(v,mode,prayer,at){
     if(AD.mode===mode&&(mode==='test'||mode==='preview'&&AD.voice===v.id)){adEnd('وقفنا الصوت.');return;}
     adEnd();
+    if(mode==='auto'&&(S.adhanType||'full')==='notify'){try{if(navigator.vibrate)navigator.vibrate([200,120,200]);}catch(e){} adSay('حان وقت '+NAME[prayer]+' — تنبيه بدون صوت.'); return;}
     if(mode==='auto'&&(!AD.ctx||AD.ctx.state!=='running')){adSay('أذان '+NAME[prayer]+' ما اشتغلش. '+adLocked(),prayer);return;}
     if(document.hidden){if(mode==='auto')adSay(adMiss(prayer));return;}
     try{radioPause();}catch(e){}
@@ -3850,17 +3964,17 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       if(audio){audio.pause();audio=null;setPlay(false);}
       var node=AD.ctx.createBufferSource(); node.buffer=buffer; node.connect(AD.ctx.destination); AD.source=node;
       node.onended=function(){if(AD.source===node)adEnd(mode==='auto'?'خلص أذان '+NAME[prayer]+'.':'');};
-      if(mode==='preview')node.start(0,0,Math.min(10,buffer.duration));else node.start();
+      if(mode==='preview')node.start(0,0,Math.min(10,buffer.duration));else if(mode==='auto'&&(S.adhanType||'full')==='takbir')node.start(0,0,Math.min(30,buffer.duration));else node.start();
       adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar);
     }).catch(function(e){if(token===AD.serial)adEnd(AD.ctx&&AD.ctx.state!=='running'||e.name==='NotAllowedError'?adLocked():'الصوت ما اشتغلش. اتأكد من الإنترنت ودوس جرّب تاني.');}).finally(function(){clearTimeout(guard);});
   }
   function adTick(now,resuming) {
     if(!ST.times)return;
     if(adSig()!==AD.sig){AD.sig=adSig();AD.last=now;adRemember(now);return;}
-    if(!S.adhanOn||now<AD.last){AD.last=now; return;}
+    if(!S.adhanOn||(S.adhanType||'full')==='off'||now<AD.last){AD.last=now; return;}
     var from=AD.last; AD.last=now;
     var hits=[];
-    [ST.yesterday,ST.times,ST.tomorrow].forEach(function(row){PRAYERS.forEach(function(k){var t=row[k].getTime();if(t>from&&t<=now)hits.push({at:t,k:k});});});
+    [ST.yesterday,ST.times,ST.tomorrow].forEach(function(row){PRAYERS.forEach(function(k){var t=row[k].getTime();if(t>from&&t<=now&&!(S.adhanPrayers&&S.adhanPrayers[k]===false))hits.push({at:t,k:k});});});
     if(hits.length){
       hits.sort(function(a,b){return a.at-b.at;});
       var hit=hits[hits.length-1];
@@ -3907,8 +4021,530 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     window.addEventListener('pagehide',function(){adRemember(AD.last||Date.now());});
   }
 
+/* ================= v52 modules: أذكار · مكتبة · منبهات · نوع التنبيه ================= */
+(function () {
+  'use strict';
+  var doc = document;
+  function el(id) { return doc.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+    });
+  }
+  function nrm(t) {
+    return String(t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+  }
+  function n2(x) { try { return arNum(x); } catch (e) { return String(x); } }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  var snd = null, sndSrc = '';
+  function play(url) {
+    if (!snd) { snd = new Audio(); snd.preload = 'none'; }
+    if (sndSrc === url && !snd.paused) { snd.pause(); sndSrc = ''; return false; }
+    try { snd.pause(); } catch (e) { }
+    snd.src = url; sndSrc = url;
+    var p = snd.play();
+    if (p && p.catch) p.catch(function () { try { toast('الصوت مش راضي يشتغل — اتأكد من النت'); } catch (e) { } });
+    return true;
+  }
+
+  /* ======================= ١) الأذكار ======================= */
+  var ADH = { data: null, wait: null, st: { cat: '', ch: 0, q: '' } };
+
+  function adhLoad() {
+    if (ADH.data) return Promise.resolve(ADH.data);
+    if (ADH.wait) return ADH.wait;
+    ADH.wait = fetch('./adhkar.json').then(function (r) {
+      if (!r.ok) throw Error('http');
+      return r.json();
+    }).then(function (d) { ADH.data = d; return d; });
+    ADH.wait.catch(function () { ADH.wait = null; });
+    return ADH.wait;
+  }
+
+  function itemHtml(ch, it, i, tag) {
+    var key = ch.id + '-' + i;
+    var hasLocal = false;
+    try { hasLocal = ADH_AUDIO.indexOf(key) >= 0; } catch (e) { }
+    var btn = hasLocal
+      ? '<button class="adh-play" data-adh-play="' + key + '" aria-label="اسمع الذكر"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5.6v12.8l10-6.4z" fill="currentColor"/></svg></button>'
+      : (it.a ? '<button class="adh-play" data-adh-url="' + esc(it.a) + '" aria-label="اسمع الذكر"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5.6v12.8l10-6.4z" fill="currentColor"/></svg></button>' : '');
+    return '<div class="adh-item"><div class="adh-text">' + esc(it.t) + '</div>' +
+      '<div class="adh-foot"><span class="adh-src">حصن المسلم — ' + esc(ch.title) + (tag ? '<span class="adh-tag">' + esc(tag) + '</span>' : '') + '</span>' +
+      btn + (it.r > 1 ? '<span class="adh-rep">×' + n2(it.r) + '</span>' : '') + '</div></div>';
+  }
+
+  function adhPaint() {
+    var box = el('adhkarList');
+    if (!box || !ADH.data) return;
+    var d = ADH.data, html = '';
+    if (ADH.st.q) {
+      var q = nrm(ADH.st.q), hits = [];
+      d.cats.forEach(function (c) {
+        c.chs.forEach(function (ch) {
+          ch.items.forEach(function (it, i) { if (nrm(it.t).indexOf(q) >= 0) hits.push({ c: c, ch: ch, it: it, i: i }); });
+        });
+      });
+      var chHits = [];
+      d.cats.forEach(function (c) {
+        c.chs.forEach(function (ch) { if (nrm(ch.title).indexOf(q) >= 0) chHits.push({ c: c, ch: ch }); });
+      });
+      html += '<div class="adh-res-h">' + n2(chHits.length + hits.length) + ' نتيجة</div>';
+      chHits.slice(0, 30).forEach(function (h) {
+        html += '<div class="adh-card"><button class="adh-head" type="button" data-adhch="' + h.ch.id + '"><span>' + esc(h.ch.title) + '</span>' +
+          '<span class="adh-count">' + n2(h.ch.items.length) + ' ذكر · ' + esc(h.c.name) + ' ‹</span></button></div>';
+      });
+      if (hits.length) html += '<div class="adh-card open"><div class="adh-body" style="padding-top:6px">';
+      hits.slice(0, 80).forEach(function (h) { html += itemHtml(h.ch, h.it, h.i, h.c.name); });
+      if (hits.length) html += '</div></div>';
+      if (!chHits.length && !hits.length) html = '<div class="note">مفيش ذكر فيه «' + esc(ADH.st.q) + '».</div>';
+      box.innerHTML = html;
+      return;
+    }
+    if (ADH.st.ch) {
+      var ch = null, catName = '';
+      d.cats.forEach(function (c) { c.chs.forEach(function (x) { if (x.id === ADH.st.ch) { ch = x; catName = c.name; } }); });
+      if (ch) {
+        html += '<div class="adh-crumb"><button type="button" data-adhback="cat">‹ ' + esc(catName) + '</button><span class="ac-sep">/</span><span>' + esc(ch.title) + '</span></div>';
+        html += '<div class="adh-card open"><div class="adh-body" style="padding-top:8px">';
+        ch.items.forEach(function (it, i) { html += itemHtml(ch, it, i, ''); });
+        html += '</div></div>';
+        box.innerHTML = html;
+        return;
+      }
+    }
+    if (ADH.st.cat) {
+      var cat = null;
+      d.cats.forEach(function (c) { if (c.name === ADH.st.cat) cat = c; });
+      if (cat) {
+        html += '<div class="adh-crumb"><button type="button" data-adhback="all">‹ كل الأقسام</button><span class="ac-sep">/</span><span>' + esc(cat.name) + '</span></div>';
+        cat.chs.forEach(function (ch) {
+          html += '<div class="adh-card"><button class="adh-head" type="button" data-adhch="' + ch.id + '"><span>' + esc(ch.title) + '</span>' +
+            '<span class="adh-count">' + n2(ch.items.length) + ' ذكر ‹</span></button></div>';
+        });
+        box.innerHTML = html;
+        return;
+      }
+    }
+    html += '<div class="adh-cats">';
+    d.cats.forEach(function (c) {
+      var items = 0;
+      c.chs.forEach(function (x) { items += x.items.length; });
+      html += '<button class="adh-cat" type="button" data-adhcat="' + esc(c.name) + '"><b>' + esc(c.name) + '</b>' +
+        '<small>' + n2(c.chs.length) + ' باباً · ' + n2(items) + ' ذكر</small></button>';
+    });
+    html += '</div>';
+    box.innerHTML = html;
+  }
+
+  function adhInit() {
+    var box = el('adhkarList');
+    if (!box) return;
+    if (ADH.data) { adhPaint(); return; }
+    box.innerHTML = '<div class="note">بنحمّل الأذكار…</div>';
+    adhLoad().then(adhPaint).catch(function () {
+      box.innerHTML = '<div class="note">مش قادر أحمّل الأذكار — اتأكد من النت وجرّب تاني.</div>';
+    });
+  }
+
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var cat = t.closest('[data-adhcat]');
+    if (cat) { ADH.st.cat = cat.getAttribute('data-adhcat'); ADH.st.ch = 0; ADH.st.q = ''; var q = el('adhQ'); if (q) q.value = ''; adhPaint(); window.scrollTo(0, 0); return; }
+    var chb = t.closest('[data-adhch]');
+    if (chb) { ADH.st.ch = +chb.getAttribute('data-adhch'); if (ADH.st.q) { ADH.st.q = ''; var qe = el('adhQ'); if (qe) qe.value = ''; } adhPaint(); window.scrollTo(0, 0); return; }
+    var bk = t.closest('[data-adhback]');
+    if (bk) { if (bk.getAttribute('data-adhback') === 'all') { ADH.st.cat = ''; } ADH.st.ch = 0; adhPaint(); window.scrollTo(0, 0); return; }
+    var au = t.closest('[data-adh-url]');
+    if (au) { play(au.getAttribute('data-adh-url')); return; }
+  });
+
+  doc.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.id === 'adhQ') {
+      ADH.st.q = ev.target.value.trim();
+      ADH.st.ch = 0;
+      if (!ADH.st.q) ADH.st.cat = '';
+      adhPaint();
+    }
+  });
+  doc.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.id === 'adhQx') {
+      var q = el('adhQ'); if (q) { q.value = ''; }
+      ADH.st.q = ''; ADH.st.cat = ''; ADH.st.ch = 0; adhPaint();
+    }
+  });
+
+  /* ======================= ٢) المكتبة ======================= */
+  var LIB = { idx: null, wait: null, n: 0, secs: [], shown: 0, fs: 0, jump: '' };
+  var FS = [0, 1, 2];
+  var FSV = ['15.5px', '17.5px', '19.5px'];
+
+  function libLoad() {
+    if (LIB.idx) return Promise.resolve(LIB.idx);
+    if (LIB.wait) return LIB.wait;
+    LIB.wait = fetch('./books/bidaya/index.json').then(function (r) {
+      if (!r.ok) throw Error('http');
+      return r.json();
+    }).then(function (d) { LIB.idx = d; return d; });
+    LIB.wait.catch(function () { LIB.wait = null; });
+    return LIB.wait;
+  }
+
+  function libInit() {
+    var box = el('libVols');
+    if (!box) return;
+    var fs = store('aqbel_lib_fs');
+    LIB.fs = (fs === 0 || fs === 1 || fs === 2) ? fs : 0;
+    if (LIB.idx) { libPaint(); return; }
+    box.innerHTML = '<div class="note" style="grid-column:1/-1;margin:0">بنحمّل فهرس الكتاب…</div>';
+    libLoad().then(libPaint).catch(function () {
+      box.innerHTML = '<div class="note" style="grid-column:1/-1;margin:0">مش قادر أحمّل الفهرس — اتأكد من النت وجرّب تاني.</div>';
+    });
+  }
+
+  function libPaint() {
+    var box = el('libVols');
+    if (!box || !LIB.idx) return;
+    var html = '';
+    LIB.idx.vols.forEach(function (v) {
+      html += '<button class="vol-card" type="button" data-vol="' + v.n + '"><b>' + n2(v.n) + '</b>' +
+        '<span class="vc-rule"></span><small>' + n2(v.secs) + ' فصلاً</small></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function libOpen(n, jump) {
+    LIB.n = n; LIB.jump = jump || '';
+    var body = el('bkBody');
+    var sub = el('bkSub');
+    if (sub) sub.textContent = 'الجزء ' + n2(n) + ' من ' + n2(LIB.idx ? LIB.idx.vols.length : 20);
+    if (body) body.innerHTML = '<div class="note" style="margin:0">بنحمّل الجزء…</div>';
+    go('bookread');
+    var bm = el('bkMore'); if (bm) bm.hidden = true;
+    var pv = el('bkPrev'), nx = el('bkNext');
+    if (pv) pv.disabled = n <= 1;
+    if (nx) nx.disabled = !!(LIB.idx && n >= LIB.idx.vols.length);
+    fetch('./books/bidaya/v' + ('0' + n).slice(-2) + '.json').then(function (r) {
+      if (!r.ok) throw Error('http');
+      return r.json();
+    }).then(function (d) {
+      LIB.secs = d.secs || [];
+      LIB.shown = 0;
+      if (body) body.style.setProperty('--bk-fs', FSV[LIB.fs]);
+      libRenderMore();
+      if (LIB.jump) libFindJump();
+    }).catch(function () {
+      if (body) body.innerHTML = '<div class="note" style="margin:0">مش قادر أحمّل الجزء ده — اتأكد من النت وجرّب تاني.</div>';
+    });
+  }
+
+  function libRenderMore() {
+    var body = el('bkBody');
+    if (!body) return;
+    if (LIB.shown === 0) body.innerHTML = '';
+    var html = '';
+    var end = Math.min(LIB.secs.length, LIB.shown + 25);
+    for (var i = LIB.shown; i < end; i++) {
+      var s = LIB.secs[i];
+      html += '<div class="bk-sec" data-sec="' + i + '">' +
+        (s.h ? '<h4>' + esc(s.h) + '</h4>' : '') +
+        (s.t ? '<p>' + esc(s.t) + '</p>' : '') + '</div>';
+    }
+    body.insertAdjacentHTML('beforeend', html);
+    LIB.shown = end;
+    var bm = el('bkMore');
+    if (bm) bm.hidden = LIB.shown >= LIB.secs.length;
+    var pos = el('bkPos');
+    if (pos) pos.textContent = n2(Math.min(LIB.shown, LIB.secs.length)) + ' / ' + n2(LIB.secs.length) + ' فصل · فهرس';
+  }
+
+  function libFindJump() {
+    var want = nrm(LIB.jump), body = el('bkBody');
+    var guard = 0;
+    while (LIB.shown < LIB.secs.length && guard < 60) {
+      for (var i = 0; i < LIB.shown; i++) {
+        if (nrm(LIB.secs[i].h) === want) {
+          var node = body.querySelector('[data-sec="' + i + '"]');
+          if (node) node.scrollIntoView({ block: 'start' });
+          LIB.jump = '';
+          return;
+        }
+      }
+      libRenderMore();
+      guard++;
+    }
+    LIB.jump = '';
+  }
+
+  function libIndex() {
+    var body = el('bkBody');
+    if (!body || !LIB.secs.length) return;
+    var html = '<div class="bk-idx-h">فهرس الجزء — ' + n2(LIB.secs.length) + ' مقطع</div><div class="bk-idx">';
+    LIB.secs.forEach(function (s, i) {
+      html += '<button type="button" data-secjump="' + i + '">' + (s.h ? esc(s.h) : 'مقطع ' + n2(i + 1)) + '</button>';
+    });
+    html += '</div>';
+    body.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  function libJumpTo(i) {
+    var body = el('bkBody');
+    if (!body) return;
+    LIB.shown = 0;
+    body.innerHTML = '';
+    var guard = 0;
+    while (LIB.shown <= i && LIB.shown < LIB.secs.length && guard < 60) { libRenderMore(); guard++; }
+    var node = body.querySelector('[data-sec="' + i + '"]');
+    if (node) node.scrollIntoView({ block: 'start' });
+  }
+
+  function libSearch() {
+    var q = el('libQ') ? el('libQ').value.trim() : '';
+    var res = el('libRes');
+    if (!res) return;
+    if (!q || !LIB.idx) { res.innerHTML = ''; return; }
+    var qq = nrm(q), out = '', count = 0;
+    LIB.idx.vols.forEach(function (v) {
+      (v.heads || []).forEach(function (h) {
+        if (count < 60 && nrm(h).indexOf(qq) >= 0) {
+          count++;
+          out += '<button class="lr" type="button" data-jump="' + esc(h) + '" data-jvol="' + v.n + '"><b>' + esc(h) + '</b><small>الجزء ' + n2(v.n) + '</small></button>';
+        }
+      });
+    });
+    res.innerHTML = count ? out : '<div class="note" style="margin:0">مفيش باب في الفهرس فيه «' + esc(q) + '».</div>';
+  }
+
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var vc = t.closest('[data-vol]');
+    if (vc) { libOpen(+vc.getAttribute('data-vol'), ''); return; }
+    var jp = t.closest('[data-jump]');
+    if (jp) { libOpen(+jp.getAttribute('data-jvol'), jp.getAttribute('data-jump')); return; }
+    if (t.id === 'bkMore') { libRenderMore(); return; }
+    if (t.id === 'bkPos') { libIndex(); return; }
+    var sj = t.closest('[data-secjump]');
+    if (sj) { libJumpTo(+sj.getAttribute('data-secjump')); return; }
+    if (t.id === 'bkPrev') { if (LIB.n > 1) libOpen(LIB.n - 1, ''); return; }
+    if (t.id === 'bkNext') { if (!LIB.idx || LIB.n < LIB.idx.vols.length) libOpen(LIB.n + 1, ''); return; }
+    if (t.id === 'bkFont') {
+      LIB.fs = (LIB.fs + 1) % 3;
+      store('aqbel_lib_fs', LIB.fs);
+      var body = el('bkBody'); if (body) body.style.setProperty('--bk-fs', FSV[LIB.fs]);
+      return;
+    }
+    if (t.id === 'libQx') { var q = el('libQ'); if (q) q.value = ''; libSearch(); return; }
+  });
+  doc.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.id === 'libQ') libSearch();
+  });
+
+  /* ======================= ٣) المنبهات ======================= */
+  var DHIKR = [
+    { t: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', a: './audio/adhkar/27-16.mp3' },
+    { t: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ', a: './audio/adhkar/27-19.mp3' },
+    { t: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', a: './audio/adhkar/27-18.mp3' },
+    { t: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', a: './audio/adhkar/27-21.mp3' },
+    { t: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', a: './audio/adhkar/27-22.mp3' }
+  ];
+  var SALAT = [
+    { t: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', a: './audio/adhkar/27-23.mp3' },
+    { t: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ', a: 'https://www.hisnmuslim.com/audio/ar/53.mp3' }
+  ];
+  var RMK = 'aqbel_remind_v1';
+  var RM = { dhikr: { on: false, every: 30, from: '09:00', to: '21:00', last: 0, i: 0 }, salat: { on: false, every: 30, from: '09:00', to: '21:00', last: 0, i: 0 } };
+  var RM_LABEL = { dhikr: 'منبه ذكر الله', salat: 'منبه الصلاة على النبي' };
+  var rmTimer = null;
+
+  function rmLoad() {
+    var s = store(RMK);
+    if (!s) return;
+    ['dhikr', 'salat'].forEach(function (k) {
+      if (!s[k]) return;
+      RM[k].on = s[k].on === true;
+      RM[k].every = +s[k].every || 30;
+      RM[k].from = /^\d\d:\d\d$/.test(s[k].from || '') ? s[k].from : '09:00';
+      RM[k].to = /^\d\d:\d\d$/.test(s[k].to || '') ? s[k].to : '21:00';
+      RM[k].last = +s[k].last || 0;
+      RM[k].i = +s[k].i || 0;
+    });
+  }
+  function rmSave() { store(RMK, RM); }
+  function toMin(t) { var p = String(t).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+
+  function rmPaint() {
+    var box = el('remCards');
+    if (!box) return;
+    var html = '';
+    ['dhikr', 'salat'].forEach(function (k) {
+      var r = RM[k];
+      var opts = [5, 10, 15, 30, 45, 60, 90, 120].map(function (m) {
+        return '<option value="' + m + '"' + (r.every === m ? ' selected' : '') + '>' + n2(m) + ' دقيقة</option>';
+      }).join('');
+      html += '<div class="rem-card">' +
+        '<div class="rem-top"><div><b>' + RM_LABEL[k] + '</b><small>' +
+        (k === 'dhikr' ? 'بيقرا ذكر من أذكار التسبيح' : 'بيصلّي على النبي ﷺ') + '</small></div>' +
+        '<button class="rem-sw' + (r.on ? ' on' : '') + '" type="button" data-rem-sw="' + k + '" aria-label="تفعيل" aria-pressed="' + (r.on ? 'true' : 'false') + '"></button></div>' +
+        '<div class="rem-rows">' +
+        '<label class="rem-row"><span>الفاصل بين المرات</span><select data-rem-every="' + k + '">' + opts + '</select></label>' +
+        '<label class="rem-row"><span>يبدأ الساعة</span><input type="time" data-rem-from="' + k + '" value="' + r.from + '"></label>' +
+        '<label class="rem-row"><span>يوقف الساعة</span><input type="time" data-rem-to="' + k + '" value="' + r.to + '"></label>' +
+        '</div>' +
+        '<div class="rem-next" data-rem-next="' + k + '">' + rmNextText(k) + '</div>' +
+        '<button class="mini-btn" type="button" data-rem-test="' + k + '">جرّبه دلوقتي</button>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function rmNextText(k) {
+    var r = RM[k];
+    if (!r.on) return 'مش مفعّل';
+    if (!r.last) return 'مفعّل · كل ' + n2(r.every) + ' دقيقة من ' + r.from + ' لـ ' + r.to;
+    var next = new Date(r.last + r.every * 60000);
+    var hh = ('0' + next.getHours()).slice(-2), mm = ('0' + next.getMinutes()).slice(-2);
+    return 'مفعّل · كل ' + n2(r.every) + ' دقيقة · الجاية ' + hh + ':' + mm;
+  }
+  function rmRefreshNext() {
+    ['dhikr', 'salat'].forEach(function (k) {
+      var e = doc.querySelector('[data-rem-next="' + k + '"]');
+      if (e) e.textContent = rmNextText(k);
+    });
+  }
+
+  function rmFire(k, manual) {
+    var list = k === 'dhikr' ? DHIKR : SALAT;
+    var r = RM[k];
+    var it = list[r.i % list.length];
+    if (!manual) { r.i = (r.i + 1) % list.length; r.last = Date.now(); rmSave(); }
+    play(it.a);
+    var bar = el('remBar'), txt = el('remTxt');
+    if (txt) txt.textContent = it.t;
+    if (bar) { bar.hidden = false; bar.setAttribute('data-kind', k); }
+    try { if (navigator.vibrate) navigator.vibrate([180, 120, 180]); } catch (e) { }
+    if (rmTimer) clearTimeout(rmTimer);
+    rmTimer = setTimeout(function () { var b = el('remBar'); if (b) b.hidden = true; }, 45000);
+    rmRefreshNext();
+  }
+
+  function rmTick() {
+    var now = new Date();
+    var m = now.getHours() * 60 + now.getMinutes();
+    ['dhikr', 'salat'].forEach(function (k) {
+      var r = RM[k];
+      if (!r.on) return;
+      var a = toMin(r.from), b = toMin(r.to);
+      var inWin = a <= b ? (m >= a && m <= b) : (m >= a || m <= b);
+      if (!inWin) return;
+      if (!r.last) { r.last = Date.now(); rmSave(); return; }
+      if (Date.now() - r.last >= r.every * 60000) rmFire(k, false);
+    });
+  }
+
+  function rmInit() {
+    rmLoad();
+    rmPaint();
+    if (!window.__rmTick) {
+      window.__rmTick = setInterval(rmTick, 15000);
+    }
+  }
+
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var sw = t.closest('[data-rem-sw]');
+    if (sw) {
+      var k = sw.getAttribute('data-rem-sw');
+      RM[k].on = !RM[k].on;
+      RM[k].last = RM[k].on ? Date.now() : 0;
+      rmSave(); rmPaint();
+      try { toast(RM[k].on ? RM_LABEL[k] + ' اتفعّل' : RM_LABEL[k] + ' اتقفل'); } catch (e) { }
+      return;
+    }
+    var tb = t.closest('[data-rem-test]');
+    if (tb) { rmFire(tb.getAttribute('data-rem-test'), true); return; }
+    if (t.id === 'remStop') {
+      if (snd) { try { snd.pause(); } catch (e) { } }
+      var bar = el('remBar'); if (bar) bar.hidden = true;
+      return;
+    }
+  });
+  doc.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var k = t.getAttribute('data-rem-every');
+    if (k) { RM[k].every = +t.value || 30; RM[k].last = Date.now(); rmSave(); rmRefreshNext(); return; }
+    k = t.getAttribute('data-rem-from');
+    if (k) { RM[k].from = t.value || '09:00'; rmSave(); rmRefreshNext(); return; }
+    k = t.getAttribute('data-rem-to');
+    if (k) { RM[k].to = t.value || '21:00'; rmSave(); rmRefreshNext(); return; }
+  });
+
+  /* ======================= ٤) نوع تنبيه الأذان ======================= */
+  var AD_TYPES = [['full', 'أذان كامل'], ['takbir', 'تكبيرات فقط'], ['notify', 'إشعار'], ['off', 'بدون']];
+  function adxType() { try { return S.adhanType || 'full'; } catch (e) { return 'full'; } }
+  function adxPaint() {
+    var seg = el('adTypeSeg');
+    if (seg) {
+      var cur = adxType();
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-adtype]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-adtype') === cur);
+      });
+    }
+    var box = el('adPrayers');
+    if (box) {
+      var pr = (function () { try { return S.adhanPrayers || {}; } catch (e) { return {}; } })();
+      var html = '';
+      ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(function (k) {
+        var on = pr[k] !== false;
+        html += '<button type="button" class="' + (on ? 'on' : '') + '" data-adprayer="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + NAME[k] + '</button>';
+      });
+      box.innerHTML = html;
+    }
+  }
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var ty = t.closest('[data-adtype]');
+    if (ty) {
+      try { S.adhanType = ty.getAttribute('data-adtype'); save(); } catch (e) { }
+      adxPaint();
+      try {
+        var m = { full: 'الأذان كامل عند كل صلاة', takbir: 'هيشتغل أول ٣٠ ثانية (التكبيرات) بس', notify: 'تنبيه من غير صوت', off: 'مفيش تنبيه خالص' };
+        toast(m[S.adhanType] || '');
+      } catch (e) { }
+      return;
+    }
+    var pp = t.closest('[data-adprayer]');
+    if (pp) {
+      var k = pp.getAttribute('data-adprayer');
+      try {
+        S.adhanPrayers = S.adhanPrayers || {};
+        S.adhanPrayers[k] = S.adhanPrayers[k] === false;
+        save();
+      } catch (e) { }
+      adxPaint();
+      return;
+    }
+  });
+
+  /* ======================= wire into go() ======================= */
+  window.ADHX = { init: adhInit, paint: adhPaint };
+  window.LIBX = { init: libInit, open: libOpen };
+  window.RMX = { init: rmInit };
+  window.ADX = { paint: adxPaint };
+  rmLoad();
+  try { adxPaint(); } catch (e) { }
+  try { setInterval(function () { rmTick(); }, 15000); } catch (e) { }
+  rmTick();
+})();
+
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -3926,6 +4562,9 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'settings') openSettings();
     if (name === 'qibla') renderQibla();
     if (name === 'books') renderBooks();
+    if (name === 'library') { try { window.LIBX.init(); } catch (e) { } }
+    if (name === 'remind') { try { window.RMX.init(); } catch (e) { } }
+    if (name === 'adhan') { try { window.ADX.paint(); } catch (e) { } }
     if (name === 'tasmee') initTasmee();
     if (name === 'fav') renderFav();
     if (name === 'stats') renderStats();
