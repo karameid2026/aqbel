@@ -1710,6 +1710,10 @@ body.in-reader .nav{display:none}
 .tj-card.open .tj-body{display:block}
 .tj-h{margin:10px 0 6px;font-size:11.5px;font-weight:700;color:var(--gold-3)}
 .tj-v{font-family:"Scheherazade","Amiri",serif;font-size:14px;line-height:2.1;color:var(--body);text-align:center;margin:0 0 6px}
+.tb-card{display:flex;flex-direction:column;gap:4px;margin:10px 18px 0;padding:13px 15px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.tb-card b{font-family:var(--display);font-size:14.5px;color:var(--green-800);line-height:1.7}
+.tb-card p{margin:2px 0 0;font-size:11px;line-height:1.8;color:var(--muted);font-weight:500}
+.tb-card a{align-self:flex-start;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--gold-3);text-decoration:none;border:1px solid rgba(198,161,91,.4);border-radius:9px;padding:5px 9px}
 /* ---- منبهات ---- */
 .rem-card{margin:12px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
 .rem-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2393,6 +2397,17 @@ body.in-reader .nav{display:none}
     <div class="note">المتون النصية من ويكي مصدر (ملكية عامة). التسجيلات الصوتية لمتن تحفة الأطفال والجزرية بصوت سعد الغامدي، والشاطبية بصوت مشاري راشد العفاسي، منشورة على islamhouse.com — التطبيق بيحيل عليها ومش بينزّل الصوت.</div>
   </section>
 
+  <!-- ===================== TOBAR ===================== -->
+  <section class="screen" id="s-tobar">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">نصر الدين طوبار</div><div class="page-sub">تواشيح وابتهالات — استماع من المصدر</div></div>
+    </div>
+    <div class="sh-intro">الشيخ نصر الدين طوبار (١٩٢٠–١٩٨٦) من أشهر مبتهلي مصر. التسجيلات دي حقوقها محفوظة أو غير معلنة، فمش منزّلة جوه التطبيق — كل بطاقة بتفتح التسجيل من مصدره الأصلي على archive.org.</div>
+    <div id="tbList"></div>
+    <div class="note">المصادر: تسجيلات منشورة على archive.org. التطبيق بيعرض العناوين واللينكات بس ومش بيخزّن أي صوت.</div>
+  </section>
+
   <!-- ===================== MORE ===================== -->
   <section class="screen" id="s-more">
     <div class="page-head">
@@ -2428,6 +2443,7 @@ body.in-reader .nav{display:none}
       <button class="row-item as-btn" onclick="go('books')"><span>مكتبة التفسير</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('hijri')"><span>التقويم الهجري — الشهور والمناسبات</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('tajweed')"><span>علم التجويد — المتون والكتب</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('tobar')"><span>تواشيح نصر الدين طوبار</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('library')"><span>مكتبة الكتب — البداية والنهاية بالأجزاء</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('sharawy')"><span>كتب الشيخ الشعراوي — تعريف ولينك رسمي</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('names')"><span>أسماء الله الحسنى</span><span class="rt">‹</span></button>
@@ -4821,6 +4837,20 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     return { init: init };
   })();
 
+  window.TBX = (function () {
+    var ITEMS = [{"t": "يا ربّ عدت إلى رحابك", "s": "ابتهال طويل، ٥٩ دقيقة", "u": "https://archive.org/download/20230916_20230916_0316/001%20%20%D8%A5%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%86%D8%A7%D8%AF%D8%B1-%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1-%20%D9%8A%D8%A7%D8%B1%D8%A8%20%D8%B9%D8%AF%D8%AA%20%D8%A5%D9%84%D9%89%20%D8%B1%D8%AD%D8%A7%D8%A8%D9%83-59%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9.mp3"}, {"t": "يا من آمنت يونس في بطن الحوت", "s": "ابتهال", "u": "https://archive.org/download/20230916_20230916_0316/002%20%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%8A%D8%A7%20%D9%85%D9%86%20%D8%A2%D9%85%D9%86%D8%AA%20%D9%8A%D9%88%D9%86%D8%B3%20%D9%81%D9%89%20%D8%A8%D8%B7%D9%86%20%D8%A7%D9%84%D8%AD%D9%88%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1.mp3"}, {"t": "الابتهال اللي أبكى المستمعين", "s": "ابتهال", "u": "https://archive.org/download/20230916_20230916_0316/003%20%20%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%A7%D8%A8%D9%83%D9%8A%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%85%D8%B9%D9%8A%D9%86%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20-%20%D8%AE%D8%B4%D9%88%D8%B9%20%D9%88%D8%A7%D8%AD%D8%B3%D8%A7%D8%B3%20%D8%B9%D8%A7%D9%84%D9%8A.mp3"}, {"t": "جلّ المنادي ينادي", "s": "ابتهال", "u": "https://archive.org/download/20230916_20230916_0316/004%20%20%D8%AC%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AF%D9%8A%20%D9%8A%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%D8%A7%D8%AA%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1.mp3"}, {"t": "جميع ابتهالات الشيخ في تسجيل واحد", "s": "تسجيل مجمّع", "u": "https://archive.org/download/20230916_20230916_0316/005%20%20%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20%D9%81%D9%89%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D8%AD%D8%AF.mp3"}, {"t": "دعاء الفجر", "s": "ابتهال الفجر كامل", "u": "https://archive.org/download/20230916_20230916_0316/006%20%20%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1%20%D9%83%D8%A7%D9%85%D9%84%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%D8%A7%D8%AA%20%F0%9F%91%87%F0%9F%91%87.mp3"}, {"t": "يا إله العالمين", "s": "ابتهال", "u": "https://archive.org/download/20230916_20230916_0316/007%20%20%D9%8A%D8%A7%20%D8%A5%D9%84%D9%87%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D9%86%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20-%20%D8%AE%D8%B4%D9%88%D8%B9%20%D9%88%D8%A7%D8%AD%D8%B3%D8%A7%D8%B3%20%D9%84%D8%A7%D9%8A%D9%88%D8%B5%D9%81.mp3"}, {"t": "يا مؤنسي في وحدتي", "s": "ابتهال", "u": "https://archive.org/download/20230916_20230916_0316/008%20%20%D9%8A%D8%A7%20%D9%85%D8%A4%D9%86%D8%B3%D9%8A%20%D9%81%D9%8A%20%D9%88%D8%AD%D8%AF%D8%AA%D9%8A%20%D9%8A%D8%A7%20%D9%85%D9%86%D9%82%D8%B0%D9%8A%20%D9%81%D9%8A%20%D8%B4%D8%AF%D8%AA%D9%8A%20_.%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1.mp3"}, {"t": "الحوت والعنكبوت", "s": "ابتهال", "u": "https://archive.org/download/54696850/Nasr%20Al-Din%20Tobar%20_%20The%20Whale%20and%20The%20Spider%20%20%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D8%A7%D9%84%D8%AD%D9%88%D8%AA%20%D9%88%D8%A7%D9%84%D8%B9%D9%86%D9%83%D8%A8%D9%88%D8%AA%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20%D8%B1%D8%A7%D8%A6%D8%B9%20%D8%AC%D8%AF%D8%A7-53710609.mp3"}, {"t": "ابتهال الفجر — كامل", "s": "ابتهال", "u": "https://archive.org/download/54696850/_%20-%20-%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D8%A5%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1%20%D9%84%D9%84%D9%85%D8%A8%D8%AA%D9%87%D9%84%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20-%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20-%20YouTube-195402914.mp3"}, {"t": "ابتهال أثناء حرب أكتوبر ١٩٧٣", "s": "تسجيل نادر", "u": "https://archive.org/download/54696850/%D8%A3%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20%27%20%D8%A3%D8%AB%D9%86%D8%A7%D8%A1%20%D8%AD%D8%B1%D8%A8%20%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1%201973%27-187611299.mp3"}, {"t": "ما بين منبره والقبر قف أدبًا", "s": "ابتهال نادر", "u": "https://archive.org/download/54696850/%D8%A3%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%86%D8%A7%D8%AF%D8%B1%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%20%D9%85%D8%A7%D8%A8%D9%8A%D9%86%20%D9%85%D9%86%D8%A8%D8%B1%D9%87%20%D9%88%D8%A7%D9%84%D9%82%D8%A8%D8%B1%20%D9%82%D9%81%20%D8%A7%D8%AF%D8%A8%D8%A7-177985081.mp3"}];
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'; }); }
+    function init() {
+      var box = document.getElementById('tbList');
+      if (!box) return;
+      box.innerHTML = ITEMS.map(function (x) {
+        return '<div class="tb-card"><b>' + esc(x.t) + '</b><p>' + esc(x.s) + '</p>' +
+          '<a href="' + x.u + '" target="_blank" rel="noopener noreferrer">استمع من المصدر ›</a></div>';
+      }).join('');
+    }
+    return { init: init };
+  })();
+
   /* ---- التقويم الهجري ---- */
   window.HJC = (function () {
     function el(id) { return document.getElementById(id); }
@@ -4993,7 +5023,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy', 'hijri', 'tajweed'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy', 'hijri', 'tajweed', 'tobar'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -5017,6 +5047,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'sharawy') { try { window.SHX.init(); } catch (e) { } }
     if (name === 'hijri') { try { window.HJC.init(); } catch (e) { } }
     if (name === 'tajweed') { try { window.TJX.init(); } catch (e) { } }
+    if (name === 'tobar') { try { window.TBX.init(); } catch (e) { } }
     if (name === 'adhan') { try { window.ADX.paint(); adLinksRender(); } catch (e) { } }
     if (name === 'tasmee') initTasmee();
     if (name === 'fav') renderFav();
