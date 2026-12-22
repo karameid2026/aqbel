@@ -4057,7 +4057,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   function adEnd(message) {
     ++AD.serial;
     var old=AD.source; AD.source=null;
-    AD.mode=''; AD.voice=''; AD.deadline=null;
+    AD.mode=''; AD.voice=''; AD.deadline=null; AD.fbNote='';
     if(old){old.onended=null; try{old.stop();}catch(e){} try{old.disconnect();}catch(e){}}
     if(AD.remote){try{AD.remote.pause();AD.remote.src='';}catch(e){} AD.remote=null;}
     adSay(message||'');
@@ -4096,11 +4096,11 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     AD.remote=a;
     var settled=false, guard=null;
     function ok(){ if(settled)return; settled=true; if(guard)clearTimeout(guard);
-      adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar+' (من الإنترنت)'); }
+      AD.fbNote=''; adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar+' (من الإنترنت)'); }
     a.addEventListener('playing',ok);
     a.addEventListener('error',function(){ if(AD.remote!==a)return; adRemoteFail(v,mode,prayer,at); });
     a.addEventListener('ended',function(){ if(AD.remote===a)adEnd(mode==='auto'?'خلص أذان '+NAME[prayer]+'.':''); });
-    if(guard===null)guard=setTimeout(function(){ if(!settled && AD.remote===a) adRemoteFail(v,mode,prayer,at); },12000);
+    if(guard===null)guard=setTimeout(function(){ if(!settled && AD.remote===a) adRemoteFail(v,mode,prayer,at); },mode==='auto'?4000:12000);
     if(mode==='preview'){
       var stopAt=setTimeout(function(){ try{a.pause();}catch(e){} if(AD.remote===a)adEnd(''); },10000);
       a.addEventListener('pause',function(){clearTimeout(stopAt);});
@@ -4110,9 +4110,10 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
   function adRemoteFail(v,mode,prayer,at){
     if(AD.remote){try{AD.remote.pause();AD.remote.src='';}catch(e){} AD.remote=null;}
-    var fb=adVoice('makkah');
-    adSay('الصوت ده مش راضي يشتغل (نت أو مصدره اتغير) — شغّلنا أذان '+fb.ar+' بدله.',mode==='auto'?prayer:'');
+    var fb=adVoice('makkah'), note='الصوت اللي اخترته مش راح يجيب من النت — شغّلنا '+fb.ar+' بدله.';
     adStart(fb,mode==='auto'?'auto':mode,prayer,at);
+    AD.fbNote=note;
+    adSay(note,mode==='auto'?prayer:'');
   }
 
   function adStart(v,mode,prayer,at){
@@ -4137,7 +4138,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       var node=AD.ctx.createBufferSource(); node.buffer=buffer; node.connect(AD.ctx.destination); AD.source=node;
       node.onended=function(){if(AD.source===node)adEnd(mode==='auto'?'خلص أذان '+NAME[prayer]+'.':'');};
       if(mode==='preview')node.start(0,0,Math.min(10,buffer.duration));else if(mode==='auto'&&(S.adhanType||'full')==='takbir')node.start(0,0,Math.min(30,buffer.duration));else node.start();
-      adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar);
+      if(AD.fbNote){adSay(AD.fbNote,mode==='auto'?prayer:'');AD.fbNote='';}else adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar);
     }).catch(function(e){if(token===AD.serial)adEnd(AD.ctx&&AD.ctx.state!=='running'||e.name==='NotAllowedError'?adLocked():'الصوت ما اشتغلش. اتأكد من الإنترنت ودوس جرّب تاني.');}).finally(function(){clearTimeout(guard);});
   }
   function adTick(now,resuming) {
