@@ -1670,6 +1670,14 @@ body.in-reader .nav{display:none}
 .bk-pick span{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--gold-3)}
 .lib-crumb{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(198,161,91,.1);border:1px solid rgba(198,161,91,.24);font-size:11.5px;font-weight:700;color:var(--green-800)}
 .lib-crumb button{border:0;background:transparent;font-family:var(--ui);font-size:11.5px;font-weight:700;color:var(--gold-3);padding:0}
+.sh-intro{margin:12px 18px 0;padding:13px 15px;border-radius:16px;background:rgba(198,161,91,.1);border:1px solid rgba(198,161,91,.24);font-size:11.5px;line-height:1.95;color:var(--body);font-weight:500}
+.sh-card{display:flex;flex-direction:column;gap:4px;margin:10px 18px 0;padding:13px 15px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.sh-card b{font-family:var(--display);font-size:15px;color:var(--green-800);line-height:1.6}
+.sh-card p{margin:2px 0 0;font-size:11.5px;line-height:1.9;color:var(--body);font-weight:400}
+.sh-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.sh-meta small{font-size:10px;font-weight:700;color:var(--gold-3)}
+.sh-meta a{font-size:10.5px;font-weight:700;color:var(--gold-3);text-decoration:none;border:1px solid rgba(198,161,91,.4);border-radius:9px;padding:5px 9px}
+.sh-sec{margin:16px 18px 0;font-size:12px;font-weight:700;color:var(--green-800)}
 /* ---- منبهات ---- */
 .rem-card{margin:12px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
 .rem-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2302,6 +2310,20 @@ body.in-reader .nav{display:none}
     <button type="button" id="remStop">وقّف</button>
   </div>
 
+  <!-- ===================== SHARAWY (bibliography) ===================== -->
+  <section class="screen" id="s-sharawy">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('library')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">الشيخ الشعراوي</div><div class="page-sub">تعريف بكتبه ولينك الموقع الرسمي</div></div>
+    </div>
+    <div class="sh-intro">القسم ده تعريف بس: عناوين الكتب وموضوعها وعدد أجزائها، ومفيش أي نص من الكتب منسوخ جوه التطبيق. كل الكتب متاحة PDF مجاناً على موقع <b>elsharawy.com</b> الرسمي اللي بينشر بإذن الورثة، واللينكات تحت بتودّيك عليه مباشرة.</div>
+    <div class="sh-sec">الكتب</div>
+    <div id="shBooks"></div>
+    <div class="sh-sec">سلاسل صوتية ومرئية</div>
+    <div id="shMedia"></div>
+    <div class="note">كل التفاصيل والأرقام في القسم ده من الموقع الرسمي elsharawy.com. حقوق الكتب والتسجيلات محفوظة لأصحابها، والتطبيق بيحيل للمصدر الرسمي ومش بيخزّن أي نصوص.</div>
+  </section>
+
   <!-- ===================== MORE ===================== -->
   <section class="screen" id="s-more">
     <div class="page-head">
@@ -2336,6 +2358,7 @@ body.in-reader .nav{display:none}
       <button class="row-item as-btn" onclick="go('qa')"><span>أسئلة وأجوبة ومسابقات</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('books')"><span>مكتبة التفسير</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('library')"><span>مكتبة الكتب — البداية والنهاية بالأجزاء</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('sharawy')"><span>كتب الشيخ الشعراوي — تعريف ولينك رسمي</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('names')"><span>أسماء الله الحسنى</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('stories')"><span>قصص الأنبياء</span><span class="rt">‹</span></button>
     </div>
@@ -4622,6 +4645,57 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   rmTick();
 })();
 
+  /* ---- قسم الشعراوي: تعريف ببليوغرافي + لينكات رسمية (مفيش نصوص) ---- */
+  window.SHX = (function () {
+    function el(id) { return document.getElementById(id); }
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'; }); }
+    var SITE = 'https://elsharawy.com';
+    var BOOKS = [
+      ['خواطر الشعراوي', '٣٠ مجلداً', 'تفسيره الكامل للقرآن الكريم، بيشرح معاني الآيات ويقرّبها بأسلوبه البسيط.', '/books'],
+      ['معجزة القرآن', '١٠ أجزاء', 'سلسلة عن إعجاز القرآن: لغته وعلومه وتأثيره في النفوس.', '/book/4f3d3ed544'],
+      ['قصص الأنبياء', 'مجلد واحد', 'قصص الأنبياء عليهم السلام من آدم لنبينا محمد ﷺ بأسلوب الحكاية.', '/book/746d46452f'],
+      ['الفتاوى', 'مجلد واحد', 'فتاوى الشيخ في مسائل الناس اليومية في العبادة والمعاملات.', '/book/9a8f22a8d6'],
+      ['الأحاديث القدسية', 'مجلدان', 'شرح الأحاديث القدسية ومعانيها.', '/book/6324dc3285'],
+      ['أنت تسأل والإسلام يجيب', 'مجلد واحد', 'أسئلة وأجوبة في مسائل الدين والحياة.', '/book/e05c607c27'],
+      ['هذا ديننا', 'مجلد واحد', 'أصول الدين بشكل مبسّط للناس.', '/book/31b2653281'],
+      ['فقه المرأة المسلمة', 'مجلد واحد', 'أحكام تخص المرأة في العبادة والحياة اليومية.', '/book/8ba7bdcb87'],
+      ['الفقه الإسلامي الميسر وأدلته الشرعية', 'كتابان', 'فقه مبسّط مع أدلته الشرعية.', '/book/290ca689f8'],
+      ['الأدلة المادية على وجود الله', 'مجلد واحد', 'أدلة عقلية ومادية على وجود الخالق سبحانه.', '/book/160edccdd0'],
+      ['الشيطان والإنسان', 'مجلد واحد', 'حكاية العداوة بين الإنسان والشيطان ومداخله.', '/book/44ca861c4f'],
+      ['الحياة والموت', 'مجلد واحد', 'رحلة الإنسان من الحياة الدنيا لليوم الآخر.', '/book/88fd94ba43'],
+      ['الغيب', 'مجلد واحد', 'عالم الغيب اللي أخبرنا بيه القرآن والسنة.', '/book/7efcb967f1'],
+      ['نهاية العالم', 'مجلد واحد', 'علامات الساعة وأحداث آخر الزمان.', '/book/0ad797168d'],
+      ['المعجزة الكبرى', 'مجلد واحد', 'عن معجزة القرآن ومعجزة الإسراء والمعراج.', '/book/a3f4acf33d'],
+      ['السحر والحسد', 'مجلد واحد', 'السحر والحسد وعلاجهما في ضوء الشرع.', '/book/74260a3123'],
+      ['الخير والشر', 'مجلد واحد', 'قضية الخير والشر والقضاء والقدر.', '/book/d17672f395'],
+      ['الفضيلة والرذيلة', 'مجلد واحد', 'الأخلاق بين الفضيلة والرذيلة.', '/book/89eb91f1d2'],
+      ['قضايا العصر', '٥ أجزاء', 'حوارات مع أحمد زين في قضايا العصر.', '/book/0f2645a881'],
+      ['من فيض الرحمن', 'مجلد واحد', 'خواطر إيمانية قصيرة.', '/book/08e6dfb4fb'],
+      ['الوصايا', 'مجلد واحد', 'وصايا الشيخ للشباب والأمة.', '/book/7d02fb0b60'],
+      ['سورة الكهف', 'مجلد واحد', 'تفسير سورة الكهف كاملة.', '/book/ab6d4d6d32'],
+      ['التوبة', 'مجلد واحد', 'حديث عن التوبة وأحكامها.', '/book/7fff80af6d'],
+      ['النصائح الذهبية للمرأة العصرية', 'مجلد واحد', 'نصائح للفتاة والمرأة في حياتها.', '/book/3a27c65af8'],
+      ['خواطر الشعراوي بالإنجليزية', '٢٧ مجلداً', 'النسخة الإنجليزية من الخواطر لمن يقرأ بالإنجليزي.', '/books']
+    ];
+    var MEDIA = [
+      ['خواطر الشعراوي صوتياً', '١١١٥ تسجيل · ٦٦٧ ساعة', 'التفسير كامل سورة سورة بصوت الشيخ.', '/surahs'],
+      ['برامج الشعراوي', '٧٦٧ تسجيل · ١٩٣ ساعة', 'أحاديث ومحاضرات وقصص.', '/lib/sharawy'],
+      ['مكتبة الفيديو', '١٢٨٥ فيديو · ٧٤٠ ساعة', 'خواطر مصوّرة ولقاءات وبرامج.', '/videos'],
+      ['عن الشيخ', '—', 'سيرة الشيخ محمد متولي الشعراوي.', '/about']
+    ];
+    function row(x) {
+      return '<div class="sh-card"><b>' + esc(x[0]) + '</b><p>' + esc(x[2]) + '</p>' +
+        '<div class="sh-meta"><small>' + esc(x[1]) + '</small>' +
+        '<a href="' + SITE + x[3] + '" target="_blank" rel="noopener noreferrer">الموقع الرسمي ›</a></div></div>';
+    }
+    function init() {
+      var a = el('shBooks'), b = el('shMedia');
+      if (a) a.innerHTML = BOOKS.map(row).join('');
+      if (b) b.innerHTML = MEDIA.map(row).join('');
+    }
+    return { init: init };
+  })();
+
   /* ---- v52.2: Google Analytics page views — أسماء الأقسام بس، مفيش أي نص مستخدم ---- */
   var __gaSeen = {};
   function gaScreen(name) {
@@ -4640,7 +4714,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -4661,6 +4735,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'books') renderBooks();
     if (name === 'library') { try { window.LIBX.init(); } catch (e) { } }
     if (name === 'remind') { try { window.RMX.init(); } catch (e) { } }
+    if (name === 'sharawy') { try { window.SHX.init(); } catch (e) { } }
     if (name === 'adhan') { try { window.ADX.paint(); } catch (e) { } }
     if (name === 'tasmee') initTasmee();
     if (name === 'fav') renderFav();
