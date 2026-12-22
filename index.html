@@ -2280,6 +2280,11 @@ body.in-reader .nav{display:none}
       <h3>صوت الظهر والعصر والمغرب والعشاء</h3>
       <p class="ad-hint">اسمع أول ١٠ ثواني قبل ما تختار. للفجر تسجيل مخصوص فيه «الصلاة خير من النوم».</p>
       <div id="adhanChoices" role="group" aria-label="أصوات الأذان"></div>
+    </div>
+    <div class="block ad-block">
+      <h3>أصوات من مصادرها</h3>
+      <p class="ad-hint">تسجيلات لأصوات مشهورة حقوقها غير معلنة، فمش منزّلة جوه التطبيق — تفتحها وتسمعها من مصدرها الأصلي.</p>
+      <div id="adLinks"></div>
       <p class="ad-credit">التسجيلات من ويكيميديا كومنز وفري ساوند · <button type="button" class="ad-credit-btn" data-go="sources">المصادر والتراخيص</button></p>
     </div>
   </section>
@@ -3965,7 +3970,24 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
 
   /* ---------------- Adhan, foreground only ---------------- */
   var AD = {ctx:null, buffers:{}, mode:'', voice:'', source:null, serial:0, last:0, sig:'', lastSave:0, hidden:false, message:'', deadline:null};
-  var AD_VOICES = [{"id": "makkah", "ar": "أذان الحرم المكي", "credit": "3omar Faruq · تسجيل أذان المغرب في الحرم المكي، ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram%2C_Mecca_-_25_Feb%2C_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/makkah.mp3"}, {"id": "medina", "ar": "أذان الحرم النبوي", "credit": "ejaz215 · تسجيل من المسجد النبوي", "source": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/medina.mp3"}, {"id": "fajr", "ar": "أذان الفجر · مسجد مالمو", "credit": "المركز الإسلامي في مالمو · تسجيل فجر عيد الفطر ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/fajr.mp3"}, {"id": "casablanca", "ar": "أذان مسجد الحسن الثاني", "credit": "Fraguando · أذان مسجد الحسن الثاني، الدار البيضاء، ٢٠١٩", "source": "https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav", "licenceName": "CC BY-SA 4.0", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "./audio/hassan2.mp3"}, {"id": "alafasy", "ar": "أذان مشاري راشد العفاسي", "credit": "تسجيل منشور باسم مشاري راشد العفاسي على aladhan.com", "source": "https://aladhan.com/download-adhans", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/alafasy.mp3", "note": "تسجيلات الأذان الشعبية — الترخيص غير معلن"}, {"id": "basit", "ar": "أذان عبد الباسط عبد الصمد", "credit": "تسجيل منسوب للشيخ عبد الباسط عبد الصمد، منشور باسمه على archive.org", "source": "https://archive.org/details/adhanABDULBASIT", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/basit.mp3", "note": "تسجيلات الأذان الشعبية — الترخيص غير معلن"}, {"id": "mustafa", "ar": "أذان مصطفى إسماعيل", "credit": "تسجيل منشور باسم الشيخ مصطفى إسماعيل على assabile.com", "source": "https://ar.assabile.com/adhan-call-prayer/egypt", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/adhan-mustafa.mp3", "note": "تسجيلات مشهورة — الترخيص غير معلن"}, {"id": "ghamidi", "ar": "أذان سعد الغامدي", "credit": "تسجيل منشور باسم سعد الغامدي على archive.org", "source": "https://archive.org/details/saad-al-ghamidi-athan", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/adhan-ghamidi.mp3", "note": "تسجيلات مشهورة — الترخيص غير معلن"}, {"id": "aqsa", "ar": "أذان المسجد الأقصى", "credit": "تسجيل منشور لمؤذن المسجد الأقصى على assabile.com", "source": "https://ar.assabile.com/adhan-call-prayer/al-aqsa", "licenceName": "الترخيص غير معلن", "licence": "", "file": "./audio/adhan-aqsa.mp3", "note": "تسجيلات مشهورة — الترخيص غير معلن"}];
+  var AD_VOICES = [{"id": "makkah", "ar": "أذان الحرم المكي", "credit": "3omar Faruq · تسجيل أذان المغرب في الحرم المكي، ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram%2C_Mecca_-_25_Feb%2C_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/makkah.mp3"}, {"id": "medina", "ar": "أذان الحرم النبوي", "credit": "ejaz215 · تسجيل من المسجد النبوي", "source": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/medina.mp3"}, {"id": "fajr", "ar": "أذان الفجر · مسجد مالمو", "credit": "المركز الإسلامي في مالمو · تسجيل فجر عيد الفطر ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/fajr.mp3"}, {"id": "casablanca", "ar": "أذان مسجد الحسن الثاني", "credit": "Fraguando · أذان مسجد الحسن الثاني، الدار البيضاء، ٢٠١٩", "source": "https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav", "licenceName": "CC BY-SA 4.0", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "./audio/hassan2.mp3"}];
+  var AD_LINKS = [
+    { ar: 'أذان مشاري راشد العفاسي', by: 'مشاري راشد العفاسي', note: 'تسجيل منشور على aladhan.com', url: 'https://aladhan.com/download-adhans' },
+    { ar: 'أذان عبد الباسط عبد الصمد', by: 'عبد الباسط عبد الصمد', note: 'تسجيل منشور باسمه على archive.org', url: 'https://archive.org/details/adhanABDULBASIT' },
+    { ar: 'أذان مصطفى إسماعيل', by: 'مصطفى إسماعيل', note: 'تسجيل منشور على assabile.com', url: 'https://ar.assabile.com/adhan-call-prayer/egypt' },
+    { ar: 'أذان سعد الغامدي', by: 'سعد الغامدي', note: 'تسجيل منشور باسمه على archive.org', url: 'https://archive.org/details/saad-al-ghamidi-athan' },
+    { ar: 'أذان المسجد الأقصى', by: 'مؤذنو المسجد الأقصى', note: 'تسجيل منشور على assabile.com', url: 'https://ar.assabile.com/adhan-call-prayer/al-aqsa' }
+  ];
+  function adLinksRender() {
+    var box = document.getElementById('adLinks');
+    if (!box) return;
+    box.innerHTML = AD_LINKS.map(function (x) {
+      return '<div class="sh-card"><b>' + x.ar + '</b><p>' + x.note + '</p>' +
+        '<div class="sh-meta"><small>' + x.by + '</small>' +
+        '<a href="' + x.url + '" target="_blank" rel="noopener noreferrer">استمع من المصدر ›</a></div></div>';
+    }).join('');
+  }
+
   var AD_MEM = KEY + '.adhan-session';
   function adVoice(id) { return AD_VOICES.filter(function (v) { return v.id===id; })[0] || AD_VOICES[0]; }
   function adSig() {return [S.city.lat,S.city.lon,S.city.tz,S.method,S.asr].join('|');}
@@ -4881,7 +4903,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'remind') { try { window.RMX.init(); } catch (e) { } }
     if (name === 'sharawy') { try { window.SHX.init(); } catch (e) { } }
     if (name === 'hijri') { try { window.HJC.init(); } catch (e) { } }
-    if (name === 'adhan') { try { window.ADX.paint(); } catch (e) { } }
+    if (name === 'adhan') { try { window.ADX.paint(); adLinksRender(); } catch (e) { } }
     if (name === 'tasmee') initTasmee();
     if (name === 'fav') renderFav();
     if (name === 'stats') renderStats();
