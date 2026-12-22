@@ -1699,6 +1699,17 @@ body.in-reader .nav{display:none}
 .hj-item span{font-size:10.5px;color:var(--gold-3);font-weight:700}
 .hj-today-btn{display:block;margin:14px auto 0;padding:9px 18px;border-radius:12px;border:1px solid rgba(198,161,91,.45);background:rgba(198,161,91,.12);color:var(--gold-3);font-family:var(--ui);font-size:11.5px;font-weight:700}
 #dateLine{cursor:pointer}
+.tj-sec{margin:16px 18px 0;font-size:12px;font-weight:700;color:var(--green-800)}
+.tj-card{display:flex;flex-direction:column;gap:4px;margin:10px 18px 0;padding:13px 15px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.tj-card b{font-family:var(--display);font-size:15px;color:var(--green-800);line-height:1.6}
+.tj-card p{margin:2px 0 0;font-size:11.5px;line-height:1.9;color:var(--body);font-weight:400}
+.tj-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+.tj-meta small{font-size:10px;font-weight:700;color:var(--gold-3)}
+.tj-meta a,.tj-meta button{font-size:10.5px;font-weight:700;color:var(--gold-3);text-decoration:none;border:1px solid rgba(198,161,91,.4);border-radius:9px;padding:5px 9px;background:transparent;font-family:var(--ui)}
+.tj-body{display:none;margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+.tj-card.open .tj-body{display:block}
+.tj-h{margin:10px 0 6px;font-size:11.5px;font-weight:700;color:var(--gold-3)}
+.tj-v{font-family:"Scheherazade","Amiri",serif;font-size:14px;line-height:2.1;color:var(--body);text-align:center;margin:0 0 6px}
 /* ---- منبهات ---- */
 .rem-card{margin:12px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
 .rem-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2368,6 +2379,20 @@ body.in-reader .nav{display:none}
     <div class="note">التحويل بالتقويم الهجري <b>أم القرى</b> (islamic-umalqura) اللي المتصفح بيحسبه، وهو الأدق المتاح من غير حساب فلكي خارجي. تواريخ المناسبات تقديرية وبتتأكد برؤية الهلال، فممكن تفرق يوم.</div>
   </section>
 
+  <!-- ===================== TAJWEED ===================== -->
+  <section class="screen" id="s-tajweed">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">علم التجويد</div><div class="page-sub">متون كاملة وكتب بلينك مصادرها</div></div>
+    </div>
+    <div class="sh-intro">المتون القديمة (تحفة الأطفال، الجزرية، الشاطبية) نصوصها ملك عام فمنزّلة كاملة جوه التطبيق. كتب التجويد المعاصرة حقوقها محفوظة، فبطاقة تعريف + لينك للمصدر. والتسجيلات الصوتية للمتون بتتسمع من مصادرها.</div>
+    <div class="tj-sec">المتون</div>
+    <div id="tjMutun"></div>
+    <div class="tj-sec">كتب في علم التجويد</div>
+    <div id="tjBooks"></div>
+    <div class="note">المتون النصية من ويكي مصدر (ملكية عامة). التسجيلات الصوتية لمتن تحفة الأطفال والجزرية بصوت سعد الغامدي، والشاطبية بصوت مشاري راشد العفاسي، منشورة على islamhouse.com — التطبيق بيحيل عليها ومش بينزّل الصوت.</div>
+  </section>
+
   <!-- ===================== MORE ===================== -->
   <section class="screen" id="s-more">
     <div class="page-head">
@@ -2402,6 +2427,7 @@ body.in-reader .nav{display:none}
       <button class="row-item as-btn" onclick="go('qa')"><span>أسئلة وأجوبة ومسابقات</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('books')"><span>مكتبة التفسير</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('hijri')"><span>التقويم الهجري — الشهور والمناسبات</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('tajweed')"><span>علم التجويد — المتون والكتب</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('library')"><span>مكتبة الكتب — البداية والنهاية بالأجزاء</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('sharawy')"><span>كتب الشيخ الشعراوي — تعريف ولينك رسمي</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('names')"><span>أسماء الله الحسنى</span><span class="rt">‹</span></button>
@@ -4708,6 +4734,93 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   rmTick();
 })();
 
+  /* ---- علم التجويد: متون ملك عام + كتب بلينكات ---- */
+  window.TJX = (function () {
+    function el(id) { return document.getElementById(id); }
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'; }); }
+    var ARD = '٠١٢٣٤٥٦٧٨٩';
+    function n2(x) { return String(x).replace(/\d/g, function (d) { return ARD[+d]; }); }
+
+    var MUTUN = [
+      { key: 'tuhfa', title: 'تحفة الأطفال', by: 'سليمان الجمزوري (ت ١٢٠٠هـ)', note: 'متن مختصر في أحكام التجويد، من أشهر ما يُبدأ به.', listen: 'https://islamhouse.com/ar/audios/322305', listenBy: 'بصوت سعد الغامدي' },
+      { key: 'jazariyya', title: 'المقدمة الجزرية', by: 'ابن الجزري (ت ٨٣٣هـ)', note: 'مقدمة ابن الجزري في التجويد وصفات الحروف.', listen: 'https://islamhouse.com/ar/audios/322305', listenBy: 'بصوت سعد الغامدي' },
+      { key: 'shatibiyya', title: 'متن الشاطبية', by: 'الشاطبي (ت ٥٩٠هـ)', note: 'حرز الأماني ووجه التهاني في القراءات السبع.', listen: 'https://islamhouse.com/ar/audios/289087', listenBy: 'بصوت مشاري راشد العفاسي' }
+    ];
+    var BOOKS = [
+      { title: 'الملخص المفيد في علم التجويد', by: 'محمد أحمد معبد', note: 'شرح مبسّط لأحكام التجويد، من أشهر كتب المبتدئين المعاصرة.', url: 'https://ar.islamway.net/book/16927' },
+      { title: 'الفريد في علم التجويد', by: 'مولاي بن عبد الدائم', note: 'نظم وشرح في التجويد وروايات القراءة.', url: 'https://quranpedia.net/book/19535' },
+      { title: 'غاية المريد في علم التجويد', by: 'عطية قابل نصر', note: 'شرح موسّع لأحكام التجويد وأصول القراءة.', url: 'https://old.shamela.ws/index.php/book/7311' }
+    ];
+    var data = null, wait = null;
+
+    function load() {
+      if (data) return Promise.resolve(data);
+      if (wait) return wait;
+      wait = fetch('./mutun.json').then(function (r) { if (!r.ok) throw Error('http'); return r.json(); })
+        .then(function (d) { data = d; return d; });
+      wait.catch(function () { wait = null; });
+      return wait;
+    }
+
+    function mutunHtml() {
+      return MUTUN.map(function (m, i) {
+        var n = data && data[m.key] ? data[m.key].reduce(function (a, s) { return a + s.v.length; }, 0) : 0;
+        return '<div class="tj-card" data-tj="' + i + '"><b>' + esc(m.title) + '</b>' +
+          '<p>' + esc(m.note) + '</p>' +
+          '<div class="tj-meta"><small>' + esc(m.by) + (n ? ' · ' + n2(n) + ' بيتاً' : '') + '</small>' +
+          '<span><button type="button" data-tjopen="' + i + '">اقرا المتن</button> ' +
+          '<a href="' + m.listen + '" target="_blank" rel="noopener noreferrer">' + esc(m.listenBy) + ' ›</a></span></div>' +
+          '<div class="tj-body" id="tjBody' + i + '"></div></div>';
+      }).join('');
+    }
+
+    function paintMutun() {
+      var box = el('tjMutun');
+      if (box) box.innerHTML = mutunHtml();
+    }
+
+    function openMatn(i) {
+      var card = document.querySelector('[data-tj="' + i + '"]');
+      var body = el('tjBody' + i);
+      if (!card || !body) return;
+      if (card.classList.contains('open')) { card.classList.remove('open'); return; }
+      card.classList.add('open');
+      var m = MUTUN[i];
+      if (!data || !data[m.key]) {
+        body.innerHTML = '<div class="note" style="margin:0">النص الكامل للمتن ده مش منزّل جوه التطبيق — تسمعه وتقراه من المصدر: <a href="' + m.listen + '" target="_blank" rel="noopener noreferrer">' + esc(m.listenBy) + '</a>.</div>';
+        return;
+      }
+      var html = '';
+      data[m.key].forEach(function (sec) {
+        if (sec.h) html += '<div class="tj-h">' + esc(sec.h) + '</div>';
+        sec.v.forEach(function (v) { html += '<p class="tj-v">' + esc(v) + '</p>'; });
+      });
+      body.innerHTML = html || '<div class="note" style="margin:0">النص مش متاح.</div>';
+    }
+
+    function init() {
+      paintMutun();
+      var box = el('tjBooks');
+      if (box) {
+        box.innerHTML = BOOKS.map(function (b) {
+          return '<div class="tj-card"><b>' + esc(b.title) + '</b><p>' + esc(b.note) + '</p>' +
+            '<div class="tj-meta"><small>' + esc(b.by) + '</small>' +
+            '<a href="' + b.url + '" target="_blank" rel="noopener noreferrer">المصدر ›</a></div></div>';
+        }).join('');
+      }
+      load().then(paintMutun).catch(function () { });
+    }
+
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var b = t.closest('[data-tjopen]');
+      if (b) { openMatn(+b.getAttribute('data-tjopen')); }
+    });
+
+    return { init: init };
+  })();
+
   /* ---- التقويم الهجري ---- */
   window.HJC = (function () {
     function el(id) { return document.getElementById(id); }
@@ -4880,7 +4993,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy', 'hijri'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy', 'hijri', 'tajweed'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -4903,6 +5016,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'remind') { try { window.RMX.init(); } catch (e) { } }
     if (name === 'sharawy') { try { window.SHX.init(); } catch (e) { } }
     if (name === 'hijri') { try { window.HJC.init(); } catch (e) { } }
+    if (name === 'tajweed') { try { window.TJX.init(); } catch (e) { } }
     if (name === 'adhan') { try { window.ADX.paint(); adLinksRender(); } catch (e) { } }
     if (name === 'tasmee') initTasmee();
     if (name === 'fav') renderFav();
