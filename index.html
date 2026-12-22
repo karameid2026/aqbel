@@ -1582,6 +1582,23 @@ body.in-reader .nav{display:none}
 .share-card .mini-btn{flex:0 0 auto}
 
 /* ---- install card ---- */
+.inst-bar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:406px;
+  bottom:calc(84px + env(safe-area-inset-bottom));z-index:22;display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:18px;
+  background:linear-gradient(168deg,#17573F,#0A3122);
+  border:1px solid rgba(211,174,104,.55);
+  box-shadow:0 18px 34px -22px rgba(7,36,26,.95), 0 2px 0 rgba(255,255,255,.04) inset}
+.inst-bar[hidden]{display:none}
+.inst-bar .ib-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(245,224,172,.22),rgba(211,174,104,.1));color:var(--gold-2)}
+.inst-bar .ib-txt{flex:1 1 auto;min-width:0}
+.inst-bar .ib-t{font-family:var(--display);font-weight:700;font-size:13.5px;color:#FFFDF7;line-height:1.4}
+.inst-bar .ib-s{font-size:10.5px;font-weight:500;color:rgba(255,253,247,.72);margin-top:2px;line-height:1.6}
+.inst-bar .ib-btn{flex:0 0 auto;border:0;border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700;color:#2A1D06;
+  background:linear-gradient(180deg,#F5E0AC,#D3AE68);box-shadow:0 8px 16px -12px rgba(0,0,0,.7)}
+.inst-bar .ib-x{flex:0 0 auto;width:24px;height:24px;border:0;background:transparent;color:rgba(255,253,247,.5);
+  font-size:17px;line-height:1;display:grid;place-items:center;padding:0;border-radius:8px}
+body.in-reader .inst-bar{display:none}
 .install-card{margin:10px 18px 4px;padding:13px 14px;border-radius:20px;display:flex;align-items:center;gap:12px;
   background:linear-gradient(160deg,rgba(198,161,91,.18),rgba(198,161,91,.06));
   border:1px solid rgba(198,161,91,.45);box-shadow:0 14px 26px -22px rgba(20,45,30,.7)}
@@ -2219,6 +2236,11 @@ body.in-reader .nav{display:none}
     </div>
 
     <div class="block">
+      <h3>التطبيق على موبايلك</h3>
+      <button class="row-item as-btn" type="button" onclick="window.openInstallSheet&&window.openInstallSheet()"><span>ثبّت أقبل على الشاشة الرئيسية</span><span class="rt">‹</span></button>
+    </div>
+
+    <div class="block">
       <h3>طريقة الحساب</h3>
       <div id="methodList"></div>
     </div>
@@ -2796,6 +2818,16 @@ body.in-reader .nav{display:none}
 
 <nav class="nav">
     <button class="nav-item active" data-go="home"><svg width="19" height="19" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>الرئيسية</span></button>
+  <div class="inst-bar" id="instBar" hidden>
+    <span class="ib-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.2h3"/></svg></span>
+    <div class="ib-txt">
+      <div class="ib-t" id="ibTitle">ثبّت أقبل على شاشتك</div>
+      <div class="ib-s" id="ibSub">يفتح من الأيقونة زي أي تطبيق، وبيشتغل من غير نت.</div>
+    </div>
+    <button class="ib-btn" type="button" id="ibBtn">تثبيت</button>
+    <button class="ib-x" type="button" id="ibX" aria-label="إغلاق">×</button>
+  </div>
+
     <button class="nav-item" data-go="quran"><svg width="19" height="19" viewBox="0 0 24 24"><use href="#i-book"/></svg><span>القرآن</span></button>
     <button class="nav-center" data-go="tasbih"><span class="cbtn"><svg width="25" height="25" viewBox="0 0 24 24"><use href="#i-beads"/></svg></span><span>المسبحة</span></button>
     <button class="nav-item" data-go="times"><svg width="19" height="19" viewBox="0 0 24 24"><use href="#i-compass"/></svg><span>المواقيت</span></button>
@@ -5062,6 +5094,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     document.body.classList.toggle('in-reader', name === 'reader');
     try { gaScreen(name); } catch (e) { }
     if (window.__ambSync) window.__ambSync();
+    if (window.__instSync) window.__instSync(name);
     Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-go') === name);
     });
@@ -6935,8 +6968,40 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (ev && ev.target && ev.target.id !== 'installSheet') return;
     if (sheetEl) sheetEl.classList.remove('open');
   };
-  window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); prompt = event; });
-  window.addEventListener('appinstalled', function () { prompt = null; refresh(); });
+  // ---- in-app install banner ----
+  var bar = document.getElementById('instBar');
+  var barBtn = document.getElementById('ibBtn');
+  var barX = document.getElementById('ibX');
+  var barSub = document.getElementById('ibSub');
+  var barTitle = document.getElementById('ibTitle');
+  var DISMISS_KEY = 'aqbel.installBar.dismissed';
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function dismissedRecently() {
+    try { var t = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10); return t && (Date.now() - t) < 7 * 86400000; } catch (e) { return false; }
+  }
+  function barVisible() { return bar && !bar.hidden; }
+  function syncBar(screen) {
+    if (!bar) return;
+    if (installed() || dismissedRecently()) { bar.hidden = true; return; }
+    if (screen && screen !== 'home') { bar.hidden = true; return; }
+    if (isIOS) { barSub.textContent = 'من زر المشاركة ← «إضافة إلى الشاشة الرئيسية».'; barBtn.textContent = 'إزاي'; }
+    bar.hidden = false;
+  }
+  window.__instSync = syncBar;
+  if (barBtn) barBtn.addEventListener('click', function () {
+    if (installed()) { if (bar) bar.hidden = true; return; }
+    if (prompt) {
+      var next = prompt; prompt = null;
+      try { next.prompt(); next.userChoice && next.userChoice.then(function (r) { if (r && r.outcome === 'accepted' && bar) bar.hidden = true; }); return; } catch (e) { }
+    }
+    window.openInstallSheet();
+  });
+  if (barX) barX.addEventListener('click', function () {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) { }
+    if (bar) bar.hidden = true;
+  });
+  window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); prompt = event; syncBar(currentScreen()); });
+  window.addEventListener('appinstalled', function () { prompt = null; refresh(); if (bar) bar.hidden = true; });
   if (btn) btn.addEventListener('click', async function () {
     if (installed()) { refresh(); return; }
     if (prompt) {
@@ -6946,6 +7011,11 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     window.openInstallSheet();
   });
   refresh();
+  function currentScreen() {
+    var a = document.querySelector('.screen.active');
+    return a ? a.id.replace(/^s-/, '') : 'home';
+  }
+  setTimeout(function () { syncBar(currentScreen()); }, 1200);
   if ('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); },{once:true});})();
 </script>
 <script>
