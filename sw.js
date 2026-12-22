@@ -1,6 +1,6 @@
 const prefix='aqbel-shell:';
 const legacy=String.fromCharCode(107,97,114,97,109)+'-muslim-shell:';
-const version=prefix+self.registration.scope+':v64';
+const version=prefix+self.registration.scope+':v65';
 const base=new URL('./',self.location.href);
 const files=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./stage1.js','./stage2.js','./stories.js','./tajweed.js','./tajweed.json','./hifz.js','./radios.json','./adhkar.json','./mutun.json','./books/bidaya/index.json','./books/riyad/index.json','./marks.json','./daily.json','./audio/intro.mp3'];
 self.addEventListener('install', event => event.waitUntil(caches.open(version).then(c => c.addAll(files)).then(() => self.skipWaiting())));

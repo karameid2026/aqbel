@@ -1495,7 +1495,7 @@ body{background:var(--bg-deep);color:var(--ink)}
 @keyframes spMoon{0%{opacity:0;transform:translateX(-50%) scale(.92)}35%{opacity:.62}70%{opacity:.34}100%{opacity:0;transform:translateX(-50%) scale(1.04)}}
 @keyframes spShine{0%{opacity:0;transform:translateX(-70%)}24%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
 
-.ad-block h3{margin-bottom:7px}.ad-block{margin-bottom:13px}.ad-hint{font-size:12px;line-height:1.9;color:var(--body);margin:6px 0 11px}.ad-toggle{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;cursor:pointer}.ad-toggle input,.ad-voice input{accent-color:var(--gold-2);inline-size:17px;block-size:17px;flex:none}.ad-test{width:100%;margin:3px 0 0;color:var(--on-gold);background:var(--gold-2)}.ad-note{font-size:11px;line-height:1.5;opacity:.62;margin:2px 0 0 0}
+.ad-block h3{margin-bottom:7px}.ad-block{margin-bottom:13px}.ad-hint{font-size:12px;line-height:1.9;color:var(--body);margin:6px 0 11px}.ad-toggle{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;cursor:pointer}.ad-toggle input,.ad-voice input{accent-color:var(--gold-2);inline-size:17px;block-size:17px;flex:none}.ad-test{width:100%;margin:3px 0 0;color:var(--on-gold);background:var(--gold-2)}.ad-note{font-size:10.5px;line-height:1.5;opacity:.6;margin-inline-start:5px;white-space:nowrap;flex:none}
 .ad-voice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line-2)}.ad-voice label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.5;min-height:25px}.ad-source{display:inline-block;margin-inline-end:7px;color:var(--gold-2);font-size:10px;line-height:1.7;text-underline-offset:2px}.ad-all-source{margin-top:8px}.follow{margin:0 18px 18px;display:flex;flex-direction:column;gap:8px}
 .follow-a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;
   background:var(--panel-2);border:1px solid var(--line);color:var(--gold-2);font-size:12.5px;font-weight:600;
@@ -2293,7 +2293,7 @@ body.in-reader .nav{display:none}
     </div>
     <div class="block ad-block">
       <h3>صوت الظهر والعصر والمغرب والعشاء</h3>
-      <p class="ad-hint">اسمع أول ١٠ ثواني قبل ما تختار. للفجر تسجيل مخصوص فيه «الصلاة خير من النوم».</p>
+      <p class="ad-hint">اسمع أول ١٠ ثواني قبل ما تختار. الأصوات المكتوب جنبها «بدون إنترنت» محفوظة جوه التطبيق، واللي مكتوب جنبها «يحتاج إنترنت» بتتشاف من مصدرها وقت الأذان — لو النت قطع بترجع للأذان الافتراضي مع تنبيه. للفجر تسجيل مخصوص فيه «الصلاة خير من النوم».</p>
       <div id="adhanChoices" role="group" aria-label="أصوات الأذان"></div>
     </div>
     <div class="block ad-block">
@@ -4012,16 +4012,8 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
 
   /* ---------------- Adhan, foreground only ---------------- */
   var AD = {ctx:null, buffers:{}, mode:'', voice:'', source:null, serial:0, last:0, sig:'', lastSave:0, hidden:false, message:'', deadline:null};
-  var AD_VOICES = [{"id": "makkah", "ar": "أذان الحرم المكي", "credit": "3omar Faruq · تسجيل أذان المغرب في الحرم المكي، ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram%2C_Mecca_-_25_Feb%2C_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/makkah.mp3"}, {"id": "medina", "ar": "أذان الحرم النبوي", "credit": "ejaz215 · تسجيل من المسجد النبوي", "source": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/medina.mp3"}, {"id": "fajr", "ar": "أذان الفجر · مسجد مالمو", "credit": "المركز الإسلامي في مالمو · تسجيل فجر عيد الفطر ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/fajr.mp3"}, {"id": "casablanca", "ar": "أذان مسجد الحسن الثاني", "credit": "Fraguando · أذان مسجد الحسن الثاني، الدار البيضاء، ٢٠١٩", "source": "https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav", "licenceName": "CC BY-SA 4.0", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "./audio/hassan2.mp3"}];
-  var AD_LINKS = [
-    { ar: 'أذان مشاري راشد العفاسي', by: 'مشاري راشد العفاسي', note: 'تسجيل منشور على aladhan.com', url: 'https://aladhan.com/download-adhans' },
-    { ar: 'أذان عبد الباسط عبد الصمد', by: 'عبد الباسط عبد الصمد', note: 'تسجيل منشور باسمه على archive.org', url: 'https://archive.org/details/adhanABDULBASIT' },
-    { ar: 'أذان مصطفى إسماعيل', by: 'مصطفى إسماعيل', note: 'تسجيل منشور على assabile.com', url: 'https://ar.assabile.com/adhan-call-prayer/egypt' },
-    { ar: 'أذان سعد الغامدي', by: 'سعد الغامدي', note: 'تسجيل منشور باسمه على archive.org', url: 'https://archive.org/details/saad-al-ghamidi-athan' },
-    { ar: 'أذان المسجد الأقصى', by: 'مؤذنو المسجد الأقصى', note: 'تسجيل منشور على assabile.com', url: 'https://ar.assabile.com/adhan-call-prayer/al-aqsa' },
-    { ar: 'أذان سيد النقشبندي', by: 'سيد النقشبندي', note: 'تسجيل منشور باسمه على يوتيوب', url: 'https://www.youtube.com/watch?v=7_OkKeTrBuU' },
-    { ar: 'أذان محمد أيوب', by: 'الشيخ محمد أيوب', note: 'تسجيل منشور باسمه على يوتيوب', url: 'https://www.youtube.com/watch?v=xNiLBSBXgjc' }
-  ];
+  var AD_VOICES = [{"id": "makkah", "ar": "أذان الحرم المكي", "credit": "3omar Faruq · تسجيل أذان المغرب في الحرم المكي، ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram%2C_Mecca_-_25_Feb%2C_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/makkah.mp3", "note": "بدون إنترنت"}, {"id": "medina", "ar": "أذان الحرم النبوي", "credit": "ejaz215 · تسجيل من المسجد النبوي", "source": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/medina.mp3", "note": "بدون إنترنت"}, {"id": "fajr", "ar": "أذان الفجر · مسجد مالمو", "credit": "المركز الإسلامي في مالمو · تسجيل فجر عيد الفطر ٢٠١٢", "source": "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm", "licenceName": "CC BY 3.0", "licence": "https://creativecommons.org/licenses/by/3.0/", "file": "./audio/fajr.mp3", "note": "بدون إنترنت"}, {"id": "casablanca", "ar": "أذان مسجد الحسن الثاني", "credit": "Fraguando · أذان مسجد الحسن الثاني، الدار البيضاء، ٢٠١٩", "source": "https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav", "licenceName": "CC BY-SA 4.0", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "./audio/hassan2.mp3", "note": "بدون إنترنت"}, {"id": "alafasy", "ar": "أذان مشاري راشد العفاسي", "credit": "تسجيل منشور على aladhan.com", "source": "https://aladhan.com/download-adhans", "licenceName": "الترخيص غير معلن", "licence": "", "remote": true, "url": "https://cdn.aladhan.com/audio/adhans/a9.mp3", "note": "يحتاج إنترنت"}, {"id": "basit", "ar": "أذان عبد الباسط عبد الصمد", "credit": "تسجيل منشور باسمه على archive.org", "source": "https://archive.org/details/adhanABDULBASIT", "licenceName": "الترخيص غير معلن", "licence": "", "remote": true, "url": "https://archive.org/download/adhanABDULBASIT/Adhan%20Islamic%20Call%20to%20Prayer%20(1).mp3", "note": "يحتاج إنترنت"}, {"id": "mustafa", "ar": "أذان مصطفى إسماعيل", "credit": "تسجيل منشور على assabile.com", "source": "https://ar.assabile.com/adhan-call-prayer/egypt", "licenceName": "الترخيص غير معلن", "licence": "", "remote": true, "url": "https://media.assabile.com/assabile/adhan_3435370/dd5f42239b71.mp3", "note": "يحتاج إنترنت"}, {"id": "aqsa", "ar": "أذان المسجد الأقصى", "credit": "تسجيل منشور لمؤذني الأقصى على assabile.com", "source": "https://ar.assabile.com/adhan-call-prayer/al-aqsa", "licenceName": "الترخيص غير معلن", "licence": "", "remote": true, "url": "https://media.assabile.com/assabile/adhan_3435370/c888cbd50d15.mp3", "note": "يحتاج إنترنت"}];
+  var AD_LINKS = [{"ar": "أذان سعد الغامدي", "by": "سعد الغامدي", "note": "التسجيل المتاح فيديو مش ملف صوت مباشر، فبيتسمع من مصدره.", "url": "https://archive.org/details/saad-al-ghamidi-athan"}, {"ar": "أذان سيد النقشبندي", "by": "سيد النقشبندي", "note": "التسجيلات المتاحة على يوتيوب، ومش بتنفع تتشغّل كأذان جوه التطبيق.", "url": "https://www.youtube.com/watch?v=7_OkKeTrBuU"}, {"ar": "أذان محمد أيوب", "by": "الشيخ محمد أيوب", "note": "التسجيلات المتاحة على يوتيوب، ومش بتنفع تتشغّل كأذان جوه التطبيق.", "url": "https://www.youtube.com/watch?v=xNiLBSBXgjc"}];
   function adLinksRender() {
     var box = document.getElementById('adLinks');
     if (!box) return;
@@ -4067,6 +4059,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     var old=AD.source; AD.source=null;
     AD.mode=''; AD.voice=''; AD.deadline=null;
     if(old){old.onended=null; try{old.stop();}catch(e){} try{old.disconnect();}catch(e){}}
+    if(AD.remote){try{AD.remote.pause();AD.remote.src='';}catch(e){} AD.remote=null;}
     adSay(message||'');
   }
   function adPrime() {
@@ -4088,15 +4081,47 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     req.catch(function(){if(AD.buffers[v.id]===req) delete AD.buffers[v.id];});
     return req;
   }
-  function adWarm(){if(AD.ctx && S.adhanOn){adLoad(adVoice(S.adhanVoice)).catch(function(){});adLoad(adVoice('fajr')).catch(function(){});}}
+  function adWarm(){if(AD.ctx && S.adhanOn){var v=adVoice(S.adhanVoice); if(!v.remote)adLoad(v).catch(function(){}); adLoad(adVoice('fajr')).catch(function(){});}}
   function adLocked(){return 'المتصفح مش بيسمح بتشغيل الأذان تلقائي. دوس «جرّب الأذان» من مواقيت الصلاة وسيب التطبيق مفتوح قدامك.';}
   function adMiss(id){return 'فات تشغيل أذان '+NAME[id]+'. التطبيق كان في الخلفية أو ما قدرش يشغّله في وقته. مش هشغّله متأخر.';}
+  function adStartRemote(v,mode,prayer,at){
+    try{radioPause();}catch(e){}
+    try{birdStop();}catch(e){}
+    var token=AD.serial;
+    AD.mode=mode; AD.voice=v.id; AD.deadline=mode==='auto'?{at:at,prayer:prayer}:null;
+    adSay('بنشغّل أذان '+v.ar+' من الإنترنت…');
+    var a;
+    try{ a=new Audio(); a.preload='auto'; a.setAttribute('playsinline',''); a.src=v.url; }
+    catch(e){ adRemoteFail(v,mode,prayer,at); return; }
+    AD.remote=a;
+    var settled=false, guard=null;
+    function ok(){ if(settled)return; settled=true; if(guard)clearTimeout(guard);
+      adSay((mode==='auto'?'أذان '+NAME[prayer]+' شغّال':mode==='test'?'تجربة الأذان شغّالة':'عينة الأذان شغّالة')+' · '+v.ar+' (من الإنترنت)'); }
+    a.addEventListener('playing',ok);
+    a.addEventListener('error',function(){ if(AD.remote!==a)return; adRemoteFail(v,mode,prayer,at); });
+    a.addEventListener('ended',function(){ if(AD.remote===a)adEnd(mode==='auto'?'خلص أذان '+NAME[prayer]+'.':''); });
+    if(guard===null)guard=setTimeout(function(){ if(!settled && AD.remote===a) adRemoteFail(v,mode,prayer,at); },12000);
+    if(mode==='preview'){
+      var stopAt=setTimeout(function(){ try{a.pause();}catch(e){} if(AD.remote===a)adEnd(''); },10000);
+      a.addEventListener('pause',function(){clearTimeout(stopAt);});
+    }
+    var pr=a.play();
+    if(pr&&pr.catch)pr.catch(function(){ if(AD.remote===a) adRemoteFail(v,mode,prayer,at); });
+  }
+  function adRemoteFail(v,mode,prayer,at){
+    if(AD.remote){try{AD.remote.pause();AD.remote.src='';}catch(e){} AD.remote=null;}
+    var fb=adVoice('makkah');
+    adSay('الصوت ده مش راضي يشتغل (نت أو مصدره اتغير) — شغّلنا أذان '+fb.ar+' بدله.',mode==='auto'?prayer:'');
+    adStart(fb,mode==='auto'?'auto':mode,prayer,at);
+  }
+
   function adStart(v,mode,prayer,at){
     if(AD.mode===mode&&(mode==='test'||mode==='preview'&&AD.voice===v.id)){adEnd('وقفنا الصوت.');return;}
     adEnd();
     if(mode==='auto'&&(S.adhanType||'full')==='notify'){try{if(navigator.vibrate)navigator.vibrate([200,120,200]);}catch(e){} adSay('حان وقت '+NAME[prayer]+' — تنبيه بدون صوت.'); return;}
     if(mode==='auto'&&(!AD.ctx||AD.ctx.state!=='running')){adSay('أذان '+NAME[prayer]+' ما اشتغلش. '+adLocked(),prayer);return;}
     if(document.hidden){if(mode==='auto')adSay(adMiss(prayer));return;}
+    if(v.remote){adStartRemote(v,mode,prayer,at);return;}
     try{radioPause();}catch(e){}
     try{birdStop();}catch(e){}
     var token=AD.serial;
@@ -4136,7 +4161,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     AD.sig=adSig();
     var now=Date.now(), mem=adMem();
     AD.last=mem.sig===AD.sig&&mem.at>0&&mem.at<=now?mem.at:now;
-    document.getElementById('adhanChoices').innerHTML=AD_VOICES.map(function(v){return '<div class="ad-voice"><div><label>'+(v.id==='fajr'?'':'<input type="radio" name="adhanVoice" value="'+v.id+'"> ')+'<span>'+v.ar+'</span></label>'+(v.note?'<div class="ad-note">'+v.note+'</div>':'')+'</div><button type="button" class="mini-btn ad-preview" data-ad-preview="'+v.id+'" aria-label="اسمع عينة: '+v.ar+'" aria-pressed="false">اسمع عينة</button></div>';}).join('');
+    document.getElementById('adhanChoices').innerHTML=AD_VOICES.map(function(v){return '<div class="ad-voice"><div><label>'+(v.id==='fajr'?'':'<input type="radio" name="adhanVoice" value="'+v.id+'"> ')+'<span>'+v.ar+'</span>'+(v.note?'<span class="ad-note">'+v.note+'</span>':'')+'</label>'+'</div><button type="button" class="mini-btn ad-preview" data-ad-preview="'+v.id+'" aria-label="اسمع عينة: '+v.ar+'" aria-pressed="false">اسمع عينة</button></div>';}).join('');
     adTick(now,true); adRemember(now); adRender();
     function unlock(e){if(!e.isTrusted)return; if(AD.ctx&&AD.ctx.state==='running')return; adPrime().then(adWarm).catch(function(){});}
     document.addEventListener('pointerup',unlock,true);
