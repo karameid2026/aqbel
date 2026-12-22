@@ -1663,6 +1663,13 @@ body.in-reader .nav{display:none}
 .bk-sec p{margin:0 0 9px;font-family:"Scheherazade","Amiri",serif;line-height:2.15;color:var(--body);white-space:pre-line;text-align:justify}
 .bk-more{display:block;width:calc(100% - 36px);margin:6px 18px 18px;padding:12px;border-radius:13px;border:1px dashed rgba(198,161,91,.5);background:rgba(198,161,91,.08);font-family:var(--ui);font-size:12px;font-weight:700;color:#8A6A2F}
 
+.bk-picks{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-bottom:80px}
+.bk-pick{display:flex;flex-direction:column;gap:3px;width:100%;text-align:start;padding:15px 16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--paper),var(--cream-2));box-shadow:var(--shadow-soft)}
+.bk-pick b{font-family:var(--display);font-size:17px;color:var(--green-800)}
+.bk-pick small{font-size:10.5px;color:var(--muted);font-weight:600}
+.bk-pick span{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--gold-3)}
+.lib-crumb{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(198,161,91,.1);border:1px solid rgba(198,161,91,.24);font-size:11.5px;font-weight:700;color:var(--green-800)}
+.lib-crumb button{border:0;background:transparent;font-family:var(--ui);font-size:11.5px;font-weight:700;color:var(--gold-3);padding:0}
 /* ---- منبهات ---- */
 .rem-card{margin:12px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
 .rem-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2251,7 +2258,7 @@ body.in-reader .nav{display:none}
   <section class="screen" id="s-library">
     <div class="page-head">
       <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">مكتبة الكتب</div><div class="page-sub">البداية والنهاية — ابن كثير</div></div>
+      <div><div class="page-title">مكتبة الكتب</div><div class="page-sub" id="libSub">اختار الكتاب</div></div>
     </div>
     <div class="adh-search">
       <input id="libQ" type="search" inputmode="search" placeholder="دوّر في فهرس الكتاب… (مثال: خلق العرش)" aria-label="بحث في الفهرس">
@@ -2259,7 +2266,7 @@ body.in-reader .nav{display:none}
     </div>
     <div class="lib-res" id="libRes"></div>
     <div class="vol-grid" id="libVols"></div>
-    <div class="note" id="libNote">البداية والنهاية للإمام ابن كثير (ت ٧٧٤هـ) — النص الكامل ٢٠ جزءاً، مقسّم على الأجزاء. النص من طبعة دار هجر (تحقيق عبد الله بن عبد المحسن التركي) كما هو في نسخة المكتبة الشاملة، ومنسوخ بلا صور صفحات. الجزء بيتحمّل أول مرة تفتحه وبعد كده بيفضل على جهازك.</div>
+    <div class="note" id="libNote">البداية والنهاية للإمام ابن كثير (ت ٧٧٤هـ) — ٢٠ جزءاً، نص طبعة دار هجر كما هو في نسخة المكتبة الشاملة. ورياض الصالحين للإمام النووي (ت ٦٧٦هـ) — مجلد واحد، نص نسخة المكتبة الشاملة. النصوص منسوخة بلا صور صفحات، وكل جزء بيتحمّل أول مرة تفتحه وبعد كده بيفضل على جهازك.</div>
   </section>
 
   <!-- ===================== BOOK READER (v52) ===================== -->
@@ -4187,19 +4194,27 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   });
 
   /* ======================= ٢) المكتبة ======================= */
-  var LIB = { idx: null, wait: null, n: 0, secs: [], shown: 0, fs: 0, jump: '' };
-  var FS = [0, 1, 2];
+  var BOOKS = [
+    { id: 'bidaya', title: 'البداية والنهاية', author: 'ابن كثير', sub: '٢٠ جزءاً', dir: 'books/bidaya' },
+    { id: 'riyad', title: 'رياض الصالحين', author: 'النووي', sub: 'مجلد واحد · ٣٧٢ باباً', dir: 'books/riyad' }
+  ];
+  var LIB = { book: '', idx: null, cache: {}, n: 0, secs: [], shown: 0, fs: 0, jump: '' };
   var FSV = ['15.5px', '17.5px', '19.5px'];
 
-  function libLoad() {
-    if (LIB.idx) return Promise.resolve(LIB.idx);
-    if (LIB.wait) return LIB.wait;
-    LIB.wait = fetch('./books/bidaya/index.json').then(function (r) {
+  function bookMeta(id) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i];
+    return BOOKS[0];
+  }
+
+  function libIndex(book) {
+    book = book || LIB.book;
+    if (!book) return Promise.reject(Error('nobook'));
+    if (LIB.cache[book]) return Promise.resolve(LIB.cache[book]);
+    var m = bookMeta(book);
+    return fetch('./' + m.dir + '/index.json').then(function (r) {
       if (!r.ok) throw Error('http');
       return r.json();
-    }).then(function (d) { LIB.idx = d; return d; });
-    LIB.wait.catch(function () { LIB.wait = null; });
-    return LIB.wait;
+    }).then(function (d) { LIB.cache[book] = d; return d; });
   }
 
   function libInit() {
@@ -4207,17 +4222,33 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (!box) return;
     var fs = store('aqbel_lib_fs');
     LIB.fs = (fs === 0 || fs === 1 || fs === 2) ? fs : 0;
-    if (LIB.idx) { libPaint(); return; }
-    box.innerHTML = '<div class="note" style="grid-column:1/-1;margin:0">بنحمّل فهرس الكتاب…</div>';
-    libLoad().then(libPaint).catch(function () {
-      box.innerHTML = '<div class="note" style="grid-column:1/-1;margin:0">مش قادر أحمّل الفهرس — اتأكد من النت وجرّب تاني.</div>';
+    if (LIB.book && LIB.idx) { libPaint(); return; }
+    libPaintBooks();
+  }
+
+  function libPaintBooks() {
+    var box = el('libVols');
+    if (!box) return;
+    var sub = el('libSub');
+    if (sub) sub.textContent = 'اختار الكتاب';
+    var html = '<div class="bk-picks">';
+    BOOKS.forEach(function (b) {
+      html += '<button class="bk-pick" type="button" data-book="' + b.id + '"><b>' + esc(b.title) + '</b>' +
+        '<small>' + esc(b.author) + ' · ' + esc(b.sub) + '</small><span>افتح ›</span></button>';
     });
+    html += '</div>';
+    box.innerHTML = html;
+    var res = el('libRes');
+    if (res) res.innerHTML = '';
   }
 
   function libPaint() {
     var box = el('libVols');
     if (!box || !LIB.idx) return;
-    var html = '';
+    var m = bookMeta(LIB.book);
+    var sub = el('libSub');
+    if (sub) sub.textContent = m.title + ' — ' + m.author;
+    var html = '<div class="lib-crumb"><button type="button" data-libback="1">‹ كل الكتب</button><span>' + esc(m.title) + '</span></div>';
     LIB.idx.vols.forEach(function (v) {
       html += '<button class="vol-card" type="button" data-vol="' + v.n + '"><b>' + n2(v.n) + '</b>' +
         '<span class="vc-rule"></span><small>' + n2(v.secs) + ' فصلاً</small></button>';
@@ -4225,18 +4256,38 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     box.innerHTML = html;
   }
 
+  function libPick(id, cb) {
+    if (!id) return;
+    if (LIB.book === id && LIB.idx) { if (cb) cb(); return; }
+    LIB.book = id;
+    LIB.idx = null;
+    var box = el('libVols');
+    if (box) box.innerHTML = '<div class="note" style="grid-column:1/-1;margin:0">بنحمّل الكتاب…</div>';
+    libIndex(id).then(function (d) {
+      LIB.idx = d;
+      libPaint();
+      if (cb) cb();
+    }).catch(function () {
+      if (box) box.innerHTML = '<div class="note" style="grid-column:1/-1;margin:0">مش قادر أحمّل الكتاب — اتأكد من النت وجرّب تاني.</div>';
+    });
+  }
+
   function libOpen(n, jump) {
+    if (!LIB.idx) return;
+    var m = bookMeta(LIB.book);
+    var vols = LIB.idx.vols.length;
     LIB.n = n; LIB.jump = jump || '';
     var body = el('bkBody');
-    var sub = el('bkSub');
-    if (sub) sub.textContent = 'الجزء ' + n2(n) + ' من ' + n2(LIB.idx ? LIB.idx.vols.length : 20);
-    if (body) body.innerHTML = '<div class="note" style="margin:0">بنحمّل الجزء…</div>';
+    var t = el('bkTitle'), sub = el('bkSub');
+    if (t) t.textContent = m.title;
+    if (sub) sub.textContent = vols > 1 ? ('الجزء ' + n2(n) + ' من ' + n2(vols)) : (m.author + ' · ' + n2(LIB.idx.vols[0].secs) + ' فصلاً');
+    if (body) body.innerHTML = '<div class="note" style="margin:0">بنحمّل…</div>';
     go('bookread');
     var bm = el('bkMore'); if (bm) bm.hidden = true;
     var pv = el('bkPrev'), nx = el('bkNext');
     if (pv) pv.disabled = n <= 1;
-    if (nx) nx.disabled = !!(LIB.idx && n >= LIB.idx.vols.length);
-    fetch('./books/bidaya/v' + ('0' + n).slice(-2) + '.json').then(function (r) {
+    if (nx) nx.disabled = n >= vols;
+    fetch('./' + m.dir + '/v' + ('0' + n).slice(-2) + '.json').then(function (r) {
       if (!r.ok) throw Error('http');
       return r.json();
     }).then(function (d) {
@@ -4254,13 +4305,14 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     var body = el('bkBody');
     if (!body) return;
     if (LIB.shown === 0) body.innerHTML = '';
-    var html = '';
-    var end = Math.min(LIB.secs.length, LIB.shown + 25);
-    for (var i = LIB.shown; i < end; i++) {
-      var s = LIB.secs[i];
-      html += '<div class="bk-sec" data-sec="' + i + '">' +
-        (s.h ? '<h4>' + esc(s.h) + '</h4>' : '') +
-        (s.t ? '<p>' + esc(s.t) + '</p>' : '') + '</div>';
+    var html = '', chars = 0, end = LIB.shown;
+    while (end < LIB.secs.length && chars < 6000 && (end - LIB.shown) < 40) {
+      var s2 = LIB.secs[end];
+      html += '<div class="bk-sec" data-sec="' + end + '">' +
+        (s2.h ? '<h4>' + esc(s2.h) + '</h4>' : '') +
+        (s2.t ? '<p>' + esc(s2.t) + '</p>' : '') + '</div>';
+      chars += (s2.t ? s2.t.length : 0) + (s2.h ? s2.h.length : 0);
+      end++;
     }
     body.insertAdjacentHTML('beforeend', html);
     LIB.shown = end;
@@ -4273,7 +4325,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   function libFindJump() {
     var want = nrm(LIB.jump), body = el('bkBody');
     var guard = 0;
-    while (LIB.shown < LIB.secs.length && guard < 60) {
+    while (LIB.shown < LIB.secs.length && guard < 120) {
       for (var i = 0; i < LIB.shown; i++) {
         if (nrm(LIB.secs[i].h) === want) {
           var node = body.querySelector('[data-sec="' + i + '"]');
@@ -4288,12 +4340,12 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     LIB.jump = '';
   }
 
-  function libIndex() {
+  function libIndexScreen() {
     var body = el('bkBody');
     if (!body || !LIB.secs.length) return;
-    var html = '<div class="bk-idx-h">فهرس الجزء — ' + n2(LIB.secs.length) + ' مقطع</div><div class="bk-idx">';
-    LIB.secs.forEach(function (s, i) {
-      html += '<button type="button" data-secjump="' + i + '">' + (s.h ? esc(s.h) : 'مقطع ' + n2(i + 1)) + '</button>';
+    var html = '<div class="bk-idx-h">فهرس — ' + n2(LIB.secs.length) + ' مقطع</div><div class="bk-idx">';
+    LIB.secs.forEach(function (s2, i) {
+      html += '<button type="button" data-secjump="' + i + '">' + (s2.h ? esc(s2.h) : 'مقطع ' + n2(i + 1)) + '</button>';
     });
     html += '</div>';
     body.innerHTML = html;
@@ -4306,7 +4358,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     LIB.shown = 0;
     body.innerHTML = '';
     var guard = 0;
-    while (LIB.shown <= i && LIB.shown < LIB.secs.length && guard < 60) { libRenderMore(); guard++; }
+    while (LIB.shown <= i && LIB.shown < LIB.secs.length && guard < 120) { libRenderMore(); guard++; }
     var node = body.querySelector('[data-sec="' + i + '"]');
     if (node) node.scrollIntoView({ block: 'start' });
   }
@@ -4315,36 +4367,53 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     var q = el('libQ') ? el('libQ').value.trim() : '';
     var res = el('libRes');
     if (!res) return;
-    if (!q || !LIB.idx) { res.innerHTML = ''; return; }
-    var qq = nrm(q), out = '', count = 0;
-    LIB.idx.vols.forEach(function (v) {
-      (v.heads || []).forEach(function (h) {
-        if (count < 60 && nrm(h).indexOf(qq) >= 0) {
-          count++;
-          out += '<button class="lr" type="button" data-jump="' + esc(h) + '" data-jvol="' + v.n + '"><b>' + esc(h) + '</b><small>الجزء ' + n2(v.n) + '</small></button>';
-        }
+    if (!q) { res.innerHTML = ''; return; }
+    var qq = nrm(q);
+    var ids = LIB.book ? [LIB.book] : BOOKS.map(function (b) { return b.id; });
+    Promise.all(ids.map(function (id) { return libIndex(id).catch(function () { return null; }); })).then(function (idxs) {
+      var out = '', count = 0;
+      idxs.forEach(function (idx, k) {
+        if (!idx) return;
+        var bid = ids[k], m = bookMeta(bid);
+        idx.vols.forEach(function (v) {
+          (v.heads || []).forEach(function (h) {
+            if (count < 60 && nrm(h).indexOf(qq) >= 0) {
+              count++;
+              out += '<button class="lr" type="button" data-jbook="' + bid + '" data-jvol="' + v.n + '" data-jump="' + esc(h) + '"><b>' + esc(h) + '</b><small>' + esc(m.title) + ' · ' + (idx.vols.length > 1 ? 'الجزء ' + n2(v.n) : m.author) + '</small></button>';
+            }
+          });
+        });
       });
+      res.innerHTML = count ? out : '<div class="note" style="margin:0">مفيش باب في الفهرس فيه «' + esc(q) + '».</div>';
     });
-    res.innerHTML = count ? out : '<div class="note" style="margin:0">مفيش باب في الفهرس فيه «' + esc(q) + '».</div>';
   }
 
   doc.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    var bk = t.closest('[data-book]');
+    if (bk) { libPick(bk.getAttribute('data-book')); window.scrollTo(0, 0); return; }
+    var lb = t.closest('[data-libback]');
+    if (lb) { LIB.book = ''; LIB.idx = null; libPaintBooks(); window.scrollTo(0, 0); return; }
     var vc = t.closest('[data-vol]');
     if (vc) { libOpen(+vc.getAttribute('data-vol'), ''); return; }
     var jp = t.closest('[data-jump]');
-    if (jp) { libOpen(+jp.getAttribute('data-jvol'), jp.getAttribute('data-jump')); return; }
+    if (jp) {
+      var jb = jp.getAttribute('data-jbook'), jv = +jp.getAttribute('data-jvol'), jh = jp.getAttribute('data-jump');
+      libPick(jb, function () { libOpen(jv, jh); });
+      return;
+    }
     if (t.id === 'bkMore') { libRenderMore(); return; }
-    if (t.id === 'bkPos') { libIndex(); return; }
+    if (t.id === 'bkPos') { libIndexScreen(); return; }
     var sj = t.closest('[data-secjump]');
     if (sj) { libJumpTo(+sj.getAttribute('data-secjump')); return; }
     if (t.id === 'bkPrev') { if (LIB.n > 1) libOpen(LIB.n - 1, ''); return; }
-    if (t.id === 'bkNext') { if (!LIB.idx || LIB.n < LIB.idx.vols.length) libOpen(LIB.n + 1, ''); return; }
+    if (t.id === 'bkNext') { if (LIB.idx && LIB.n < LIB.idx.vols.length) libOpen(LIB.n + 1, ''); return; }
     if (t.id === 'bkFont') {
       LIB.fs = (LIB.fs + 1) % 3;
       store('aqbel_lib_fs', LIB.fs);
-      var body = el('bkBody'); if (body) body.style.setProperty('--bk-fs', FSV[LIB.fs]);
+      var body = el('bkBody');
+      if (body) body.style.setProperty('--bk-fs', FSV[LIB.fs]);
       return;
     }
     if (t.id === 'libQx') { var q = el('libQ'); if (q) q.value = ''; libSearch(); return; }
