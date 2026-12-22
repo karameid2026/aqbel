@@ -1678,6 +1678,27 @@ body.in-reader .nav{display:none}
 .sh-meta small{font-size:10px;font-weight:700;color:var(--gold-3)}
 .sh-meta a{font-size:10.5px;font-weight:700;color:var(--gold-3);text-decoration:none;border:1px solid rgba(198,161,91,.4);border-radius:9px;padding:5px 9px}
 .sh-sec{margin:16px 18px 0;font-size:12px;font-weight:700;color:var(--green-800)}
+.hj-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 18px 0}
+.hj-bar button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(198,161,91,.4);background:rgba(198,161,91,.12);color:var(--gold-3);font-size:16px;line-height:1;font-family:var(--ui)}
+.hj-mid{text-align:center;flex:1}
+.hj-mid b{display:block;font-family:var(--display);font-size:18px;color:var(--green-800)}
+.hj-mid small{display:block;font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+.hj-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 18px 0}
+.hj-wd span{text-align:center;font-size:9.5px;font-weight:700;color:var(--gold-3)}
+.hj-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 18px 0}
+.hj-d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;aspect-ratio:1/1;border-radius:11px;border:1px solid var(--line-soft);background:var(--paper)}
+.hj-d b{font-size:13px;font-weight:700;color:var(--green-800);line-height:1}
+.hj-d small{font-size:8.5px;color:var(--muted);line-height:1}
+.hj-d.blank{border:0;background:transparent}
+.hj-d.today{background:linear-gradient(180deg,#1A5C40,#0D3A28);border-color:rgba(198,161,91,.7)}
+.hj-d.today b{color:#F3E3BB}
+.hj-d.today small{color:rgba(243,227,187,.8)}
+.hj-d.occ:after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.hj-list{margin:14px 18px 0}
+.hj-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:11.5px;font-weight:600;color:var(--green-800)}
+.hj-item span{font-size:10.5px;color:var(--gold-3);font-weight:700}
+.hj-today-btn{display:block;margin:14px auto 0;padding:9px 18px;border-radius:12px;border:1px solid rgba(198,161,91,.45);background:rgba(198,161,91,.12);color:var(--gold-3);font-family:var(--ui);font-size:11.5px;font-weight:700}
+#dateLine{cursor:pointer}
 /* ---- منبهات ---- */
 .rem-card{margin:12px 18px 0;padding:14px 15px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
 .rem-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1940,7 +1961,7 @@ body.in-reader .nav{display:none}
       <div class="salam-2">ورحمة الله وبركاته</div>
       <div class="ornament"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><g fill="#C6A15B"><rect x="6.5" y="6.5" width="11" height="11"/><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="2.1" fill="#FAF6EA"/></svg></div>
       <p class="hero-sub">أهلاً بك في أقبل، خطط ليومك وإحنا معاك</p>
-      <div class="date-pill"><svg width="13" height="13"><use href="#i-cal"/></svg><span id="dateLine">—</span></div>
+      <button class="date-pill" type="button" onclick="go(&apos;hijri&apos;)" aria-label="افتح التقويم الهجري" style="border:0;font-family:inherit"><svg width="13" height="13"><use href="#i-cal"/></svg><span id="dateLine">—</span></button>
     </div>
 
     <div class="card">
@@ -2324,6 +2345,24 @@ body.in-reader .nav{display:none}
     <div class="note">كل التفاصيل والأرقام في القسم ده من الموقع الرسمي elsharawy.com. حقوق الكتب والتسجيلات محفوظة لأصحابها، والتطبيق بيحيل للمصدر الرسمي ومش بيخزّن أي نصوص.</div>
   </section>
 
+  <!-- ===================== HIJRI CALENDAR ===================== -->
+  <section class="screen" id="s-hijri">
+    <div class="page-head">
+      <button class="icon-btn" onclick="go('home')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
+      <div><div class="page-title">التقويم الهجري</div><div class="page-sub" id="hjSub">شهر كامل بالميلادي والهجري</div></div>
+    </div>
+    <div class="hj-bar">
+      <button type="button" id="hjPrev" aria-label="الشهر السابق">›</button>
+      <div class="hj-mid"><b id="hjTitle">—</b><small id="hjRange">—</small></div>
+      <button type="button" id="hjNext" aria-label="الشهر التالي">‹</button>
+    </div>
+    <div class="hj-wd"><span>أحد</span><span>إتنين</span><span>تلاتا</span><span>أربعا</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
+    <div class="hj-grid" id="hjGrid"></div>
+    <button class="hj-today-btn" type="button" id="hjToday">ارجع للنهارده</button>
+    <div class="hj-list" id="hjOcc"></div>
+    <div class="note">التحويل بالتقويم الهجري <b>أم القرى</b> (islamic-umalqura) اللي المتصفح بيحسبه، وهو الأدق المتاح من غير حساب فلكي خارجي. تواريخ المناسبات تقديرية وبتتأكد برؤية الهلال، فممكن تفرق يوم.</div>
+  </section>
+
   <!-- ===================== MORE ===================== -->
   <section class="screen" id="s-more">
     <div class="page-head">
@@ -2357,6 +2396,7 @@ body.in-reader .nav{display:none}
       <h3>المعرفة</h3>
       <button class="row-item as-btn" onclick="go('qa')"><span>أسئلة وأجوبة ومسابقات</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('books')"><span>مكتبة التفسير</span><span class="rt">‹</span></button>
+      <button class="row-item as-btn" type="button" onclick="go('hijri')"><span>التقويم الهجري — الشهور والمناسبات</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('library')"><span>مكتبة الكتب — البداية والنهاية بالأجزاء</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" type="button" onclick="go('sharawy')"><span>كتب الشيخ الشعراوي — تعريف ولينك رسمي</span><span class="rt">‹</span></button>
       <button class="row-item as-btn" onclick="go('names')"><span>أسماء الله الحسنى</span><span class="rt">‹</span></button>
@@ -3900,6 +3940,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
       ['صفحة صدقة جارية', 'صفحة صدقة جارية على فيسبوك.', 'https://www.facebook.com/share/1KR2L7J4QA/'],
       ['نص القرآن الكريم', 'الرسم العثماني من مشروع تنزيل (Tanzil.net)، الإصدار 1.1، مرخّص للاستخدام مع ذكر المصدر. تم فحصه آية بآية مقابل نص Quran.com (واجهة v4) للتأكد من العدد والرسم.', 'https://tanzil.net'],
       ['تفسير الشعراوي', '«خواطر الشعراوي حول القرآن الكريم» — الشيخ محمد متولي الشعراوي (١٣٢٩–١٤١٩هـ)، مطابع أخبار اليوم، ٢٠ جزءاً. النص الرقمي من الموسوعة القرآنية quranpedia.net، إصدار 2026-08-10، وأرقام الأجزاء والصفحات من الطبعة المذكورة. التغطية: ٦١ سورة (١–٦٠ و٦٦) و٤٨٧٤ آية، آية بآية؛ والآية اللي ملهاش نص موثّق بيظهر مكانها تنبيه صريح.', 'https://quranpedia.net'],
+      ['حقوق تفسير الشعراوي', '«خواطر الشعراوي» للشيخ محمد متولي الشعراوي (ت ١٤١٩هـ / ١٩٩٨م). الحقوق محفوظة لورثة الشيخ وللناشر، والتطبيق بيقدمه مجاناً بدون إعلانات. النسخة الرسمية للكتب والتسجيلات منشورة على الموقع الرسمي elsharawy.com بإذن الورثة.', 'https://elsharawy.com'],
       ['الأذكار والأدعية', '«حصن المسلم من أذكار الكتاب والسنة» — سعيد بن علي بن وهف القحطاني، من النسخة الرقمية المنشورة على hisnmuslim.com.', 'https://hisnmuslim.com'],
       ['الصوت', 'تلاوات آية بآية من everyayah.com — ملفات mp3 لكل آية، وبتتحمّل من الإنترنت وقت التشغيل.', 'https://everyayah.com'],
       ['صوت العصافير في الشاشة الأولى', 'تسجيل غناء كناري من ويكيميديا كومنز، مقطوع ١٠ ثواني ومحوّل إلى MP3 أحادي القناة.', 'https://commons.wikimedia.org/wiki/File:Canari_hartz_2.ogg'],
@@ -4645,6 +4686,109 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   rmTick();
 })();
 
+  /* ---- التقويم الهجري ---- */
+  window.HJC = (function () {
+    function el(id) { return document.getElementById(id); }
+    var ARD = '٠١٢٣٤٥٦٧٨٩';
+    function n2(x) { return String(x).replace(/\d/g, function (d) { return ARD[+d]; }); }
+    var MONTHS = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+    var GMON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    var OCC = {
+      '1-1': 'رأس السنة الهجرية', '1-9': 'تاسوعاء', '1-10': 'عاشوراء',
+      '3-12': 'المولد النبوي', '7-27': 'الإسراء والمعراج', '8-15': 'ليلة النصف من شعبان',
+      '9-1': 'أول رمضان', '9-27': 'ليلة القدر (المرجّحة)',
+      '10-1': 'عيد الفطر', '12-1': 'أول ذي الحجة', '12-9': 'يوم عرفة', '12-10': 'عيد الأضحى'
+    };
+    var H = { y: 0, m: 0 };
+
+    function hij(d) {
+      try {
+        var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' });
+        var o = {};
+        f.formatToParts(d).forEach(function (p) { if (p.type !== 'literal') o[p.type] = p.value; });
+        var y = +o.year, m = +o.month, dd = +o.day;
+        if (y > 1300 && m >= 1 && m <= 12) return { y: y, m: m, d: dd };
+      } catch (e) { }
+      return null;
+    }
+    function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+    function monthDays(y, m) {
+      var today = new Date();
+      var t = hij(today);
+      if (!t) return [];
+      var diff = (y - t.y) * 12 + (m - t.m);
+      var guess = addDays(today, Math.round(diff * 29.53));
+      var cur = addDays(guess, -35), start = null;
+      for (var i = 0; i < 70; i++) {
+        var h = hij(cur);
+        if (h && h.y === y && h.m === m && h.d === 1) { start = cur; break; }
+        cur = addDays(cur, 1);
+      }
+      if (!start) return [];
+      var out = [], d = start;
+      for (var k = 0; k < 32; k++) {
+        var h2 = hij(d);
+        if (!h2 || h2.y !== y || h2.m !== m) break;
+        out.push({ h: h2.d, gd: d.getDate(), gm: d.getMonth() + 1, gy: d.getFullYear(), wd: d.getDay() });
+        d = addDays(d, 1);
+      }
+      return out;
+    }
+
+    function paint() {
+      var t = hij(new Date());
+      if (!H.y) { H.y = t ? t.y : 1447; H.m = t ? t.m : 1; }
+      var days = monthDays(H.y, H.m);
+      el('hjTitle').textContent = MONTHS[H.m - 1] + ' ' + n2(H.y) + ' هـ';
+      if (days.length) {
+        el('hjRange').textContent = days[0].gd + ' ' + GMON[days[0].gm - 1] + ' ' + days[0].gy + ' — ' + days[days.length - 1].gd + ' ' + GMON[days[days.length - 1].gm - 1] + ' ' + days[days.length - 1].gy;
+      } else {
+        el('hjRange').textContent = '—';
+      }
+      var now = new Date();
+      var html = '';
+      var lead = days.length ? days[0].wd : 0;
+      for (var i = 0; i < lead; i++) html += '<div class="hj-d blank"></div>';
+      var occ = [];
+      days.forEach(function (d) {
+        var isToday = (d.gd === now.getDate() && d.gm === now.getMonth() + 1 && d.gy === now.getFullYear());
+        var key = H.m + '-' + d.h;
+        var hasOcc = !!OCC[key];
+        if (hasOcc) occ.push([d, OCC[key]]);
+        html += '<div class="hj-d' + (isToday ? ' today' : '') + (hasOcc ? ' occ' : '') + '"><b>' + n2(d.h) + '</b><small>' + n2(d.gd) + '/' + n2(d.gm) + '</small></div>';
+      });
+      el('hjGrid').innerHTML = html;
+      var oh = '';
+      if (occ.length) {
+        occ.forEach(function (o) {
+          oh += '<div class="hj-item"><span>' + n2(o[0].h) + ' ' + MONTHS[H.m - 1] + '</span><b>' + o[1] + '</b></div>';
+        });
+      } else {
+        oh = '<div class="hj-item"><span>—</span><b>مفيش مناسبة معروفة في الشهر ده</b></div>';
+      }
+      el('hjOcc').innerHTML = oh;
+    }
+
+    function step(n) {
+      H.m += n;
+      if (H.m > 12) { H.m = 1; H.y++; }
+      if (H.m < 1) { H.m = 12; H.y--; }
+      paint();
+    }
+
+    function init() {
+      var t = hij(new Date());
+      if (t && !H.y) { H.y = t.y; H.m = t.m; }
+      if (!el('hjGrid')) return;
+      el('hjPrev').onclick = function () { step(-1); };
+      el('hjNext').onclick = function () { step(1); };
+      el('hjToday').onclick = function () { var x = hij(new Date()); if (x) { H.y = x.y; H.m = x.m; } paint(); };
+      paint();
+    }
+    return { init: init };
+  })();
+
   /* ---- قسم الشعراوي: تعريف ببليوغرافي + لينكات رسمية (مفيش نصوص) ---- */
   window.SHX = (function () {
     function el(id) { return document.getElementById(id); }
@@ -4714,7 +4858,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
   }
 
   /* ---------------- navigation ---------------- */
-  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy'];
+  var SCREENS = ['home', 'quran', 'reader', 'adhkar', 'tasbih', 'times', 'settings', 'more', 'sources', 'qa', 'qibla', 'books', 'tasmee', 'fav', 'stats', 'names', 'stories', 'story', 'kids', 'kid', 'voice', 'adhan', 'radio', 'hifz', 'library', 'bookread', 'remind', 'sharawy', 'hijri'];
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
@@ -4736,6 +4880,7 @@ window.__D2="01gJ.!!!!!!a*:tIuE=~V}OO:/BEIpy);Kp+pI^G(!@{/V{1G#@fn:T1}f1Qd[92Jqt
     if (name === 'library') { try { window.LIBX.init(); } catch (e) { } }
     if (name === 'remind') { try { window.RMX.init(); } catch (e) { } }
     if (name === 'sharawy') { try { window.SHX.init(); } catch (e) { } }
+    if (name === 'hijri') { try { window.HJC.init(); } catch (e) { } }
     if (name === 'adhan') { try { window.ADX.paint(); } catch (e) { } }
     if (name === 'tasmee') initTasmee();
     if (name === 'fav') renderFav();
