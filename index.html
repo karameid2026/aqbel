@@ -7778,7 +7778,9 @@ window.__D2=null;window.__DM2=null;</script>
 
   /* نفس قناة الأذان: adPrime() بيفتح الصوت، وبعدين فك الترميز وشغّل من الـAudioContext */
   function aqrPlayViaCtx(item) {
-    return adPrime().then(function () {
+    var prime = adPrime();
+    var timeout = new Promise(function (res, rej) { setTimeout(function () { rej(new Error('prime-timeout')); }, 900); });
+    return Promise.race([prime, timeout]).then(function () {
       if (!AD.ctx || AD.ctx.state !== 'running') throw new Error('ctx-suspended');
       return fetch(item.a).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
@@ -7819,9 +7821,13 @@ window.__D2=null;window.__DM2=null;</script>
     return aqrPlayViaCtx(item).then(function (ok) {
       aqrStarting = false;
       return !!ok;
-    })['catch'](function () {
+    })['catch'](function (err) {
       aqrStarting = false;
-      /* المسار الاحتياطي: عنصر صوت عادي (بيرفع رسالة واضحة لو المتصفح رفض) */
+      if (err && err.message === 'prime-timeout') {
+        var b = document.getElementById('aqrPlay');
+        if (b && !aqrIsPlaying()) { b.textContent = '▶'; b.classList.remove('on'); }
+        return false;
+      }
       aqrFallbackAudio(item);
       return false;
     });
@@ -8468,7 +8474,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v109';
+  var APP_VERSION = 'v110';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
