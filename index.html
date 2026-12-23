@@ -1638,6 +1638,11 @@ body.in-reader .nav{display:none}
   opacity:0;pointer-events:none}
 .iw.s1 .iw-ring{animation:iwRing 1.4s ease-out infinite}
 @keyframes iwRing{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+.iw-phone.ios .iw-kebab,.iw-phone.samsung .iw-kebab{position:absolute;bottom:10px;width:30px;height:30px;
+  background:rgba(255,255,255,.14);z-index:3}
+.iw-phone.ios .iw-kebab{left:50%;transform:translateX(-50%)}
+.iw-phone.samsung .iw-kebab{right:10px}
+.iw-phone.ios .iw-sheet,.iw-phone.samsung .iw-sheet{bottom:48px}
 .iw-lines{position:absolute;top:44px;left:10px;right:10px;display:flex;flex-direction:column;gap:7px}
 .iw-lines i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.10)}
 .iw-lines i:nth-child(1){width:78%}.iw-lines i:nth-child(2){width:92%}.iw-lines i:nth-child(3){width:64%}
@@ -7458,6 +7463,15 @@ window.__D2=null;window.__DM2=null;</script>
     android: { sub: 'خطوتين بالشكل — من كروم', target: 'تثبيت التطبيق', kebab: '⋮', caps: ['دوس على التلات نقط اللي فوق يمين الشاشة', 'اختار <b>«تثبيت التطبيق»</b>', 'دوس <b>«تثبيت»</b>', 'تم — الأيقونة بقت على شاشتك'] }
   };
   var d = COPY[device()];
+  var phoneEl = document.getElementById('iwPhone');
+  if (phoneEl) {
+    phoneEl.className = 'iw-phone ' + device();
+    /* on iPhone and Samsung the menu/share button lives at the bottom of the screen,
+       so move it out of the address bar to the right place */
+    if ((device() === 'ios' || device() === 'samsung') && kebab && kebab.parentNode !== phoneEl) {
+      phoneEl.appendChild(kebab);
+    }
+  }
   subEl.textContent = d.sub;
   targetText.textContent = d.target;
   kebab.firstChild.nodeValue = d.kebab;
