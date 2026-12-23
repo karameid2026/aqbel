@@ -3256,8 +3256,14 @@ window.__D2=null;window.__DM2=null;</script>
     return s;
   })();
 
+  var savePushAt = 0;
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+    /* prayer settings live on the server too, for notifications while the app is closed */
+    try {
+      var now = Date.now();
+      if (AQR.on && now - savePushAt > 15000) { savePushAt = now; setTimeout(function () { pushSync(); }, 1200); }
+    } catch (e) { }
   }
 
   /* ---------------- themes ---------------- */
@@ -7600,7 +7606,10 @@ window.__D2=null;window.__DM2=null;</script>
   function pushBody(sub) {
     return JSON.stringify({
       subscription: sub.toJSON(), mins: AQR.mins, kind: AQR.kind,
-      tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), items: pushItems()
+      tz: (S.city && S.city.tz) || (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), items: pushItems(),
+      loc: { lat: S.city.lat, lon: S.city.lon },
+      method: S.method, asr: S.asr,
+      adhan: { on: S.adhanOn === true, type: S.adhanType, prayers: S.adhanPrayers }
     });
   }
   function pushPost(path, body) {
@@ -7893,6 +7902,20 @@ window.__D2=null;window.__DM2=null;</script>
       if (!document.hidden) { aqrPaintSettings(); if (AQR.on) pushSyncSoon(); }
     });
     if (AQR.on && pushGetId()) { pushLast = Date.now(); pushSync(); }
+    /* من الإشعار: افتح شاشة الأذان وشغّله (إلا لو إعداده «تنبيه فقط» أو مقفول) */
+    (function prayerFromPush() {
+      var m = /[?&]prayer=([a-z]+)/.exec(location.search || '');
+      if (!m) return;
+      setTimeout(function () {
+        try { go('adhan'); } catch (e) { }
+        setTimeout(function () {
+          try {
+            if (S.adhanOn && S.adhanType !== 'off' && S.adhanType !== 'notify') adStart(adVoice(S.adhanVoice), 'test');
+            else { var b = document.getElementById('adhanPlayNow'); if (b && !b.hidden) b.click(); }
+          } catch (e) { }
+        }, 700);
+      }, 900);
+    })();
   })();
 
   window.AQBREM = {
@@ -8146,7 +8169,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v93';
+  var APP_VERSION = 'v94';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
