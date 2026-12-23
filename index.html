@@ -183,9 +183,10 @@ body.nopat .bgpat,body.nopat .edgeframe{display:none}
 
 /* ---------------- top bar ---------------- */
 .topbar{display:flex;align-items:center;gap:8px;padding:18px 18px 0}
-.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;min-width:0;flex:0 0 auto}
 .brand-mark{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(13,58,40,.18))}
-.brand-txt{display:flex;flex-direction:column}
+.brand-txt{display:flex;flex-direction:column;min-width:max-content}
+.city-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .brand-name{font-family:"Amiri",serif;font-weight:400;font-size:calc(22px * min(var(--fs), 1.2));white-space:nowrap;line-height:1.2;color:var(--green-800);letter-spacing:0}
 .brand-sub{font-size:calc(9px * min(var(--fs), 1.12));font-weight:500;color:var(--gold-3);margin-top:5px;white-space:nowrap}
 .icon-btn{
@@ -196,7 +197,7 @@ body.nopat .bgpat,body.nopat .edgeframe{display:none}
 }
 .icon-btn:active{background:#FBF5E6}
 .city-chip{
-  display:flex;align-items:center;gap:5px;flex:0 0 auto;
+flex:0 1 auto;min-width:0;  display:flex;align-items:center;gap:5px;flex:0 0 auto;
   background:var(--paper);border:1px solid var(--line);
   border-radius:999px;padding:0 11px;height:36px;
   box-shadow:var(--shadow-soft);
@@ -2120,9 +2121,9 @@ setTimeout(function () {
           <div class="brand-sub">تطبيق إسلامي</div>
         </div>
       </div>
-      <button class="icon-btn fs-btn" type="button" id="fontBtn" aria-label="تكبير الخط" onclick="window.fsCycle&&window.fsCycle()"><span class="fs-a">أ</span><span class="fs-p" id="fontPct">١٠٠٪</span></button>
       <button class="icon-btn" aria-label="المصادر" onclick="go('more')"><svg width="19" height="19"><use href="#i-bell"/></svg></button>
       <button class="city-chip" aria-label="المدينة" onclick="go('settings')"><svg width="13" height="13"><use href="#i-pin"/></svg><span id="cityChip">الإسكندرية</span></button>
+      <button class="icon-btn fs-btn" type="button" id="fontBtn" aria-label="تكبير الخط" onclick="window.fsCycle&&window.fsCycle()"><span class="fs-a">أ</span><span class="fs-p" id="fontPct">١٠٠٪</span></button>
     </div>
 
     <div class="hero">
@@ -8046,7 +8047,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v90';
+  var APP_VERSION = 'v91';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -8325,6 +8326,13 @@ window.__D2=null;window.__DM2=null;</script>
 .aqr-credit{font-size:calc(9.5px * var(--fs));color:var(--muted);margin:6px 0 0;line-height:1.8}
 .aqr-credit a{color:var(--gold-3);text-decoration:none}
 @media (max-width:360px){.aqr-txt{font-size:calc(16.5px * var(--fs))}}
+
+    /* v91: narrow-screen guard - keeps the header from crowding on very small phones */
+    @media (max-width:352px){
+      .topbar{gap:6px;padding:18px 12px 0}
+      .city-chip{padding:0 9px}
+      .city-chip svg{display:none}
+    }
 </style>
 <!-- ===== تذكير بالدعاء: كارت يطلع فوق أي شاشة ===== -->
 <div class="aqr-card" id="aqrCard" hidden role="status" aria-live="polite">
