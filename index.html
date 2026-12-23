@@ -3205,7 +3205,7 @@ window.__D2=null;window.__DM2=null;</script>
     method: 'eg',
     asr: 1,
     reciter: 'minshawi',
-    adhanOn: false,
+    adhanOn: true,
     adhanType: 'full',
     adhanPrayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
     adhanVoice: 'makkah',
@@ -3234,7 +3234,7 @@ window.__D2=null;window.__DM2=null;</script>
             method: o.method || DEF.method,
             asr: o.asr || DEF.asr,
             reciter: o.reciter || DEF.reciter,
-            adhanOn: o.adhanOn === true,
+            adhanOn: (o.adhanOn === undefined ? true : o.adhanOn === true),
             adhanType: (o.adhanType === 'takbir' || o.adhanType === 'notify' || o.adhanType === 'off') ? o.adhanType : 'full',
             adhanPrayers: (o.adhanPrayers && typeof o.adhanPrayers === 'object') ? o.adhanPrayers : JSON.parse(JSON.stringify(DEF.adhanPrayers)),
             adhanVoice: typeof o.adhanVoice === 'string' && o.adhanVoice !== 'fajr' ? o.adhanVoice : DEF.adhanVoice,
@@ -5533,6 +5533,10 @@ window.__D2=null;window.__DM2=null;</script>
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
+    if (name === 'adhan') {
+      try { localStorage.removeItem('aqbel.push.asked'); } catch (e) { }
+      setTimeout(function () { pnMaybeAsk(1200); }, 300);
+    }
     try { if (document.getElementById('sheetBg').classList.contains('open')) closeSheet(); } catch (e) { }
     Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) {
       s.classList.toggle('active', s.id === 's-' + name);
@@ -7508,7 +7512,7 @@ window.__D2=null;window.__DM2=null;</script>
 {"i": 213, "k": "d", "b": "دعاء المقيم للمسافر", "t": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ", "r": 1, "a": "audio/reminder/213.mp3"},
 {"i": 90, "k": "z", "b": "أذكار الصباح والمساء", "t": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ. [وإذا أمسى قال: أمسينا على فطرة الإسلام...]", "r": 1, "a": null}
 ];
-  var AQR = { on: false, mins: 60, kind: 'both', mode: 'text', last: 0, pos: 0, order: [] };
+  var AQR = { on: true, mins: 60, kind: 'both', mode: 'text', last: 0, pos: 0, order: [] };
   var aqrHideTimer = null, aqrSnd = null, aqrCur = null;
 
   (function aqrLoad() {
@@ -7516,7 +7520,7 @@ window.__D2=null;window.__DM2=null;</script>
       var raw = localStorage.getItem(AQR_KEY);
       if (!raw) return;
       var o = JSON.parse(raw) || {};
-      AQR.on = o.on === true;
+      AQR.on = (o.on === undefined ? true : o.on === true);
       AQR.mins = AQR_MINS.indexOf(o.mins) >= 0 ? o.mins : 60;
       AQR.kind = (o.kind === 'dua' || o.kind === 'dhikr') ? o.kind : 'both';
       AQR.mode = o.mode === 'sound' ? 'sound' : 'text';
@@ -7659,6 +7663,30 @@ window.__D2=null;window.__DM2=null;</script>
       });
     }).catch(function () { return 'fail'; });
   }
+  /* ---------- كارت إذن الإشعارات: مرة واحدة، من غير إزعاج ---------- */
+  var PN_KEY = 'aqbel.push.asked';
+  function pnAsked() { try { return localStorage.getItem(PN_KEY) === '1'; } catch (e) { return false; } }
+  function pnSetAsked() { try { localStorage.setItem(PN_KEY, '1'); } catch (e) { } }
+  function pnShow() {
+    var c = document.getElementById('pnCard');
+    if (!c) return;
+    c.hidden = false;
+    requestAnimationFrame(function () { c.classList.add('on'); });
+  }
+  function pnHide() {
+    var c = document.getElementById('pnCard');
+    if (!c) return;
+    c.classList.remove('on');
+    setTimeout(function () { c.hidden = true; }, 240);
+  }
+  function pnMaybeAsk(delay) {
+    if (!pushSupported()) return;
+    if (Notification.permission === 'granted') { if (!pushGetId()) pushEnable(); return; }
+    if (Notification.permission !== 'default') return;
+    if (pnAsked()) return;
+    setTimeout(pnShow, delay || 0);
+  }
+
   /* refresh the queued text at most every 10 minutes */
   function pushSyncSoon() {
     var now = Date.now();
@@ -7830,6 +7858,22 @@ window.__D2=null;window.__DM2=null;</script>
         (pushSupported() ? (pushGetId() ? ' التذكير بيوصل كإشعار والتطبيق مقفول.' : ' لو دوست تشغيل هيطلب إذن الإشعارات عشان التذكير يوصل والتطبيق مقفول.') : ' على المتصفح ده التذكير بيشتغل والتطبيق مفتوح بس.');
     }
   }
+
+  (function pnInit() {
+    var go = document.getElementById('pnGo');
+    var x = document.getElementById('pnX');
+    if (go) go.addEventListener('click', function () {
+      pnSetAsked();
+      pnHide();
+      pushEnable().then(function (st) {
+        if (st === 'denied') toast('الإشعارات مقفولة من إعدادات المتصفح — تقدر تفتحها من هناك في أي وقت');
+        else if (st === 'on') toast('تم — الأذان هيوصلك في وقته');
+      });
+    });
+    if (x) x.addEventListener('click', function () { pnSetAsked(); pnHide(); });
+    /* first visit: ask once, quietly, after the app has settled */
+    setTimeout(function () { pnMaybeAsk(0); }, 3200);
+  })();
 
   (function adhanPushInit() {
     var el = document.getElementById('adhanEnable');
@@ -8188,7 +8232,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v96';
+  var APP_VERSION = 'v97';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -8468,6 +8512,24 @@ window.__D2=null;window.__DM2=null;</script>
 .aqr-credit a{color:var(--gold-3);text-decoration:none}
 @media (max-width:360px){.aqr-txt{font-size:calc(16.5px * var(--fs))}}
 
+    /* v97: one-time card asking for the notification permission */
+    .pn-card{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+      width:min(342px,calc(100vw - 28px));z-index:60;border-radius:18px;padding:14px 15px 13px;opacity:0;pointer-events:none;
+      background:linear-gradient(180deg,var(--panel),var(--paper));border:1px solid var(--line-2);
+      box-shadow:0 14px 34px rgba(4,20,14,.34);transition:opacity .22s ease,transform .22s ease}
+    .pn-card.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+    .pn-card[hidden]{display:none}
+    .pn-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+    .pn-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:calc(11px * var(--fs));font-weight:700;color:var(--gold-2)}
+    .pn-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold-2);display:inline-block}
+    .pn-x{margin-inline-start:auto;width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;
+      border:1px solid transparent;background:transparent;color:var(--muted);font-size:17px;line-height:1}
+    .pn-txt{font-family:var(--ui);font-size:calc(12.5px * var(--fs));line-height:1.85;color:var(--body);margin:0}
+    .pn-btn{width:100%;margin-top:11px;border:0;border-radius:12px;padding:10px 12px;font-family:var(--ui);
+      font-size:calc(13px * var(--fs));font-weight:700;color:var(--on-gold);
+      background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+    .pn-note{font-family:var(--ui);font-size:calc(10px * var(--fs));color:var(--muted);margin:8px 0 0;line-height:1.7}
+
     /* v91: narrow-screen guard - keeps the header from crowding on very small phones */
     @media (max-width:352px){
       .topbar{gap:6px;padding:18px 12px 0}
@@ -8475,6 +8537,16 @@ window.__D2=null;window.__DM2=null;</script>
       .city-chip svg{display:none}
     }
 </style>
+<!-- ===== إشعارات: كارت مرة واحدة بس ===== -->
+<div class="pn-card" id="pnCard" hidden role="dialog" aria-live="polite">
+  <div class="pn-top">
+    <span class="pn-tag"><i></i>إشعارات الأذان</span>
+    <button type="button" class="pn-x" id="pnX" aria-label="مش دلوقتي">&#215;</button>
+  </div>
+  <p class="pn-txt">فعّل الإشعارات عشان يوصلك الأذان في وقته حتى لو التطبيق مقفول.</p>
+  <button type="button" class="pn-btn" id="pnGo">فعّل الإشعارات</button>
+  <p class="pn-note">الصوت نفسه بيشتغل والتطبيق مفتوح قدامك — الإشعار بيفضل تنبيه.</p>
+</div>
 <!-- ===== تذكير بالدعاء: كارت يطلع فوق أي شاشة ===== -->
 <div class="aqr-card" id="aqrCard" hidden role="status" aria-live="polite">
   <div class="aqr-in">
