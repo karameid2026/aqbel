@@ -7985,6 +7985,8 @@ window.__D2=null;window.__DM2=null;</script>
       if (n) n.textContent = NAME[prayer] || '';
       var nb = document.getElementById('adhanNotice');
       if (nb) nb.hidden = true;
+      var tt = document.querySelector('.toast');
+      if (tt) { tt.classList.remove('on'); tt.style.opacity = '0'; tt.style.pointerEvents = 'none'; }
       if (b) b.hidden = false;
     }
     function adBigHide() {
@@ -8350,7 +8352,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v104';
+  var APP_VERSION = 'v105';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -8631,7 +8633,7 @@ window.__D2=null;window.__DM2=null;</script>
 @media (max-width:360px){.aqr-txt{font-size:calc(16.5px * var(--fs))}}
 
     /* v101: the unmissable play button shown when the browser blocks autoplay */
-    .ad-big{display:block;position:fixed;left:14px;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:90;
+    .ad-big{display:block;position:fixed;left:14px;right:14px;bottom:calc(186px + env(safe-area-inset-bottom));z-index:95;
       width:auto;margin:0;padding:16px 14px;border:0;border-radius:16px;
       font-family:var(--ui);font-size:calc(16px * var(--fs));font-weight:700;color:var(--on-gold);letter-spacing:.2px;
       background:linear-gradient(180deg,var(--gold-2),var(--gold));
