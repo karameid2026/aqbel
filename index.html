@@ -2480,6 +2480,35 @@ setTimeout(function () {
     </div>
   </section>
 
+    <div class="block" id="aqrBlock">
+      <h3>تذكير بالدعاء</h3>
+      <p class="hint" style="margin:0 0 10px">كل شوية يطلع لك كارت صغير فيه دعاء أو ذكر من «حصن المسلم» مع مصدره، من غير ما يقطع اللي بتعمله. مقفول من الأول — شغّله لو حبيته. وبيتأجّل لوحده وقت الأذان أو الإذاعة أو تقليب المصحف أو التلاوة.</p>
+      <label class="ad-toggle"><input type="checkbox" id="aqrOn"><span>شغّل تذكير الدعاء</span></label>
+      <div id="aqrOpts" hidden>
+        <div class="aqr-lab">المدة بين كل تذكير</div>
+        <div class="seg small" id="aqrEvery">
+          <button type="button" data-min="30">٣٠ دقيقة</button>
+          <button type="button" data-min="60">ساعة</button>
+          <button type="button" data-min="120">ساعتين</button>
+          <button type="button" data-min="180">٣ ساعات</button>
+        </div>
+        <div class="aqr-lab">نوع المحتوى</div>
+        <div class="seg small" id="aqrKind">
+          <button type="button" data-kind="dua">أدعية</button>
+          <button type="button" data-kind="dhikr">أذكار</button>
+          <button type="button" data-kind="both">الاثنين</button>
+        </div>
+        <div class="aqr-lab">الصوت مع الكارت</div>
+        <div class="seg small" id="aqrMode">
+          <button type="button" data-mode="text">نص بس</button>
+          <button type="button" data-mode="sound">نص وصوت</button>
+        </div>
+        <p class="aqr-hint" id="aqrInfo"></p>
+        <button type="button" class="mini-btn" id="aqrTry" style="margin-top:10px">جرّب التذكير دلوقتي</button>
+        <p class="aqr-credit">الصوت: تلاوة محمد جمعة — OpenDua، رخصة <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener">CC BY 4.0</a>. العناصر اللي ملهاش تسجيل بتظهر نص بس.</p>
+      </div>
+    </div>
+
   <section class="screen" id="s-adhan">
     <div class="page-head"><button class="icon-btn" onclick="go('times')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
       <div><div class="page-title">صوت الأذان</div><div class="page-sub">اختار الصوت اللي تحب تسمعه وقت الصلاة</div></div></div>
@@ -7417,6 +7446,385 @@ window.__D2=null;window.__DM2=null;</script>
     }
   });
 
+  /* ================= تذكير بالدعاء والذكر =================
+     كل الأدعية والأذكار من كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني،
+     النص من واجهة الناشر hisnmuslim.com الرسمية (نفس ترقيم الكتاب).
+     الصوت: تلاوة محمد جمعة — OpenDua، رخصة CC BY 4.0 (https://opendua.org/licence/audio).
+     ========================================================= */
+  var AQR_KEY = 'aqbel.reminder.v1';
+  var AQR_MINS = [30, 60, 120, 180];
+  var AQR_HOLD = 12000;
+  var AQR_DATA = [
+{"i": 1, "k": "z", "b": "أذكار الاستيقاظ من النوم", "t": "الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ", "r": 1, "a": "audio/reminder/1.mp3"},
+{"i": 3, "k": "z", "b": "أذكار الاستيقاظ من النوم", "t": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لي بِذِكْرِهِ", "r": 1, "a": "audio/reminder/3.mp3"},
+{"i": 66, "k": "z", "b": "الأذكار بعد السلام من الصلاة", "t": "أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ", "r": 1, "a": "audio/reminder/66.mp3"},
+{"i": 75, "k": "z", "b": "أذكار الصباح والمساء", "t": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.", "r": 1, "a": "audio/reminder/75.mp3"},
+{"i": 77, "k": "z", "b": "أذكار الصباح والمساء", "t": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ. [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]", "r": 1, "a": null},
+{"i": 78, "k": "z", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ. [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]", "r": 1, "a": null},
+{"i": 79, "k": "z", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ", "r": 1, "a": "audio/reminder/79.mp3"},
+{"i": 81, "k": "z", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ. [وإذا أمسى قال: اللَّهم ما أمسى بي...]", "r": 1, "a": null},
+{"i": 82, "k": "z", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ (ثلاثَ مرَّاتٍ).", "r": 3, "a": "audio/reminder/82.mp3"},
+{"i": 84, "k": "z", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", "r": 1, "a": "audio/reminder/84.mp3"},
+{"i": 86, "k": "z", "b": "أذكار الصباح والمساء", "t": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (ثلاثَ مرَّاتٍ).", "r": 3, "a": "audio/reminder/86.mp3"},
+{"i": 87, "k": "z", "b": "أذكار الصباح والمساء", "t": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً (ثلاثَ مرَّاتٍ).", "r": 3, "a": "audio/reminder/87.mp3"},
+{"i": 88, "k": "z", "b": "أذكار الصباح والمساء", "t": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", "r": 1, "a": "audio/reminder/88.mp3"},
+{"i": 91, "k": "z", "b": "أذكار الصباح والمساء", "t": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (مائة مرَّةٍ).", "r": 100, "a": "audio/reminder/91.mp3"},
+{"i": 92, "k": "z", "b": "أذكار الصباح والمساء", "t": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (عشرَ مرَّات)، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).", "r": 10, "a": "audio/reminder/92.mp3"},
+{"i": 94, "k": "z", "b": "أذكار الصباح والمساء", "t": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ (ثلاثَ مرَّاتٍ إذا أصبحَ).", "r": 3, "a": "audio/reminder/94.mp3"},
+{"i": 95, "k": "d", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً (إذا أصبحَ).", "r": 1, "a": "audio/reminder/95.mp3"},
+{"i": 96, "k": "z", "b": "أذكار الصباح والمساء", "t": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).", "r": 100, "a": "audio/reminder/96.mp3"},
+{"i": 97, "k": "z", "b": "أذكار الصباح والمساء", "t": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (ثلاثَ مرَّاتٍ إذا أمسى).", "r": 3, "a": "audio/reminder/97.mp3"},
+{"i": 98, "k": "z", "b": "أذكار الصباح والمساء", "t": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبَيِّنَا مُحَمَّدٍ (عشرَ مرَّاتٍ).", "r": 10, "a": "audio/reminder/98.mp3"},
+{"i": 102, "k": "z", "b": "أذكار النوم", "t": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ", "r": 1, "a": "audio/reminder/102.mp3"},
+{"i": 103, "k": "z", "b": "أذكار النوم", "t": "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْياهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ", "r": 1, "a": "audio/reminder/103.mp3"},
+{"i": 104, "k": "z", "b": "أذكار النوم", "t": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ", "r": 1, "a": "audio/reminder/104.mp3"},
+{"i": 105, "k": "z", "b": "أذكار النوم", "t": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "r": 1, "a": "audio/reminder/105.mp3"},
+{"i": 106, "k": "z", "b": "أذكار النوم", "t": "سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ)", "r": 1, "a": null},
+{"i": 108, "k": "z", "b": "أذكار النوم", "t": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ", "r": 1, "a": "audio/reminder/108.mp3"},
+{"i": 111, "k": "z", "b": "أذكار النوم", "t": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ", "r": 1, "a": "audio/reminder/111.mp3"},
+{"i": 120, "k": "d", "b": "دعاء الهم والحزن", "t": "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُــــلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَداً مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي", "r": 1, "a": "audio/reminder/120.mp3"},
+{"i": 121, "k": "d", "b": "دعاء الهم والحزن", "t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ", "r": 1, "a": "audio/reminder/121.mp3"},
+{"i": 122, "k": "d", "b": "دعاء الكرب", "t": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ", "r": 1, "a": "audio/reminder/122.mp3"},
+{"i": 123, "k": "d", "b": "دعاء الكرب", "t": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ", "r": 1, "a": "audio/reminder/123.mp3"},
+{"i": 124, "k": "d", "b": "دعاء الكرب", "t": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظّالِمِينَ", "r": 1, "a": "audio/reminder/124.mp3"},
+{"i": 125, "k": "d", "b": "دعاء الكرب", "t": "اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئاً", "r": 1, "a": "audio/reminder/125.mp3"},
+{"i": 136, "k": "d", "b": "دعاء قضاء الدين", "t": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكِ عَمَّنْ سِوَاكَ", "r": 1, "a": "audio/reminder/136.mp3"},
+{"i": 139, "k": "d", "b": "دعاء من استصعب عليه أمر", "t": "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً", "r": 1, "a": "audio/reminder/139.mp3"},
+{"i": 144, "k": "d", "b": "الدعاء حينما يقع ما لا يرضاه أو ُ غلب على أمره", "t": "قَدَرُ اللَّهُ وَمَا شَاءَ فَعَلَ", "r": 1, "a": "audio/reminder/144.mp3"},
+{"i": 154, "k": "d", "b": "دعاء من أصيب بمصيبة", "t": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرَاً مِنْهَا", "r": 1, "a": "audio/reminder/154.mp3"},
+{"i": 206, "k": "d", "b": "دعاء الركوب", "t": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ", "r": 1, "a": "audio/reminder/206.mp3"},
+{"i": 207, "k": "d", "b": "دعاء السفر", "t": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ، وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ.", "r": 1, "a": null},
+{"i": 208, "k": "d", "b": "دعاء دخول القرية أو البلدة", "t": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّياطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ، وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا", "r": 1, "a": "audio/reminder/208.mp3"},
+{"i": 209, "k": "z", "b": "دعاء دخول السوق", "t": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لاِ يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "r": 1, "a": "audio/reminder/209.mp3"},
+{"i": 211, "k": "d", "b": "دعاء المسافر للمقيم", "t": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ", "r": 1, "a": "audio/reminder/211.mp3"},
+{"i": 212, "k": "d", "b": "دعاء المقيم للمسافر", "t": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ", "r": 1, "a": "audio/reminder/212.mp3"},
+{"i": 213, "k": "d", "b": "دعاء المقيم للمسافر", "t": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ", "r": 1, "a": "audio/reminder/213.mp3"},
+{"i": 90, "k": "z", "b": "أذكار الصباح والمساء", "t": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ. [وإذا أمسى قال: أمسينا على فطرة الإسلام...]", "r": 1, "a": null}
+];
+  var AQR = { on: false, mins: 60, kind: 'both', mode: 'text', last: 0, pos: 0, order: [] };
+  var aqrHideTimer = null, aqrSnd = null, aqrCur = null;
+
+  (function aqrLoad() {
+    try {
+      var raw = localStorage.getItem(AQR_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw) || {};
+      AQR.on = o.on === true;
+      AQR.mins = AQR_MINS.indexOf(o.mins) >= 0 ? o.mins : 60;
+      AQR.kind = (o.kind === 'dua' || o.kind === 'dhikr') ? o.kind : 'both';
+      AQR.mode = o.mode === 'sound' ? 'sound' : 'text';
+      AQR.last = typeof o.last === 'number' ? o.last : 0;
+      AQR.pos = typeof o.pos === 'number' ? o.pos : 0;
+      AQR.order = (o.order && o.order.length) ? o.order : [];
+    } catch (e) { }
+  })();
+
+  function aqrSave() {
+    try {
+      localStorage.setItem(AQR_KEY, JSON.stringify({
+        on: AQR.on, mins: AQR.mins, kind: AQR.kind, mode: AQR.mode,
+        last: AQR.last, pos: AQR.pos, order: AQR.order
+      }));
+    } catch (e) { }
+  }
+
+  function aqrById(id) {
+    for (var i = 0; i < AQR_DATA.length; i++) if (AQR_DATA[i].i === id) return AQR_DATA[i];
+    return null;
+  }
+
+  function aqrPool() {
+    return AQR_DATA.filter(function (x) {
+      if (AQR.kind === 'dua') return x.k === 'd';
+      if (AQR.kind === 'dhikr') return x.k === 'z';
+      return true;
+    });
+  }
+
+  function aqrShuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function aqrPick(advance) {
+    var pool = aqrPool();
+    if (!pool.length) return null;
+    var ids = pool.map(function (x) { return x.i; });
+    var stale = !AQR.order.length;
+    if (!stale) for (var i = 0; i < AQR.order.length; i++) if (ids.indexOf(AQR.order[i]) < 0) { stale = true; break; }
+    if (stale) { AQR.order = aqrShuffle(ids.slice()); AQR.pos = 0; }
+    if (AQR.pos >= AQR.order.length) { AQR.order = aqrShuffle(ids.slice()); AQR.pos = 0; }
+    var item = aqrById(AQR.order[AQR.pos]);
+    if (advance) { AQR.pos++; aqrSave(); }
+    return item;
+  }
+
+  function aqrTestSec() {
+    var n = 0;
+    try { n = parseInt(localStorage.getItem('aqbel.reminder.testSec') || '0', 10) || 0; } catch (e) { }
+    return n;
+  }
+
+  function aqrIntervalMs() {
+    var t = aqrTestSec();
+    return t > 0 ? t * 1000 : AQR.mins * 60000;
+  }
+
+  /* ما ينفعش التذكير يقطع الأذان ولا الإذاعة ولا تقليب المصحف ولا التلاوة */
+  function aqrBusy() {
+    try { if (typeof AD !== 'undefined' && AD && AD.mode) return 'adhan'; } catch (e) { }
+    try { if (typeof RD !== 'undefined' && RD && (RD.state === 'on' || RD.state === 'load')) return 'radio'; } catch (e) { }
+    try { if (typeof RD !== 'undefined' && RD && RD.snd && !RD.snd.paused) return 'radio'; } catch (e) { }
+    try { if (typeof adhSnd !== 'undefined' && adhSnd && !adhSnd.paused) return 'adhkar'; } catch (e) { }
+    try { if (typeof audio !== 'undefined' && audio && !audio.paused) return 'ayah'; } catch (e) { }
+    if (Date.now() - (window.__pgFlipAt || 0) < 2200) return 'flip';
+    var sheet = document.getElementById('sheetBg');
+    if (sheet && sheet.classList.contains('open')) return 'sheet';
+    var sp = document.getElementById('splash');
+    if (sp && !sp.classList.contains('hide')) return 'splash';
+    if (document.hidden) return 'hidden';
+    return '';
+  }
+
+  function aqrStopSound() {
+    if (aqrSnd) {
+      try { aqrSnd.pause(); } catch (e) { }
+      aqrSnd = null;
+    }
+    aqrCur = null;
+    var b = document.getElementById('aqrPlay');
+    if (b) { b.classList.remove('on'); b.textContent = '▶'; }
+  }
+
+  function aqrHide() {
+    var card = document.getElementById('aqrCard');
+    if (!card) return;
+    if (aqrHideTimer) { clearTimeout(aqrHideTimer); aqrHideTimer = null; }
+    aqrStopSound();
+    card.classList.remove('on');
+    setTimeout(function () { if (!card.classList.contains('on')) card.hidden = true; }, 300);
+  }
+
+  function aqrRepText(n) {
+    if (!n || n < 2) return '';
+    if (n === 2) return 'تتقال مرتين';
+    if (n <= 10) return 'تتقال ' + arNum(n) + ' مرات';
+    if (n === 100) return 'تتقال ١٠٠ مرة';
+    return 'تتقال ' + arNum(n) + ' مرة';
+  }
+
+  function aqrRender(item) {
+    var txt = document.getElementById('aqrTxt');
+    var src = document.getElementById('aqrSrc');
+    var rep = document.getElementById('aqrRep');
+    var play = document.getElementById('aqrPlay');
+    if (!txt || !item) return;
+    txt.textContent = item.t;
+    txt.scrollTop = 0;
+    if (src) src.textContent = 'حصن المسلم — باب ' + item.b;
+    var rt = aqrRepText(item.r);
+    if (rt && /مرّ|مرار/.test(item.t)) rt = '';
+    if (rep) { rep.textContent = rt; rep.hidden = !rt; }
+    if (play) play.hidden = !(AQR.mode === 'sound' && item.a);
+  }
+
+  function aqrPlayCurrent() {
+    var item = aqrCur;
+    if (!item || !item.a) return;
+    var btn = document.getElementById('aqrPlay');
+    if (aqrSnd && !aqrSnd.paused) { aqrStopSound(); return; }
+    if (!aqrSnd) {
+      aqrSnd = new Audio();
+      aqrSnd.preload = 'none';
+      aqrSnd.addEventListener('ended', function () {
+        var b = document.getElementById('aqrPlay');
+        if (b) { b.classList.remove('on'); b.textContent = '▶'; }
+        aqrSnd = null;
+        if (aqrHideTimer) clearTimeout(aqrHideTimer);
+        aqrHideTimer = setTimeout(aqrHide, 1500);
+      });
+      aqrSnd.addEventListener('error', function () {
+        aqrStopSound();
+        toast('الصوت مش متحمّل — شغّله مرة والنت شغال');
+      });
+    }
+    aqrSnd.src = item.a;
+    var p = aqrSnd.play();
+    if (p && p.then) {
+      p.then(function () {
+        if (btn) { btn.classList.add('on'); btn.textContent = '❙❙'; }
+        if (aqrHideTimer) { clearTimeout(aqrHideTimer); aqrHideTimer = null; }
+      })['catch'](function () { aqrStopSound(); });
+    }
+  }
+
+  function aqrShow(opts) {
+    opts = opts || {};
+    var card = document.getElementById('aqrCard');
+    if (!card) return false;
+    var item = aqrPick(true);
+    if (!item) return false;
+    aqrCur = item;
+    aqrStopSound();
+    aqrRender(item);
+    AQR.last = Date.now();
+    aqrSave();
+    card.hidden = false;
+    /* restart the entrance transition */
+    card.classList.remove('on');
+    void card.offsetWidth;
+    card.classList.add('on');
+    var bar = document.getElementById('aqrBar');
+    if (bar) {
+      bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(1)';
+      void bar.offsetWidth;
+      bar.style.transition = 'transform ' + (AQR_HOLD / 1000) + 's linear';
+      bar.style.transform = 'scaleX(0)';
+    }
+    if (aqrHideTimer) clearTimeout(aqrHideTimer);
+    aqrHideTimer = setTimeout(aqrHide, AQR_HOLD);
+    if (AQR.mode === 'sound' && item.a && opts.autoplay !== false) aqrPlayCurrent();
+    return true;
+  }
+
+  function aqrTick() {
+    if (!AQR.on) return;
+    if (aqrBusy()) return;
+    var now = Date.now();
+    var every = aqrIntervalMs();
+    if (!AQR.last) { AQR.last = now; aqrSave(); return; }
+    if (now - AQR.last < every) return;
+    if (now - AQR.last > every * 4) { AQR.last = now; aqrSave(); return; }
+    aqrShow({});
+  }
+
+  function aqrPaintSettings() {
+    var on = document.getElementById('aqrOn');
+    if (!on) return;
+    on.checked = AQR.on;
+    var opts = document.getElementById('aqrOpts');
+    if (opts) opts.hidden = !AQR.on;
+    Array.prototype.forEach.call(document.querySelectorAll('#aqrEvery button'), function (b) {
+      b.classList.toggle('on', parseInt(b.getAttribute('data-min'), 10) === AQR.mins);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#aqrKind button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-kind') === AQR.kind);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#aqrMode button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-mode') === AQR.mode);
+    });
+    var info = document.getElementById('aqrInfo');
+    if (info) {
+      var pool = aqrPool().length;
+      var withSnd = aqrPool().filter(function (x) { return !!x.a; }).length;
+      info.textContent = 'المجموعة الحالية: ' + arNum(pool) + ' ذكر ودعاء' + (withSnd ? '، منهم ' + arNum(withSnd) + ' بصوت.' : '.');
+    }
+  }
+
+  (function aqrInit() {
+    var on = document.getElementById('aqrOn');
+    if (!on) return;
+    on.addEventListener('change', function () {
+      AQR.on = !!on.checked;
+      AQR.last = AQR.on ? Date.now() : 0;
+      aqrSave();
+      aqrPaintSettings();
+      if (AQR.on) toast('التذكير اشتغل — أول تذكير بعد ' + (AQR.mins >= 60 ? arNum(AQR.mins / 60) + ' ساعة' : arNum(AQR.mins) + ' دقيقة'));
+      else { aqrHide(); toast('اتقفل التذكير بالدعاء'); }
+    });
+    var every = document.getElementById('aqrEvery');
+    if (every) every.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      var m = parseInt(b.getAttribute('data-min'), 10);
+      if (AQR_MINS.indexOf(m) < 0) return;
+      AQR.mins = m; AQR.last = Date.now(); aqrSave(); aqrPaintSettings();
+    });
+    var kind = document.getElementById('aqrKind');
+    if (kind) kind.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-kind');
+      if (k !== 'dua' && k !== 'dhikr' && k !== 'both') return;
+      AQR.kind = k; AQR.order = []; AQR.pos = 0; AQR.last = Date.now(); aqrSave(); aqrPaintSettings();
+    });
+    var mode = document.getElementById('aqrMode');
+    if (mode) mode.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      AQR.mode = b.getAttribute('data-mode') === 'sound' ? 'sound' : 'text';
+      aqrSave(); aqrPaintSettings();
+    });
+    var tryBtn = document.getElementById('aqrTry');
+    if (tryBtn) tryBtn.addEventListener('click', function () {
+      if (!AQR.on) { AQR.on = true; aqrSave(); aqrPaintSettings(); }
+      if (!aqrShow({ autoplay: true })) toast('مفيش عناصر في النوع ده');
+    });
+
+    var card = document.getElementById('aqrCard');
+    if (card) {
+      card.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.closest && t.closest('button')) return;
+        aqrHide();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && card.classList.contains('on')) aqrHide();
+      });
+    }
+    var x = document.getElementById('aqrX');
+    if (x) x.addEventListener('click', aqrHide);
+    var again = document.getElementById('aqrAgain');
+    if (again) again.addEventListener('click', function () { aqrShow({ autoplay: true }); });
+    var off = document.getElementById('aqrOff');
+    if (off) off.addEventListener('click', function () {
+      AQR.on = false; AQR.last = 0; aqrSave(); aqrPaintSettings(); aqrHide();
+      toast('اتقفل التذكير بالدعاء — تقدر تشغله من الإعدادات');
+    });
+    var play = document.getElementById('aqrPlay');
+    if (play) play.addEventListener('click', aqrPlayCurrent);
+
+    aqrPaintSettings();
+    setInterval(aqrTick, 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) aqrPaintSettings();
+    });
+  })();
+
+  window.AQBREM = {
+    data: AQR_DATA,
+    show: aqrShow,
+    hide: aqrHide,
+    busy: aqrBusy,
+    state: function () {
+      return {
+        on: AQR.on, mins: AQR.mins, kind: AQR.kind, mode: AQR.mode,
+        last: AQR.last, pos: AQR.pos, pool: aqrPool().length,
+        withAudio: aqrPool().filter(function (x) { return !!x.a; }).length
+      };
+    },
+    set: function (o) {
+      o = o || {};
+      if (typeof o.on === 'boolean') AQR.on = o.on;
+      if (typeof o.mins === 'number' && AQR_MINS.indexOf(o.mins) >= 0) AQR.mins = o.mins;
+      if (o.kind) { AQR.kind = o.kind; AQR.order = []; AQR.pos = 0; }
+      if (o.mode) AQR.mode = o.mode;
+      if (typeof o.last === 'number') AQR.last = o.last;
+      aqrSave(); aqrPaintSettings();
+      return this.state();
+    },
+    testSeconds: function (n) {
+      try {
+        if (n) localStorage.setItem('aqbel.reminder.testSec', String(n));
+        else localStorage.removeItem('aqbel.reminder.testSec');
+      } catch (e) { }
+    }
+  };
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
@@ -7638,7 +8046,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v89';
+  var APP_VERSION = 'v90';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -7874,5 +8282,66 @@ window.__D2=null;window.__DM2=null;</script>
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) window.closeWalk(); });
 })();
 </script>
+<style id="aqrStyle">
+/* ===== تذكير بالدعاء — كارت الدعاء والذكر ===== */
+.aqr-card{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  width:calc(100% - 22px);max-width:452px;z-index:86;border-radius:18px;padding:11px 13px 9px;overflow:hidden;
+  background:linear-gradient(180deg,var(--card-1),var(--card-2));
+  border:1px solid rgba(var(--glow),.42);
+  box-shadow:0 20px 44px -20px rgba(0,0,0,.92),0 0 0 1px rgba(var(--glow),.10) inset;
+  opacity:0;pointer-events:none;transition:opacity .26s ease,transform .3s cubic-bezier(.2,.85,.2,1)}
+.aqr-card.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.aqr-card[hidden]{display:none}
+.aqr-card::before{content:"";position:absolute;inset:0;border-radius:18px;background-image:var(--pat,none);background-size:118px;opacity:.32;pointer-events:none}
+.aqr-in{position:relative}
+.aqr-top{display:flex;align-items:center;gap:7px}
+.aqr-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:calc(11px * var(--fs));font-weight:700;
+  color:var(--gold-2);letter-spacing:.2px}
+.aqr-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 8px rgba(var(--glow),.9);display:inline-block}
+.aqr-x{margin-inline-start:auto;width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:rgba(var(--glow),.10);border:1px solid rgba(var(--glow),.26);color:var(--body);font-size:15px;line-height:1;
+  font-family:var(--ui);padding:0}
+.aqr-x:active{background:rgba(var(--glow),.2)}
+.aqr-txt{font-family:var(--display);font-size:calc(17.5px * var(--fs));line-height:1.95;color:var(--ink);
+  text-align:right;padding:7px 1px 4px;max-height:min(37vh,300px);overflow:auto;-webkit-overflow-scrolling:touch}
+.aqr-txt b{font-weight:700;color:var(--gold-2)}
+.aqr-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--ui);
+  font-size:calc(10.5px * var(--fs));color:var(--gold-3);border-top:1px solid rgba(var(--glow),.18);padding-top:7px;margin-top:3px}
+.aqr-meta .aqr-rep{color:var(--gold-2);font-weight:700}
+.aqr-acts{display:flex;align-items:center;gap:8px;margin-top:9px}
+.aqr-btn{flex:1;margin:0;padding:9px 8px;border-radius:11px;font-family:var(--ui);font-size:calc(12.5px * var(--fs));
+  font-weight:700;border:1px solid transparent;line-height:1.4}
+.aqr-btn.pri{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);
+  box-shadow:0 10px 20px -14px rgba(0,0,0,.9)}
+.aqr-btn.gho{flex:0 0 auto;padding:9px 12px;background:transparent;border-color:rgba(var(--glow),.34);color:var(--body)}
+.aqr-play{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0;
+  background:rgba(var(--glow),.12);border:1px solid rgba(var(--glow),.34);color:var(--gold-2);font-size:14px;line-height:1}
+.aqr-play.on{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);border-color:transparent}
+.aqr-play[hidden]{display:none}
+.aqr-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(var(--glow),.12)}
+.aqr-bar i{display:block;height:100%;width:100%;transform-origin:right center;background:linear-gradient(90deg,var(--gold-3),var(--gold-2))}
+.aqr-lab{font-family:var(--ui);font-size:calc(11px * var(--fs));color:var(--muted);margin:12px 0 0}
+.aqr-hint{font-size:calc(10px * var(--fs));color:var(--muted);margin:8px 0 0;line-height:1.8}
+.aqr-credit{font-size:calc(9.5px * var(--fs));color:var(--muted);margin:6px 0 0;line-height:1.8}
+.aqr-credit a{color:var(--gold-3);text-decoration:none}
+@media (max-width:360px){.aqr-txt{font-size:calc(16.5px * var(--fs))}}
+</style>
+<!-- ===== تذكير بالدعاء: كارت يطلع فوق أي شاشة ===== -->
+<div class="aqr-card" id="aqrCard" hidden role="status" aria-live="polite">
+  <div class="aqr-in">
+    <div class="aqr-top">
+      <span class="aqr-tag"><i></i>تذكير بالدعاء</span>
+      <button type="button" class="aqr-x" id="aqrX" aria-label="اقفل الكارت">&#215;</button>
+    </div>
+    <div class="aqr-txt" id="aqrTxt"></div>
+    <div class="aqr-meta"><span id="aqrSrc"></span><span class="aqr-rep" id="aqrRep" hidden></span></div>
+    <div class="aqr-acts">
+      <button type="button" class="aqr-btn pri" id="aqrAgain">ذكر تاني</button>
+      <button type="button" class="aqr-btn gho" id="aqrOff">اقفل التذكير</button>
+      <button type="button" class="aqr-play" id="aqrPlay" hidden aria-label="اسمع الذكر">&#9654;</button>
+    </div>
+  </div>
+  <div class="aqr-bar"><i id="aqrBar"></i></div>
+</div>
 </body>
 </html>
