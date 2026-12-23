@@ -1,0 +1,80 @@
+[
+ {
+  "slug": "quran_cairo",
+  "name_ar": "إذاعة القرآن الكريم من القاهرة",
+  "url": "https://stream.radiojar.com/8s5u5tpdtwzuv",
+  "https": true,
+  "http_code": "200",
+  "content_type": "audio/mpeg",
+  "bytes_downloaded": 204674,
+  "seconds_of_audio": 20.7,
+  "icy_name": "Mini2's Broadcast",
+  "identity_source": "radio-browser.info station (Egypt) / widely used in Quran apps; official NMA page only offers a Dailymotion embed",
+  "error": "curl: (28) Operation timed out after 15525 milliseconds with 204674 bytes received"
+ },
+ {
+  "slug": "sunnah",
+  "name_ar": "إذاعة السنة (radiosunna.com)",
+  "url": "https://radiosunna.radioca.st/stream",
+  "https": true,
+  "http_code": "200",
+  "content_type": "audio/mpeg",
+  "bytes_downloaded": 113467,
+  "seconds_of_audio": 28.3,
+  "icy_name": "إذاعة السنة www.radiosunna.com",
+  "identity_source": "icy-name + radiosunna.com",
+  "error": "curl: (28) Operation timed out after 16000 milliseconds with 113467 bytes received"
+ },
+ {
+  "slug": "kuwait_quran",
+  "name_ar": "إذاعة القرآن الكريم - الكويت",
+  "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3",
+  "https": true,
+  "http_code": "200",
+  "content_type": "audio/aacp",
+  "bytes_downloaded": 250782,
+  "seconds_of_audio": 30.8,
+  "icy_name": "Radio Quran",
+  "identity_source": "mp3islam.com / radio-browser",
+  "error": "curl: (28) Operation timed out after 16000 milliseconds with 250782 bytes received"
+ },
+ {
+  "slug": "sharjah_quran",
+  "name_ar": "إذاعة القرآن الكريم - الشارقة",
+  "url": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
+  "https": true,
+  "http_code": "200",
+  "content_type": "audio/aac",
+  "bytes_downloaded": 1152020,
+  "seconds_of_audio": 36.4,
+  "icy_name": "",
+  "identity_source": "Sharjah Media City CDN / radio-browser",
+  "error": "curl: (28) Operation timed out after 16000 milliseconds with 1152020 bytes received"
+ },
+ {
+  "slug": "mp3quran_tarateel",
+  "name_ar": "إذاعة ترتيل (mp3quran)",
+  "url": "https://qurango.net/radio/tarateel",
+  "https": true,
+  "http_code": "200",
+  "content_type": "audio/mpeg",
+  "bytes_downloaded": 503351,
+  "seconds_of_audio": 31.5,
+  "icy_name": "N/A",
+  "identity_source": "qurango.net (mp3quran streaming)",
+  "error": "curl: (28) Operation timed out after 16000 milliseconds with 503351 bytes received"
+ },
+ {
+  "slug": "saudi_quran_radiojar",
+  "name_ar": "بث radiojar 0tpy1h0kxtzuv",
+  "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+  "https": true,
+  "http_code": "200",
+  "content_type": "audio/mpeg",
+  "bytes_downloaded": 261634,
+  "seconds_of_audio": 24.6,
+  "icy_name": "Mini2's Broadcast",
+  "identity_source": "UNVERIFIED identity: radio-browser labels it Saudi/Algeria/Egypt inconsistently",
+  "error": "curl: (28) Operation timed out after 15392 milliseconds with 261634 bytes received"
+ }
+]

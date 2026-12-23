@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="إطار إسلامي">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8D48B"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B8912A"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="388" height="588" rx="18" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <rect x="18" y="18" width="364" height="564" rx="12" fill="none" stroke="url(#g)" stroke-width="1.2" opacity="0.75"/>
+  <g fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 78 C34 46 46 34 78 34"/>
+    <path d="M44 70 C52 52 60 50 70 48 C62 58 60 64 58 74 C52 72 48 72 44 70 Z" fill="url(#g)" opacity="0.9"/>
+    <path d="M366 78 C366 46 354 34 322 34"/>
+    <path d="M356 70 C348 52 340 50 330 48 C338 58 340 64 342 74 C348 72 352 72 356 70 Z" fill="url(#g)" opacity="0.9"/>
+    <path d="M34 522 C34 554 46 566 78 566"/>
+    <path d="M44 530 C52 548 60 550 70 552 C62 542 60 536 58 526 C52 528 48 528 44 530 Z" fill="url(#g)" opacity="0.9"/>
+    <path d="M366 522 C366 554 354 566 322 566"/>
+    <path d="M356 530 C348 548 340 550 330 552 C338 542 340 536 342 526 C348 528 352 528 356 530 Z" fill="url(#g)" opacity="0.9"/>
+  </g>
+  <g transform="translate(200 34)" fill="url(#g)">
+    <path d="M0 -9 L4.5 -3.2 L10 0 L4.5 3.2 L0 9 L-4.5 3.2 L-10 0 L-4.5 -3.2 Z"/>
+    <circle cx="0" cy="-15" r="1.8"/><circle cx="0" cy="15" r="1.8"/>
+  </g>
+  <g transform="translate(200 566)" fill="url(#g)">
+    <path d="M0 -9 L4.5 -3.2 L10 0 L4.5 3.2 L0 9 L-4.5 3.2 L-10 0 L-4.5 -3.2 Z"/>
+  </g>
+</svg>

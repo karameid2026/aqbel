@@ -7,6 +7,24 @@
 "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
 },
 {
+"id": 1001,
+"name": "إذاعة القرآن الكريم - الكويت",
+"url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3",
+"verified": "2026-12-23"
+},
+{
+"id": 1004,
+"name": "إذاعة القرآن الكريم من مكة المكرمة",
+"url": "https://stream.radiojar.com/4wqre23fytzuv",
+"verified": "2026-12-23"
+},
+{
+"id": 1003,
+"name": "إذاعة ترتيل",
+"url": "https://qurango.net/radio/tarateel",
+"verified": "2026-12-23"
+},
+{
 "id": 1,
 "name": "إبراهيم الأخضر",
 "url": "https://backup.qurango.net/radio/ibrahim_alakdar"

@@ -11,6 +11,45 @@
 .page.fs-zoom{overflow-y:auto}
 
 .iw-card::-webkit-scrollbar{display:none}
+
+/* ---------------- v89: verified stations + reciter cards ---------------- */
+.rd-sec-t{margin:16px 18px 6px;font-family:var(--display);font-size:calc(13px * var(--fs));font-weight:700;color:var(--gold-3)}
+.rd-stations{display:flex;gap:10px;overflow-x:auto;padding:2px 18px 6px;scroll-snap-type:x mandatory}
+.rd-stations::-webkit-scrollbar{display:none}
+.rd-st{flex:0 0 auto;scroll-snap-align:start;width:146px;padding:12px 12px 11px;border-radius:16px;text-align:right;
+  background:rgba(198,161,91,.09);border:1px solid rgba(198,161,91,.32);position:relative}
+.rd-st b{display:block;font-family:var(--display);font-size:calc(12.5px * var(--fs));font-weight:700;color:var(--ink);line-height:1.5}
+.rd-st i{display:block;margin-top:4px;font-size:calc(10.5px * var(--fs));font-style:normal;color:var(--body)}
+.rd-st .dot{position:absolute;inset-inline-start:10px;top:13px;width:7px;height:7px;border-radius:50%;background:rgba(150,120,60,.28)}
+.rd-st.on{border-color:rgba(198,161,91,.85);background:rgba(198,161,91,.16)}
+.rd-st.on .dot{background:#4FBF7B;box-shadow:0 0 8px rgba(79,191,123,.9)}
+.qr-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 8px;scroll-snap-type:x mandatory}
+.qr-strip::-webkit-scrollbar{display:none}
+.qr-card{flex:0 0 auto;width:100px;scroll-snap-align:start;text-align:center;background:none;padding:0}
+.qr-ph{width:84px;height:84px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative;
+  border:1.5px solid rgba(198,161,91,.45);background:rgba(198,161,91,.14);
+  display:flex;align-items:center;justify-content:center}
+.qr-ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.qr-ph .ini{font-family:var(--display);font-size:30px;font-weight:700;color:var(--gold-3)}
+.qr-card b{display:block;margin-top:7px;font-size:calc(11px * var(--fs));font-weight:600;color:var(--ink);line-height:1.45}
+.qr-card .bd{display:block;margin-top:2px;font-size:calc(9px * var(--fs));color:var(--body);opacity:.85}
+.qr-card.weak .qr-ph{border-style:dashed}
+.qr-card.on .qr-ph{border-color:var(--gold-3);box-shadow:0 0 0 2px rgba(198,161,91,.4)}
+.qr-ph.qr-name{border-radius:16px;overflow:hidden;padding:7px 6px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(125% 105% at 50% 0%,#14402F 0%,#0A1F17 62%,#071410 100%);
+  border:1.5px solid rgba(212,175,55,.6);box-shadow:inset 0 0 0 1px rgba(255,236,190,.18)}
+.qr-ph.qr-name::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url(images/deco/aqbel-pattern.svg);background-size:64px 64px;opacity:.13}
+.qr-ph.qr-name::before{content:'';position:absolute;top:-60%;left:0;width:42%;height:220%;z-index:1;
+  transform:translateX(-170%) rotate(16deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,243,205,.32),rgba(255,255,255,0));
+  animation:qrsheen 5.4s ease-in-out infinite}
+@keyframes qrsheen{0%,70%{transform:translateX(-170%) rotate(16deg)}100%{transform:translateX(280%) rotate(16deg)}}
+@media (prefers-reduced-motion: reduce){.qr-ph.qr-name::before{animation:none;opacity:0}}
+.qr-nm{position:relative;z-index:2;display:block;font-family:var(--display);font-weight:700;
+  font-size:calc(12px * var(--fs));line-height:1.32;text-align:center;color:#F7E6B6;
+  text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.55)}
+.rd-deco{display:block;margin:12px 18px 2px;width:calc(100% - 36px);max-width:300px;opacity:.85}
 </style>
 <style id="s2imgbg">.splash{background-color:#07241A}.splash img{background:#07241A}.sp-stage{background-color:#07241A}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2953,6 +2992,13 @@ setTimeout(function () {
       <div class="rd-state" id="rdState">دوس تشغيل</div>
     </div>
 
+    <div class="rd-sec-t">إذاعات متحقّقة</div>
+    <div class="rd-stations" id="rdStations"></div>
+
+    <div class="rd-sec-t">القراء</div>
+    <div class="qr-strip" id="qrStrip"></div>
+
+    <img class="rd-deco" src="images/deco/aqbel-divider.svg" alt="" loading="lazy">
     <div class="block">
       <h3>عن البث</h3>
       <p>اختار القارئ اللي تحبه من القائمة، وهيشغّل لك إذاعته المرتّلة على مدار الساعة. أول اختيار في القائمة «إذاعة القرآن الكريم من القاهرة». محتاج إنترنت، ولو الشبكة ضعيفة البث بيتهزّ.</p>
@@ -5553,6 +5599,7 @@ window.__D2=null;window.__DM2=null;</script>
     var mini = rdEl('rdMini'); if (mini) mini.hidden = !live;
     var tile = rdEl('rdTileLive'); if (tile) tile.hidden = RD.state !== 'on';
     document.body.classList.toggle('rd-live', live);
+    try { rdPaintStations(); } catch (e) { }
   }
   function rdStopTimer() { if (RD.tick) { clearInterval(RD.tick); RD.tick = null; } }
   function rdClock() {
@@ -5607,7 +5654,7 @@ window.__D2=null;window.__DM2=null;</script>
       if ('mediaSession' in navigator) {
         try {
           navigator.mediaSession.metadata = new MediaMetadata({
-            title: 'إذاعة القرآن الكريم من القاهرة', artist: 'أقبل', album: 'بث مباشر'
+            title: (rdEl('rdName') && rdEl('rdName').textContent) || 'إذاعة القرآن الكريم من القاهرة', artist: 'أقبل', album: 'بث مباشر'
           });
         } catch (e) { }
       }
@@ -5635,6 +5682,8 @@ window.__D2=null;window.__DM2=null;</script>
   function radioInit() {
     RD.sel = rdSaved();
     rdLoadList();
+    rdRenderStations();
+    qrRender();
     rdPaint();
     if (RD.state === 'on') rdClock();
     else if (RD.state === 'idle') rdText('دوس تشغيل');
@@ -5676,7 +5725,7 @@ window.__D2=null;window.__DM2=null;</script>
     RD.sel = i;
     var st = RD_LIST[i];
     RD.urls = (i === 0) ? RD_CAIRO.slice() : [st.url];
-    RD.idx = 0;
+    RD.idx = 0; RD.stationIdx = -1;
     var nm = rdEl('rdName'); if (nm) nm.textContent = st.name;
     var sb = rdEl('rdSub'); if (sb) sb.textContent = (i === 0 ? 'بث مباشر من القاهرة' : 'بث مباشر · تلاوة مرتّلة');
     var mt = rdEl('rdmT'); if (mt) mt.innerHTML = '<b>' + st.name + '</b><i>بث مباشر</i>';
@@ -5695,6 +5744,87 @@ window.__D2=null;window.__DM2=null;</script>
   window.radioToggle = radioToggle;
   window.radioPause = radioPause;
   window.radioInit = radioInit;
+
+  /* ---------------- v89: verified stations + reciter cards ---------------- */
+  var RD_STATIONS = [
+    { name: 'إذاعة القرآن الكريم من القاهرة', sub: 'بث مباشر من القاهرة', url: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
+    { name: 'إذاعة القرآن الكريم - الكويت', sub: 'بث مباشر', url: 'https://radio.mp3islam.com/listen/quran_radio/radio.mp3' },
+    { name: 'إذاعة القرآن الكريم من مكة المكرمة', sub: 'بث مباشر', url: 'https://stream.radiojar.com/4wqre23fytzuv' },
+    { name: 'إذاعة ترتيل', sub: 'تلاوة مرتّلة ٢٤ ساعة', url: 'https://qurango.net/radio/tarateel' }
+  ];
+  /* QR_USE_NAMES = true يخلّي كل الكروت كروت أسماء مزخرفة بدل الصور (تبديل بضغطة) */
+  var QR_USE_NAMES = false;
+  var QR_CARDS = [
+    { name: 'المنشاوي', full: 'محمد صديق المنشاوي', match: 'محمد صديق المنشاوي', img: 'images/qurra/minshawi.jpg' },
+    { name: 'عبد الباسط', full: 'عبد الباسط عبد الصمد', match: 'عبدالباسط عبدالصمد', img: 'images/qurra/abdulbasit.jpg', nameCard: 1, note: 'كارت اسم' },
+    { name: 'الحصري', full: 'محمود خليل الحصري', match: 'محمود خليل الحصري', img: 'images/qurra/husary.jpg' },
+    { name: 'الطبلاوي', full: 'محمد محمود الطبلاوي', match: 'محمد الطبلاوي', nameCard: 1, note: 'كارت اسم' },
+    { name: 'العفاسي', full: 'مشاري راشد العفاسي', match: 'مشاري العفاسي', img: 'images/qurra/alafasy.jpg' },
+    { name: 'المعيقلي', full: 'ماهر المعيقلي', match: 'ماهر المعيقلي', img: 'images/qurra/muaiqly.jpg' },
+    { name: 'السديس', full: 'عبد الرحمن السديس', match: 'عبدالرحمن السديس', img: 'images/qurra/sudais.jpg' },
+    { name: 'الشريم', full: 'سعود الشريم', match: 'سعود الشريم', img: 'images/qurra/shuraim.png' },
+    { name: 'الغامدي', full: 'سعد الغامدي', match: 'سعد الغامدي', img: 'images/qurra/ghamdi.jpg' },
+    { name: 'العجمي', full: 'أحمد بن علي العجمي', match: 'أحمد العجمي', img: 'images/qurra/ajmi.png' }
+  ];
+  function rdPaintStations() {
+    var box = rdEl('rdStations'); if (!box) return;
+    Array.prototype.forEach.call(box.children, function (el, i) {
+      el.classList.toggle('on', RD.state === 'on' && RD.stationIdx === i);
+    });
+  }
+  function rdRenderStations() {
+    var box = rdEl('rdStations'); if (!box || box.__done) return;
+    box.__done = 1;
+    box.innerHTML = RD_STATIONS.map(function (st, i) {
+      return '<button type="button" class="rd-st" data-st="' + i + '"><span class="dot"></span><b>' + st.name + '</b><i>' + st.sub + '</i></button>';
+    }).join('');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.rd-st') : null; if (!b) return;
+      rdPlayStation(+b.getAttribute('data-st'));
+    });
+  }
+  function rdPlayStation(i) {
+    var st = RD_STATIONS[i]; if (!st) return;
+    if (RD.state === 'on' && RD.stationIdx === i) { radioPause(); rdPaintStations(); return; }
+    try { birdStop(); } catch (e) { }
+    try { if (AD.mode) adEnd(); } catch (e) { }
+    rdClear();
+    RD.stationIdx = i; RD.urls = [st.url]; RD.idx = 0;
+    var nm = rdEl('rdName'); if (nm) nm.textContent = st.name;
+    var sb = rdEl('rdSub'); if (sb) sb.textContent = st.sub;
+    rdPaintStations();
+    rdPlay();
+  }
+  function qrRender() {
+    var box = rdEl('qrStrip'); if (!box || box.__done) return;
+    box.__done = 1;
+    box.innerHTML = QR_CARDS.map(function (c, i) {
+      var asName = QR_USE_NAMES || c.nameCard || !c.img;
+      var ph = asName
+        ? '<span class="qr-ph qr-name"><span class="qr-nm">' + (c.full || c.name) + '</span></span>'
+        : '<span class="qr-ph"><img src="' + c.img + '" alt="" loading="lazy"></span>';
+      return '<button type="button" class="qr-card' + (c.weak ? ' weak' : '') + '" data-qr="' + i + '">' + ph +
+        '<b>' + c.name + '</b>' + (c.note ? '<span class="bd">' + c.note + '</span>' : '') + '</button>';
+    }).join('');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.qr-card') : null; if (!b) return;
+      qrPlay(+b.getAttribute('data-qr'));
+    });
+  }
+  function qrPlay(i) {
+    var c = QR_CARDS[i]; if (!c) return;
+    if (!RD_LIST) { rdLoadList(); toast('استنى ثانية…'); return; }
+    var k, hit = -1;
+    for (k = 0; k < RD_LIST.length; k++) { if ((RD_LIST[k].name || '').indexOf(c.match) >= 0) { hit = k; break; } }
+    if (hit < 0) { toast('بث ' + c.name + ' مش متاح دلوقتي'); return; }
+    var box = rdEl('qrStrip');
+    if (box) Array.prototype.forEach.call(box.children, function (el, j) { el.classList.toggle('on', j === i); });
+    RD.stationIdx = -1;
+    rdChoose(hit);
+    try { RD.urls = [RD_LIST[hit].url]; RD.idx = 0; rdPlay(); } catch (e) { }
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
 
   /* ---------------- scene 1: birdsong ---------------- */
   /* Birdsong belongs to scene 1 only: it starts on its own the moment the app opens and is
@@ -7508,7 +7638,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v88';
+  var APP_VERSION = 'v89';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
