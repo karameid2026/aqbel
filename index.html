@@ -7625,6 +7625,10 @@ window.__D2=null;window.__DM2=null;</script>
   }
   function pushEnable() {
     if (!pushSupported()) return Promise.resolve('unsupported');
+    return pushEnableInner();
+  }
+  function pushEnableInner() {
+    if (!pushSupported()) return Promise.resolve('unsupported');
     return Notification.requestPermission().then(function (perm) {
       if (perm !== 'granted') return 'denied';
       return pushSubscribe().then(function (sub) {
@@ -7646,7 +7650,7 @@ window.__D2=null;window.__DM2=null;</script>
     });
   }
   function pushSync() {
-    if (!AQR.on) return pushDisable();
+    if (!AQR.on && !(S && S.adhanOn)) return pushDisable();
     if (!pushGetId()) return pushEnable();
     return pushSubscribe().then(function (sub) {
       return pushPost('/sub', pushBody(sub)).then(function (d) {
@@ -7826,6 +7830,15 @@ window.__D2=null;window.__DM2=null;</script>
         (pushSupported() ? (pushGetId() ? ' التذكير بيوصل كإشعار والتطبيق مقفول.' : ' لو دوست تشغيل هيطلب إذن الإشعارات عشان التذكير يوصل والتطبيق مقفول.') : ' على المتصفح ده التذكير بيشتغل والتطبيق مفتوح بس.');
     }
   }
+
+  (function adhanPushInit() {
+    var el = document.getElementById('adhanEnable');
+    if (!el) return;
+    el.addEventListener('change', function () {
+      if (el.checked) pushEnable().then(function () { setTimeout(function () { try { pushSync(); } catch (e) { } }, 800); });
+      else setTimeout(function () { try { pushSync(); } catch (e) { } }, 500);
+    });
+  })();
 
   (function aqrInit() {
     var on = document.getElementById('aqrOn');
@@ -8175,7 +8188,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v95';
+  var APP_VERSION = 'v96';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
