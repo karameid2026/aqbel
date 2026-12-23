@@ -2517,6 +2517,7 @@ setTimeout(function () {
       <label class="ad-toggle"><input type="checkbox" id="adhanEnable"><span>شغّل الأذان في مواعيد الصلاة</span></label>
       <p class="ad-hint">الصوت بيشتغل في وقته لما التطبيق يكون مفتوح قدامك والشاشة منوّرة. لو فات الميعاد والتطبيق في الخلفية، مش هنشغّله متأخر.</p>
       <button class="mini-btn ad-test" type="button" id="adhanTest" aria-pressed="false">جرّب الأذان</button>
+      <button type="button" class="ad-big" id="adBig" hidden>شغّل أذان <span id="adBigName">المغرب</span></button>
     </div>
     <div class="block ad-block">
       <h3>نوع التنبيه</h3>
@@ -7768,9 +7769,10 @@ window.__D2=null;window.__DM2=null;</script>
 
   function aqrPlayCurrent() {
     var item = aqrCur;
-    if (!item || !item.a) return;
     var btn = document.getElementById('aqrPlay');
+    if (!item || !item.a) { toast('الذكر ده مفيش له تسجيل — النص بس'); return; }
     if (aqrSnd && !aqrSnd.paused) { aqrStopSound(); return; }
+    if (btn) { btn.textContent = '⏳'; btn.classList.remove('on'); }
     if (!aqrSnd) {
       aqrSnd = new Audio();
       aqrSnd.preload = 'none';
@@ -7783,12 +7785,19 @@ window.__D2=null;window.__DM2=null;</script>
       });
       aqrSnd.addEventListener('error', function () {
         aqrStopSound();
-        toast('الصوت مش متحمّل — شغّله مرة والنت شغال');
+        toast(navigator.onLine ? 'الملف الصوتي مش موجود دلوقتي' : 'الصوت ده محتاج نت');
       });
     }
     aqrSnd.src = item.a;
-    var p = aqrSnd.play();
+    var p = null;
+    try { p = aqrSnd.play(); } catch (e) { p = null; }
     if (p && p.then) {
+      p.catch(function (err) {
+        var b = document.getElementById('aqrPlay');
+        if (b) { b.classList.remove('on'); b.textContent = '▶'; }
+        aqrSnd = null;
+        toast(err && err.name === 'NotAllowedError' ? 'دوس على ▶ تاني عشان الصوت يشتغل' : 'الصوت ده مش متحمّل — شغّله والنت شغّال');
+      });
       p.then(function () {
         if (btn) { btn.classList.add('on'); btn.textContent = '❙❙'; }
         if (aqrHideTimer) { clearTimeout(aqrHideTimer); aqrHideTimer = null; }
@@ -7802,8 +7811,8 @@ window.__D2=null;window.__DM2=null;</script>
     if (!card) return false;
     var item = aqrPick(true);
     if (!item) return false;
-    aqrCur = item;
     aqrStopSound();
+    aqrCur = item;            /* after aqrStopSound: it clears aqrCur, which used to kill the play button */
     aqrRender(item);
     AQR.last = Date.now();
     aqrSave();
@@ -7969,25 +7978,111 @@ window.__D2=null;window.__DM2=null;</script>
       if (!document.hidden) { aqrPaintSettings(); if (AQR.on) pushSyncSoon(); }
     });
     if (AQR.on && pushGetId()) { pushLast = Date.now(); pushSync(); }
-    /* من الإشعار: افتح شاشة الأذان وشغّله (إلا لو إعداده «تنبيه فقط» أو مقفول) */
-    (function prayerFromPush() {
+    /* من الإشعار: شاشة الأذان + تشغيل مضمون (زرار كبير لو المتصفح منع التشغيل التلقائي) */
+    function adBigShow(prayer) {
+      var b = document.getElementById('adBig');
+      var n = document.getElementById('adBigName');
+      if (n) n.textContent = NAME[prayer] || '';
+      if (b) b.hidden = false;
+    }
+    function adBigHide() {
+      var b = document.getElementById('adBig');
+      if (b) b.hidden = true;
+    }
+    function adReallyPlaying() {
+      try {
+        if (AD.source) return true;
+        if (AD.remote && !AD.remote.paused && AD.remote.currentTime > 0) return true;
+      } catch (e) { }
+      return false;
+    }
+    function adCtxRunning() {
+      try { return !!(AD.ctx && AD.ctx.state === 'running'); } catch (e) { return false; }
+    }
+    /* أول لمسة/سكرول/زرار في الصفحة تشغّل الأذان وتفتح الصوت للمتصفح */
+    function adArmGesture(prayer) {
+      if (window.__adArmed) return;
+      window.__adArmed = true;
+      var fired = false;
+      function fire() {
+        if (fired) return;
+        fired = true;
+        window.__adArmed = false;
+        ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (t) {
+          document.removeEventListener(t, fire, true);
+        });
+        adUnlockAudio();
+        try { if (AD.mode) adEnd(''); } catch (e) { }
+        try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
+        setTimeout(function () { if (adReallyPlaying()) adBigHide(); }, 1200);
+      }
+      ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (t) {
+        document.addEventListener(t, fire, true);
+      });
+    }
+    /* تشغيل صامت قصير يفتح قناة الصوت في المتصفح */
+    function adUnlockAudio() {
+      try {
+        adPrime();
+        if (AD.ctx && AD.ctx.state === 'suspended') AD.ctx.resume();
+        if (AD.ctx && AD.ctx.state === 'running') {
+          var buf = AD.ctx.createBuffer(1, 1, 22050);
+          var src = AD.ctx.createBufferSource();
+          src.buffer = buf;
+          src.connect(AD.ctx.destination);
+          src.start(0);
+        }
+      } catch (e) { }
+    }
+    function adFromNotification(prayer) {
+      prayer = prayer || '';
+      window.__prayerFromPush = prayer;
+      try { go('adhan'); } catch (e) { }
+      if (S.adhanType === 'notify' || S.adhanOn !== true) { adBigShow(prayer); return; }
+      setTimeout(function () {
+        adUnlockAudio();
+        try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
+        setTimeout(function () {
+          /* لو فعلاً مش شغال: زرار كبير + أول لمسة في أي حاجة تشغّله */
+          if (!adReallyPlaying()) { adBigShow(prayer); adArmGesture(prayer); }
+          else adBigHide();
+        }, 1200);
+      }, 350);
+    }
+    var adBigBtn = document.getElementById('adBig');
+    if (adBigBtn) adBigBtn.addEventListener('click', function () {
+      adUnlockAudio();
+      try { if (AD.mode) adEnd(''); } catch (e) { }
+      try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
+      setTimeout(function () {
+        if (adReallyPlaying()) adBigHide();
+        else toast('الصوت مش شغّال — اتأكد إن صوت الموبايل مفتوح وجرّب تاني');
+      }, 1400);
+    });
+    /* أول لمسة في الجلسة تفتح الصوت لأي تشغيل جاي */
+    (function primeOnce() {
+      var done = false;
+      function once() {
+        if (done) return;
+        done = true;
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, once, true); });
+        adUnlockAudio();
+      }
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, once, true); });
+    })();
+    /* التطبيق مفتوح في الخلفية: الإشعار بيبعت رسالة بدل ما يفتح صفحة جديدة */
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
+        navigator.serviceWorker.addEventListener('message', function (e) {
+          var d = e.data || {};
+          if (d.type === 'aqbel-prayer') adFromNotification(d.prayer);
+        });
+      }
+    } catch (e) { }
+    (function prayerFromPushUrl() {
       var m = /[?&]prayer=([a-z]+)/.exec(location.search || '');
       if (!m) return;
-      window.__prayerFromPush = m[1];
-      setTimeout(function () {
-        try { go('adhan'); } catch (e) { }
-        setTimeout(function () {
-          try {
-            if (S.adhanOn && S.adhanType !== 'off' && S.adhanType !== 'notify') {
-              adStart(adVoice(S.adhanVoice), 'test');
-              /* لو المتصفح منع التشغيل التلقائي، نعرض زرار «شغّل الأذان» بدل ما يفضل ساكت */
-              setTimeout(function () {
-                try { if (!AD.mode) { AD.pending = true; AD.message = 'حان الآن وقت أذان ' + (NAME[window.__prayerFromPush] || '') + ' — دوس تشغيل'; adRender(); } } catch (e) { }
-              }, 1500);
-            } else { var b = document.getElementById('adhanPlayNow'); if (b && !b.hidden) b.click(); }
-          } catch (e) { }
-        }, 700);
-      }, 900);
+      setTimeout(function () { adFromNotification(m[1]); }, 900);
     })();
   })();
 
@@ -8242,7 +8337,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v99';
+  var APP_VERSION = 'v102';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -8521,6 +8616,16 @@ window.__D2=null;window.__DM2=null;</script>
 .aqr-credit{font-size:calc(9.5px * var(--fs));color:var(--muted);margin:6px 0 0;line-height:1.8}
 .aqr-credit a{color:var(--gold-3);text-decoration:none}
 @media (max-width:360px){.aqr-txt{font-size:calc(16.5px * var(--fs))}}
+
+    /* v101: the unmissable play button shown when the browser blocks autoplay */
+    .ad-big{display:block;width:100%;margin:12px 0 0;padding:16px 14px;border:0;border-radius:16px;
+      font-family:var(--ui);font-size:calc(16px * var(--fs));font-weight:700;color:var(--on-gold);letter-spacing:.2px;
+      background:linear-gradient(180deg,var(--gold-2),var(--gold));
+      box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.14) inset;
+      animation:adBigPulse 1.9s ease-in-out infinite}
+    .ad-big[hidden]{display:none}
+    .ad-big:active{transform:scale(.985)}
+    @keyframes adBigPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.14) inset,0 0 0 0 rgba(var(--glow),.5)}50%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.14) inset,0 0 0 12px rgba(var(--glow),0)}}
 
     /* v97: one-time card asking for the notification permission */
     .pn-card{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
