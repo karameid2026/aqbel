@@ -1867,82 +1867,6 @@ body.in-reader .inst-bar{display:none}
 .bk-idx{display:flex;flex-direction:column}
 .bk-idx button{width:100%;text-align:start;padding:10px 12px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;font-family:var(--display);font-size:calc(13.5px * var(--fs));line-height:1.7;color:var(--ink)}
 .vol-grid{padding-bottom:90px}
-
-/* ===== v74 — the reading screen is a printed mushaf page ===== */
-@font-face{font-family:"KFGQPC Hafs";src:url("fonts/kfgqpc-hafs.otf") format("opentype");
-  font-weight:400;font-style:normal;font-display:swap}
-
-#s-reader.active{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;overflow:hidden;
-  background:linear-gradient(180deg,#0A2419 0%,#06180F 100%)}
-#s-reader.active .page-head{flex:0 0 auto;margin:0;padding:9px 13px 5px}
-#s-reader.active .page-title{font-size:15px;line-height:1.25}
-#s-reader.active .page-sub{font-size:10px;opacity:.75}
-#s-reader.active .fs-btn{height:30px}
-#s-reader .reader{flex:1 1 auto;min-height:0;margin:0;padding:0;overflow:hidden}
-#s-reader .mushaf-wrap{height:100%;margin:0;display:flex;flex-direction:column}
-#s-reader .pager{flex:1 1 auto;min-height:0;perspective:none}
-
-/* the paper: edge to edge */
-#s-reader .page{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;
-  transform:none;background:linear-gradient(172deg,#FFFDF7 0%,#FCF5E6 52%,#F7EDD6 100%)}
-#s-reader .page .shade{display:none}
-
-/* the frame: gold rule, red hairline, inner gold rule, corner florets */
-#s-reader .ms-sheet{position:absolute;inset:0;padding:5px}
-#s-reader .ms-frame{position:relative;height:100%;margin:0;padding:11px 12px 3px;border:0;border-radius:3px;
-  display:flex;flex-direction:column;overflow:hidden;
-  border:2px solid #C6A15B;
-  background:
-    radial-gradient(120% 80% at 50% 0%,rgba(198,161,91,.07),rgba(198,161,91,0) 60%),
-    linear-gradient(172deg,#FFFDF7 0%,#FCF5E6 52%,#F7EDD6 100%)}
-#s-reader .ms-frame:before{content:'';position:absolute;inset:3px;border:1px solid rgba(140,47,42,.55);
-  border-radius:2px;pointer-events:none}
-#s-reader .ms-frame:after{content:'';position:absolute;inset:5.5px;border:1.6px solid rgba(198,161,91,.9);
-  border-radius:2px;pointer-events:none}
-#s-reader .cnr{width:26px;height:26px;opacity:.95}
-#s-reader .cnr.tl{top:2px;left:2px}
-#s-reader .cnr.tr{top:2px;right:2px}
-#s-reader .cnr.bl{bottom:2px;left:2px}
-#s-reader .cnr.br{bottom:2px;right:2px}
-
-/* surah cartouche at the head of a page */
-#s-reader .ms-top{flex:0 0 auto;padding:1px 0 5px;margin:0 2px 7px;
-  border-bottom:1px solid rgba(198,161,91,.4)}
-#s-reader .ms-band{margin:0;gap:8px}
-#s-reader .ms-title{font-family:var(--display);font-weight:700;font-size:calc(16px * var(--fs));color:#7A2B24;
-  background:linear-gradient(180deg,#FBEFCF,#F2DFB4);border:1px solid rgba(198,161,91,.85);
-  border-radius:999px;padding:1px 15px 2px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
-#s-reader .ms-meta{font-size:calc(8.5px * var(--fs));color:#9A8A6B;margin:3px 0 0}
-
-/* the 15-line text block */
-#s-reader .ms-text{flex:1 1 auto;min-height:0;overflow:hidden;
-  font-family:"KFGQPC Hafs","Scheherazade","Amiri",serif;font-weight:400;
-  color:#16261C;text-align:justify;text-align-last:center;text-justify:inter-word;
-  -webkit-font-feature-settings:"liga" 1,"calt" 1;font-feature-settings:"liga" 1,"calt" 1;
-  font-kerning:normal;letter-spacing:0;word-spacing:0}
-#s-reader .ms-text .v{-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#s-reader .ms-text.loose{text-align:right;text-align-last:right}
-#s-reader .ms-text .tail{white-space:nowrap}
-#s-reader .ms-text .rosette{width:1.08em;height:1.08em;vertical-align:-.21em;margin:0 .07em}
-#s-reader .ms-text .rosette b{font-size:.46em}
-#s-reader .ms-text .sajda-mark{font-size:.34em}
-#s-reader .ms-text .basmala-ms{font-size:1em}
-#s-reader .ms-foot{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding:3px 0 1px}
-#s-reader .ms-foot span{font-family:var(--display);font-size:10.5px;color:#8A6A2F;letter-spacing:.4px;
-  border:1px solid rgba(198,161,91,.7);border-radius:999px;padding:0 11px 1px;
-  background:rgba(255,253,246,.75);font-variant-numeric:tabular-nums}
-
-/* the page bar sits under the paper, never over it */
-#s-reader .pager-bar{position:static;left:auto;right:auto;bottom:auto;z-index:6;
-  display:flex;align-items:center;justify-content:center;gap:18px;
-  padding:6px 12px 8px;pointer-events:auto}
-#s-reader .pager-bar span{opacity:1;font-size:calc(11px * min(var(--fs),1.15));color:#E9C88A;
-  font-variant-numeric:tabular-nums}
-#s-reader .pg-btn{width:36px;height:30px;border-radius:10px;font-size:16px;
-  background:rgba(233,200,138,.10);border:1px solid rgba(233,200,138,.34);color:#E9C88A;opacity:1}
-#s-reader .pg-btn:disabled{opacity:.3}
-#s-reader .pg-edge{bottom:44px}
-
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VFVWMQTDBZ"></script>
 <script>
@@ -2332,7 +2256,7 @@ setTimeout(function () {
       <input id="surahSearch" type="text" inputmode="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off">
     </div>
     <div class="surah-list" id="surahList"></div>
-    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com. الخط: KFGQPC Uthmanic Script HAFS — مجمع الملك فهد لطباعة المصحف الشريف.</div>
+    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com.</div>
   </section>
 
   <!-- ===================== READER ===================== -->
@@ -3648,36 +3572,30 @@ window.__D2=null;window.__DM2=null;</script>
     for (var k2 in M.rub) rubBy[M.rub[k2]] = +k2;
     M.sajda.forEach(function (x) { sajBy[x.k] = x.o; });
 
-    var top = '', body = '', s = start.s, a = start.a, lastS = 0, guard = 0;
+    var body = '', s = start.s, a = start.a, lastS = 0, guard = 0;
     while ((s < end.s || (s === end.s && a < end.a)) && guard++ < 400) {
       var su = (window.__SURA ? window.__SURA(s) : D.quran.surahs[s - 1]), key = s + ':' + a;
       if (a === 1 && s !== lastS) {
         var jz = juzBy[key];
-        var band = '<div class="ms-band"><span class="ms-orn"></span><span class="ms-title">سورة ' + su.name +
+        body += '<div class="ms-band"><span class="ms-orn"></span><span class="ms-title">سورة ' + su.name +
           '</span><span class="ms-orn"></span></div><div class="ms-meta">' + su.type + ' · ' + arNum(su.count) +
           ' آية' + (jz ? ' · الجزء ' + arNum(jz) : '') + '</div>';
-        var bas = (s !== 1 && s !== 9) ? '<span class="basmala-ms">' + (window.__BASMALA || D.quran.basmala) + '</span>' : '';
-        if (lastS === 0) top = band + bas; else body += band + bas;
+        if (s !== 1 && s !== 9) body += '<span class="basmala-ms">' + (window.__BASMALA || D.quran.basmala) + '</span>';
         lastS = s;
       }
       if (juzBy[key] && a !== 1) body += '<div class="ms-juz">الجزء ' + arNum(juzBy[key]) + '</div>';
       else if (rubBy[key] && a !== 1) body += '<span class="ms-rub">۞</span>';
-      var vt = String(window.__VERSE ? window.__VERSE(s, a) : su.ayahs[a - 1]);
-      var sp = vt.lastIndexOf(' ');
-      var vh = sp > 0 ? vt.slice(0, sp + 1) : '', vtail = sp > 0 ? vt.slice(sp + 1) : vt;
-      body += '<span class="v" data-s="' + s + '" data-ayah="' + a + '">' + vh +
-        '<span class="tail">' + vtail + '<span class="rosette"><b>' + arNum(a) + '</b></span></span>' +
+      body += '<span class="v" data-s="' + s + '" data-ayah="' + a + '">' + (window.__VERSE ? window.__VERSE(s, a) : su.ayahs[a - 1]) +
+        '<span class="rosette"><b>' + arNum(a) + '</b></span>' +
         (sajBy[key] !== undefined ? '<span class="sajda-mark">سجدة</span>' : '') + ' </span>';
       a++;
       if (a > su.count) { s++; a = 1; }
     }
-    return '<div class="ms-sheet"><div class="ms-frame">' +
-      '<span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>' +
-      (top ? '<div class="ms-top">' + top + '</div>' : '') +
-      '<div class="ms-text">' + body + '</div>' +
-      '<div class="ms-foot"><span>' + arNum(p) + '</span></div>' +
-      '</div></div><span class="curl"></span>';
+    return '<div class="ms-frame"><span class="cnr tl"></span><span class="cnr tr"></span>' +
+      '<span class="cnr bl"></span><span class="cnr br"></span>' +
+      '<div class="ms-text">' + body + '</div><div class="ms-foot">' + arNum(p) + '</div></div><span class="curl"></span>';
   }
+
   var MS_SIZE = 0;
   function fitSizeFor(el) {
     var hi = 34, lo = 9.5, best = lo, i, mid;
@@ -3698,184 +3616,37 @@ window.__D2=null;window.__DM2=null;</script>
       return b.height || 0;
     } catch (e) { return 0; }
   }
-  /* ---- one 15-line grid per page, fitted once and remembered ---- */
-  var FITCACHE = {}, CAPCACHE = {}, GRID = 15, FIT_VER = 'v75';
-  function fsValNow() { var v = (window.__fsVal ? window.__fsVal() : 1) || 1; return v > 0 ? v : 1; }
-  function gridRows() { return Math.max(9, Math.round(GRID / fsValNow())); }
-  function fitKey(p, w, h) { return FIT_VER + '|' + p + '|' + Math.round(w) + 'x' + Math.round(h) + '|' + gridRows(); }
-
-  /* the font decides the metrics: measure only after it is really loaded */
-  var HAFS_READY = false;
-  function loadHafs(cb) {
-    if (!document.fonts || !document.fonts.load) { HAFS_READY = true; if (cb) cb(); return; }
-    document.fonts.load('20px "KFGQPC Hafs"').then(function () {
-      document.fonts.ready.then(function () {
-        HAFS_READY = true; FITCACHE = {};
-        if (cb) cb();
-      });
-    }).catch(function () { HAFS_READY = true; if (cb) cb(); });
-  }
-  loadHafs(function () {
-    var r = document.getElementById('s-reader');
-    if (r && r.classList.contains('active')) renderPager(curPage);
-  });
-
-  /* fit the text into `rows` rows of H px. Letters grow only as far as `cap`,
-     the rest of the slack goes into leading, and whatever is left over is
-     centred vertically so a short page still sits like a printed page. */
-  /* where the last line actually ends, measured from the top of the text box */
-  function contentBottom(el) {
-    try {
-      var last = el.lastElementChild || el;
-      var r = last.getBoundingClientRect(), b = el.getBoundingClientRect();
-      return r.bottom - b.top - (parseFloat(getComputedStyle(el).paddingTop) || 0);
-    } catch (e) { return textHeight(el); }
-  }
-  function fitText(el, H, cap) {
-    if (!el || !H || H < 40) return { font: 0, lines: 0, lh: 0, pad: 0 };
-    var rows = gridRows(), lh = H / rows, lo = 7, hi = cap || 44, best = lo, it, mid, n;
-    el.style.paddingTop = '0px';
-    el.style.lineHeight = lh.toFixed(3) + 'px';
-    for (it = 0; it < 13; it++) {
-      mid = (lo + hi) / 2;
-      el.style.fontSize = mid.toFixed(2) + 'px';
-      if (contentBottom(el) <= H - 1) { best = mid; lo = mid; } else hi = mid;
+  function fitPage(el) {
+    if (!el) return;
+    var FS = (window.__fsVal ? window.__fsVal() : 1) || 1;
+    var base = (MS_SIZE || 20) * FS;
+    el.style.lineHeight = '';
+    el.style.fontSize = base + 'px';
+    if (el.scrollHeight > el.clientHeight + 1) {
+      if (FS > 1.001) { el.classList.add('fs-zoom'); return; }
+      var s2 = fitSizeFor(el);
+      el.style.fontSize = Math.floor(s2 * 10) / 10 + 'px';
+      if (el.scrollHeight > el.clientHeight + 1) el.style.fontSize = '9.5px';
     }
-    el.style.fontSize = best.toFixed(2) + 'px';
-    n = Math.max(1, Math.round(contentBottom(el) / lh));
-    if (n > rows) { el.style.fontSize = (best * 0.94).toFixed(2) + 'px'; n = Math.max(1, Math.round(contentBottom(el) / lh)); }
-    if (n < rows) {
-      var lh2 = H / n, guard = 0;
-      el.style.lineHeight = lh2.toFixed(3) + 'px';
-      while (contentBottom(el) > H - 1 && guard++ < 8) { lh2 *= 0.985; el.style.lineHeight = lh2.toFixed(3) + 'px'; }
+    el.classList.remove('fs-zoom');
+    /* a printed mushaf page is full to the bottom: spread the lines (and, on sparse
+       pages, grow the letters a little) instead of leaving a gap */
+    var avail = el.clientHeight;
+    var size = base;
+    for (var pass = 0; pass < 7; pass++) {
+      el.style.lineHeight = '';
+      var h = textHeight(el);
+      if (h <= 40 || avail <= 40) break;
+      var k = Math.min(2.0, avail / h);
+      if (k > 1.03) el.style.lineHeight = (2.02 * k).toFixed(3);
+      if (el.scrollHeight > el.clientHeight + 1) { el.style.lineHeight = ''; break; }
+      if (textHeight(el) >= avail * 0.9) break;
+      var next = Math.min(base * 1.28, size * 1.06);
+      if (next <= size + 0.05) break;
+      size = next;
+      el.style.fontSize = size.toFixed(2) + 'px';
     }
-    var h = Math.min(H, n * parseFloat(el.style.lineHeight));
-    var pad = Math.max(0, Math.round((H - h) * 0.42));
-    if (pad > 0) el.style.paddingTop = pad + 'px';
-    return { font: best, lines: n, lh: parseFloat(el.style.lineHeight), pad: pad };
   }
-  function probeEl() {
-    var pager = document.getElementById('pager');
-    if (!pager) return null;
-    var probe = document.getElementById('msProbe');
-    if (!probe) {
-      probe = document.createElement('div'); probe.id = 'msProbe'; probe.className = 'page';
-      probe.style.visibility = 'hidden'; probe.style.pointerEvents = 'none'; probe.style.zIndex = '-1';
-      pager.appendChild(probe);
-    }
-    return probe;
-  }
-  function probeFit(p, W, H, cap) {
-    var probe = probeEl();
-    if (!probe) return null;
-    probe.innerHTML = htmlFor(p);
-    var t = probe.querySelector('.ms-text');
-    if (!t) return null;
-    t.style.width = W + 'px'; t.style.height = H + 'px';
-    return fitText(t, H, cap);
-  }
-  /* the letters never grow past 1.55x of what the busiest page needs */
-  function fontCap(W, H) {
-    var k = Math.round(W) + 'x' + Math.round(H);
-    if (CAPCACHE[k]) return CAPCACHE[k];
-    var base = 18;
-    try { var r = probeFit(densestPage(), W, H, 60); if (r && r.font) base = r.font; } catch (e) { }
-    var cap = Math.min(46, Math.max(15, base * 2.2));
-    CAPCACHE[k] = cap;
-    return cap;
-  }
-
-  /* the page box only changes on resize, so remember it instead of reading layout
-     on every flip (a layout read here is what made the flip feel heavy) */
-  var BOX = { w: 0, hTop: 0, hPlain: 0 };
-  function resetBox() { BOX.w = 0; BOX.hTop = 0; BOX.hPlain = 0; }
-  /* fast path: a page we have already fitted needs no layout at all */
-  function applyCachedFit(el, p) {
-    var t = el && el.querySelector('.ms-text');
-    if (!t || !BOX.w) return false;
-    var H = el.querySelector('.ms-top') ? BOX.hTop : BOX.hPlain;
-    if (!H || H < 100) return false;
-    var c = FITCACHE[fitKey(p, BOX.w, H)];
-    if (!c) return false;
-    t.style.fontSize = c.f + 'px'; t.style.lineHeight = c.lh + 'px'; t.style.paddingTop = c.pad + 'px';
-    t.classList.toggle('loose', !!c.loose);
-    return true;
-  }
-  function applyFit(el, p) {
-    var t = el && el.querySelector('.ms-text');
-    if (!t) return;
-    var hasTop = !!el.querySelector('.ms-top');
-    var W = BOX.w, H = hasTop ? BOX.hTop : BOX.hPlain;
-    if (!W || !H || H < 100) {
-      var w0 = t.clientWidth, h0 = t.clientHeight;
-      if (h0 >= 100) {
-        W = w0; H = h0;
-        BOX.w = w0; if (hasTop) BOX.hTop = h0; else BOX.hPlain = h0;
-      } else { return false; }
-    }
-    var key = fitKey(p, W, H), c = FITCACHE[key];
-    if (c) { t.style.fontSize = c.f + 'px'; t.style.lineHeight = c.lh + 'px'; t.style.paddingTop = c.pad + 'px'; t.classList.toggle('loose', !!c.loose); return true; }
-    var cp = fontCap(W, H);
-    var r = fitText(t, H, cp);
-    t.classList.toggle('loose', r.font > cp * 0.92);
-    FITCACHE[key] = { f: r.font, lh: r.lh, pad: r.pad, lines: r.lines, loose: r.font > cp * 0.92 };
-    return true;
-  }
-  /* last word: the page that is really on screen must not clip a line */
-  function verifyFit(el, p) {
-    var t = el && el.querySelector('.ms-text');
-    if (!t || !t.clientHeight) return;
-    var H = t.clientHeight;
-    if (contentBottom(t) <= H + 1) return;
-    var r = fitText(t, H, fontCap(t.clientWidth, H));
-    if (el.querySelector('.ms-top')) BOX.hTop = H; else BOX.hPlain = H;
-    if (BOX.w) FITCACHE[fitKey(p, BOX.w, H)] = { f: r.font, lh: r.lh, pad: r.pad, lines: r.lines, loose: false };
-    t.classList.toggle('loose', r.font > fontCap(t.clientWidth, H) * 0.92);
-  }
-  /* keep the markup of the pages around the current one so a flip only moves nodes */
-  var HTMLC = {}, HTMLN = 0;
-  function htmlFor(p) {
-    if (HTMLC[p]) return HTMLC[p];
-    var h = pageHTML(p);
-    HTMLC[p] = h; HTMLN++;
-    if (HTMLN > 14) {
-      var ks = Object.keys(HTMLC);
-      for (var i = 0; i < ks.length && HTMLN > 8; i++) { if (+ks[i] !== p) { delete HTMLC[ks[i]]; HTMLN--; } }
-    }
-    return h;
-  }
-  /* warm the neighbouring pages while the finger is still */
-  var WARM = 0;
-  function warm(p) {
-    if (p < 1 || p > 604) return;
-    var pager = document.getElementById('pager'), ref = pager && pager.querySelector('.page.on');
-    if (!ref) return;
-    var rt = ref.querySelector('.ms-text');
-    if (!rt || !BOX.w) return;
-    var probeHasTop = bandLookup()[p] === true;
-    var W = BOX.w, H = probeHasTop ? BOX.hTop : BOX.hPlain;
-    if (!H || H < 100) return;
-    var key = fitKey(p, W, H);
-    if (FITCACHE[key]) return;
-    htmlFor(p);
-    var r = probeFit(p, W, H, fontCap(W, H));
-    if (r && r.font) FITCACHE[key] = { f: r.font, lh: r.lh, pad: r.pad, lines: r.lines, loose: r.font > fontCap(W, H) * 0.92 };
-  }
-  var PROBE_TOP = null;
-  function bandLookup() {
-    if (PROBE_TOP) return PROBE_TOP;
-    PROBE_TOP = {};
-    try {
-      buildPages();
-      for (var q = 1; q <= 604; q++) PROBE_TOP[q] = (PAGE_START[q] && PAGE_START[q].a === 1) ? true : false;
-    } catch (e) { PROBE_TOP = {}; }
-    return PROBE_TOP;
-  }
-  function warmSoon(p) {
-    clearTimeout(WARM);
-    WARM = setTimeout(function () { warm(p + 1); warm(p - 1); }, 90);
-  }
-  function fitPage(el) { if (el) fitText(el, el.clientHeight, fontCap(el.clientWidth, el.clientHeight)); }
   function densestPage() {
     buildPages();
     var best = 1, maxc = -1;
@@ -3891,12 +3662,23 @@ window.__D2=null;window.__DM2=null;</script>
     }
     return best;
   }
-  function measureMushafSize(pager) { MS_SIZE = 1; return MS_SIZE; }
+  function measureMushafSize(pager) {
+    if (!pager || !pager.clientHeight) return 0;
+    try {
+      var el0 = pageEl(densestPage());
+      pager.innerHTML = '';
+      pager.appendChild(el0);
+      var t = el0.querySelector('.ms-text');
+      var sz = fitSizeFor(t);
+      MS_SIZE = Math.max(11, Math.floor(sz * 10) / 10);
+    } catch (e) { MS_SIZE = 18; }
+    return MS_SIZE;
+  }
 
   function pageEl(p) {
     var d = document.createElement('div');
     d.className = 'page';
-    d.innerHTML = htmlFor(p) + '<span class="shade"></span>';
+    d.innerHTML = pageHTML(p) + '<span class="shade"></span>';
     return d;
   }
 
@@ -3924,60 +3706,33 @@ window.__D2=null;window.__DM2=null;</script>
     if (b2) b2.disabled = curPage >= 604;
   }
 
-  window.__aqRefit = function () { try { FITCACHE = {}; renderPager(curPage); } catch (e) { } };
+  window.__aqRefit = function () { try { MS_SIZE = 0; renderPager(curPage); } catch (e) { } };
   /* one place that draws a page and the header for it, from curPage alone */
-  var FLIP_MS = 190;
-  function reducedMotion() {
-    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
-  }
-  function slide(prev, el, dir) {
-    /* compositor only: two layers, transform + opacity, nothing else moves */
-    el.style.transform = 'translateX(' + (-dir * 11) + '%)';
-    el.style.opacity = '0';
-    el.style.zIndex = '3';
-    prev.style.zIndex = '2';
-    el.style.transition = prev.style.transition =
-      'transform ' + FLIP_MS + 'ms cubic-bezier(.22,.61,.36,1),opacity ' + FLIP_MS + 'ms linear';
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        el.style.transform = 'translateX(0)';
-        el.style.opacity = '1';
-        prev.style.transform = 'translateX(' + (dir * 9) + '%)';
-        prev.style.opacity = '0';
-      });
-    });
-    setTimeout(function () {
-      var all = document.querySelectorAll('#pager .page'), keep = document.querySelector('#pager .page.on') || el;
-      for (var i = 0; i < all.length; i++) {
-        var q = all[i];
-        if (q !== keep && q.id !== 'msProbe' && q.parentNode) q.parentNode.removeChild(q);
-      }
-      el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; el.style.zIndex = '';
-    }, FLIP_MS + 40);
-  }
   function paintPage(p, opts) {
     buildPages();
     var pager = document.getElementById('pager');
     if (!pager) return;
+    if (!MS_SIZE) measureMushafSize(pager);
     if (!opts || !opts.force) {
       if (p === curPage && pager.querySelector('.page')) { updateBar(); return; }
     }
-    var dir = p > curPage ? 1 : -1;
-    var prev = null, all = pager.querySelectorAll('.page');
-    for (var q = all.length - 1; q >= 0; q--) { if (all[q].id !== 'msProbe') { prev = all[q]; break; } }
-    var el = document.createElement('div');
-    el.className = 'page on';
-    el.innerHTML = htmlFor(p);
-    var fitted = applyCachedFit(el, p);
+    var prev = pager.querySelector('.page');
+    var el = pageEl(p);
+    pager.innerHTML = '';
     pager.appendChild(el);
-    if (!fitted) applyFit(el, p);
-    verifyFit(el, p);
-    if (prev) prev.classList.remove('on');
+    fitPage(el.querySelector('.ms-text'));
     curPage = p;
     updateBar();
-    if (prev && !(opts && opts.instant) && !reducedMotion()) slide(prev, el, dir);
-    else if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
-    warmSoon(p);
+    if (prev && !(opts && opts.instant)) {
+      var still = false;
+      try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
+      if (!still) {
+        try {
+          el.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }],
+            { duration: 200, easing: 'cubic-bezier(.3,.6,.3,1)' });
+        } catch (e) { }
+      }
+    }
     try { rustle(false); } catch (e) { }
   }
   function renderPager(p) {
@@ -3995,8 +3750,10 @@ window.__D2=null;window.__DM2=null;</script>
     var pr = document.getElementById('pager');
     function sizePager() {
       if (!pr) return;
+      pr.style.height = '';
+      if (!MS_SIZE) { measureMushafSize(pr); renderPager(curPage); }
       var t = pr.querySelector('.ms-text');
-      if (t) applyFit(pr.querySelector('.page'), curPage);
+      if (t) { t.style.fontSize = ''; fitPage(t); }
     }
     sizePager();
     setTimeout(sizePager, 60);
@@ -4005,7 +3762,10 @@ window.__D2=null;window.__DM2=null;</script>
       window.addEventListener('resize', function () {
         var p2 = document.getElementById('pager');
         if (!p2) return;
-        FITCACHE = {}; resetBox(); renderPager(curPage);
+        p2.style.height = '';
+        MS_SIZE = 0; measureMushafSize(p2); renderPager(curPage);
+        var t2 = p2.querySelector('.ms-text');
+        if (t2) { t2.style.fontSize = ''; fitPage(t2); }
       });
     }
     if (highlight) {
@@ -4046,7 +3806,6 @@ window.__D2=null;window.__DM2=null;</script>
       var buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0), lp = 0, lp2 = 0, lp3 = 0;
       for (var i = 0; i < n; i++) {
         var t = i / n;
-        /* fast soft attack, quick even decay: the sound of paper sliding */
         var env = Math.min(1, t / 0.12) * Math.pow(1 - t, 2.1);
         var w = Math.random() * 2 - 1;
         lp = lp * 0.55 + w * 0.45;
@@ -6175,18 +5934,6 @@ window.__D2=null;window.__DM2=null;</script>
       window.DATA = d;
       D = d;
       D.tafsir = {};
-      /* خمس علامات بيرسمها خط المجمع دايرة سودة كبيرة وبتفصل الكلمة (عرضها ٠٫٧ من حجم
-         الخط في الملف) — مالهاش معنى في التلاوة، فبتتشال من النص المعروض بس.
-         ملف quran.json نفسه بيفضل زي ما هو بالرسم العثماني الكامل. */
-      try {
-        var __dropMarks = /[\u06DF\u06E0\u06E3\u06EA\u06EB\u06EC\u06ED]/g;
-        if (D.quran && D.quran.surahs) {
-          D.quran.surahs.forEach(function (su) {
-            for (var qi = 0; qi < su.ayahs.length; qi++) su.ayahs[qi] = su.ayahs[qi].replace(__dropMarks, '');
-          });
-        }
-        if (D.quran && D.quran.basmala) D.quran.basmala = D.quran.basmala.replace(__dropMarks, '');
-      } catch (e) { }
       try {
         boot();
       } catch (err) {
@@ -7614,7 +7361,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v83';
+  var APP_VERSION = 'v84';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -7628,7 +7375,6 @@ window.__D2=null;window.__DM2=null;</script>
         go();
       })();
     });
-    /* a new service worker taking over means a new build is live: load it once */
     if ('serviceWorker' in navigator) {
       var hadCtl = !!navigator.serviceWorker.controller, reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
