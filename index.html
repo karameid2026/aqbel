@@ -7776,6 +7776,7 @@ window.__D2=null;window.__DM2=null;</script>
     if (btn) { btn.textContent = '⏳'; btn.classList.remove('on'); }
     /* لو قناة الصوت في المتصفح مفتوحة (زي الأذان) نشغّل من خلالها */
     try {
+      try { adUnlockAudio(); } catch (e) { }
       if (window.AD && AD.ctx && AD.ctx.state === 'running') {
         var src = item.a;
         fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
@@ -8429,7 +8430,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v107';
+  var APP_VERSION = 'v108';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
