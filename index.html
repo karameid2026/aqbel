@@ -1869,7 +1869,7 @@ body.in-reader .inst-bar{display:none}
 .vol-grid{padding-bottom:90px}
 
 /* ===== v74 — the reading screen is a printed mushaf page ===== */
-@font-face{font-family:"Amiri Quran";src:url("fonts/amiri-quran.woff2") format("woff2");
+@font-face{font-family:"KFGQPC Hafs";src:url("fonts/kfgqpc-hafs.otf") format("opentype");
   font-weight:400;font-style:normal;font-display:swap}
 
 #s-reader.active{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;overflow:hidden;
@@ -1916,7 +1916,7 @@ body.in-reader .inst-bar{display:none}
 
 /* the 15-line text block */
 #s-reader .ms-text{flex:1 1 auto;min-height:0;overflow:hidden;
-  font-family:"Amiri Quran","Scheherazade","Amiri",serif;font-weight:400;
+  font-family:"KFGQPC Hafs","Scheherazade","Amiri",serif;font-weight:400;
   color:#16261C;text-align:justify;text-align-last:center;text-justify:inter-word;
   -webkit-font-feature-settings:"liga" 1,"calt" 1;font-feature-settings:"liga" 1,"calt" 1;
   font-kerning:normal;letter-spacing:0;word-spacing:0}
@@ -2332,7 +2332,7 @@ setTimeout(function () {
       <input id="surahSearch" type="text" inputmode="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off">
     </div>
     <div class="surah-list" id="surahList"></div>
-    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com. الخط: Amiri Quran — خط مصحفي مجاني (SIL OFL) متوافق مع الرسم العثماني.</div>
+    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com. الخط: KFGQPC Uthmanic Script HAFS — مجمع الملك فهد لطباعة المصحف الشريف.</div>
   </section>
 
   <!-- ===================== READER ===================== -->
@@ -3699,7 +3699,7 @@ window.__D2=null;window.__DM2=null;</script>
   var HAFS_READY = false;
   function loadHafs(cb) {
     if (!document.fonts || !document.fonts.load) { HAFS_READY = true; if (cb) cb(); return; }
-    document.fonts.load('20px "Amiri Quran"').then(function () {
+    document.fonts.load('20px "KFGQPC Hafs"').then(function () {
       document.fonts.ready.then(function () {
         HAFS_READY = true; FITCACHE = {};
         if (cb) cb();
@@ -6166,6 +6166,18 @@ window.__D2=null;window.__DM2=null;</script>
       window.DATA = d;
       D = d;
       D.tafsir = {};
+      /* خمس علامات بيرسمها خط المجمع دايرة سودة كبيرة وبتفصل الكلمة (عرضها ٠٫٧ من حجم
+         الخط في الملف) — مالهاش معنى في التلاوة، فبتتشال من النص المعروض بس.
+         ملف quran.json نفسه بيفضل زي ما هو بالرسم العثماني الكامل. */
+      try {
+        var __dropMarks = /[\u06DF\u06E3\u06EA\u06EB\u06ED]/g;
+        if (D.quran && D.quran.surahs) {
+          D.quran.surahs.forEach(function (su) {
+            for (var qi = 0; qi < su.ayahs.length; qi++) su.ayahs[qi] = su.ayahs[qi].replace(__dropMarks, '');
+          });
+        }
+        if (D.quran && D.quran.basmala) D.quran.basmala = D.quran.basmala.replace(__dropMarks, '');
+      } catch (e) { }
       try {
         boot();
       } catch (err) {
