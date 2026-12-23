@@ -7768,38 +7768,70 @@ window.__D2=null;window.__DM2=null;</script>
     if (play) play.hidden = !(AQR.mode === 'sound' && item.a);
   }
 
-  function aqrPlayCurrent() {
+  function aqrIsPlaying() {
+    try {
+      if (window.AD && AD.aqrNode) return true;
+      if (aqrSnd && !aqrSnd.paused && aqrSnd.currentTime > 0) return true;
+    } catch (e) { }
+    return false;
+  }
+
+  /* نفس قناة الأذان: adPrime() بيفتح الصوت، وبعدين فك الترميز وشغّل من الـAudioContext */
+  function aqrPlayViaCtx(item) {
+    return adPrime().then(function () {
+      if (!AD.ctx || AD.ctx.state !== 'running') throw new Error('ctx-suspended');
+      return fetch(item.a).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (b) {
+        return new Promise(function (res, rej) { AD.ctx.decodeAudioData(b, res, rej); });
+      }).then(function (buf) {
+        if (aqrCur !== item) return false;
+        try { if (AD.aqrNode) AD.aqrNode.stop(0); } catch (e) { }
+        if (aqrSnd) { try { aqrSnd.pause(); } catch (e) { } aqrSnd = null; }
+        var node = AD.ctx.createBufferSource();
+        node.buffer = buf;
+        node.connect(AD.ctx.destination);
+        AD.aqrNode = node;
+        node.onended = function () {
+          if (AD.aqrNode !== node) return;
+          AD.aqrNode = null;
+          var b2 = document.getElementById('aqrPlay');
+          if (b2) { b2.classList.remove('on'); b2.textContent = '▶'; }
+        };
+        node.start(0);
+        var btn = document.getElementById('aqrPlay');
+        if (btn) { btn.classList.add('on'); btn.textContent = '❙❙'; }
+        return true;
+      });
+    });
+  }
+
+  var aqrStarting = false;
+  function aqrTryPlay() {
     var item = aqrCur;
     var btn = document.getElementById('aqrPlay');
-    if (!item || !item.a) { toast('الذكر ده مفيش له تسجيل — النص بس'); return; }
-    if (aqrSnd && !aqrSnd.paused) { aqrStopSound(); return; }
+    if (!item || !item.a) { toast('الذكر ده مفيش له تسجيل — النص بس'); return Promise.resolve(false); }
+    if (aqrIsPlaying()) return Promise.resolve(true);
+    if (aqrStarting) return Promise.resolve(false);
+    aqrStarting = true;
     if (btn) { btn.textContent = '⏳'; btn.classList.remove('on'); }
-    /* لو قناة الصوت في المتصفح مفتوحة (زي الأذان) نشغّل من خلالها */
-    try {
-      try { adUnlockAudio(); } catch (e) { }
-      if (window.AD && AD.ctx && AD.ctx.state === 'running') {
-        var src = item.a;
-        fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
-          return new Promise(function (res, rej) { AD.ctx.decodeAudioData(b, res, rej); });
-        }).then(function (buf) {
-          if (aqrCur !== item) return;
-          if (aqrSnd) { try { aqrSnd.pause(); } catch (e) { } aqrSnd = null; }
-          var node = AD.ctx.createBufferSource();
-          node.buffer = buf;
-          node.connect(AD.ctx.destination);
-          AD.aqrNode = node;
-          node.onended = function () {
-            if (AD.aqrNode !== node) return;
-            var b2 = document.getElementById('aqrPlay');
-            if (b2) { b2.classList.remove('on'); b2.textContent = '▶'; }
-          };
-          node.start(0);
-          if (btn) { btn.classList.add('on'); btn.textContent = '❙❙'; }
-        }).catch(function () { aqrFallbackAudio(item); });
-        return;
-      }
-    } catch (e) { }
-    aqrFallbackAudio(item);
+    return aqrPlayViaCtx(item).then(function (ok) {
+      aqrStarting = false;
+      return !!ok;
+    })['catch'](function () {
+      aqrStarting = false;
+      /* المسار الاحتياطي: عنصر صوت عادي (بيرفع رسالة واضحة لو المتصفح رفض) */
+      aqrFallbackAudio(item);
+      return false;
+    });
+  }
+
+  function aqrPlayCurrent() {
+    var item = aqrCur;
+    if (!item || !item.a) { toast('الذكر ده مفيش له تسجيل — النص بس'); return; }
+    if (aqrIsPlaying()) { aqrStopSound(); return; }
+    aqrTryPlay();
   }
 
   function aqrFallbackAudio(item) {
@@ -8124,12 +8156,18 @@ window.__D2=null;window.__DM2=null;</script>
     /* كارت الذكر اللي بيتفتح من إشعار: يشغّل الصوت لوحده، والزرار احتياطي */
     function aqrOpenFromNotification() {
       try { aqrShow({ autoplay: false }); } catch (e) { return; }
-      var delays = [0, 150, 400, 800, 1400, 2200, 3200];
+      var delays = [0, 150, 400, 800, 1400, 2200, 3200, 4200];
       delays.forEach(function (d) {
         setTimeout(function () {
-          if (aqrSnd && !aqrSnd.paused) return;
-          try { aqrPlayCurrent(); } catch (e) { }
+          if (aqrIsPlaying()) return;
+          try { aqrTryPlay(); } catch (e) { }
         }, d);
+      });
+      /* أي إشارة إن الصفحة بقت نشطة = محاولة كمان */
+      ['visibilitychange', 'focus', 'pageshow'].forEach(function (ev) {
+        try {
+          window.addEventListener(ev, function () { if (!aqrIsPlaying()) { try { aqrTryPlay(); } catch (e) { } } }, { once: true });
+        } catch (e) { }
       });
     }
     var adBigBtn = document.getElementById('adBig');
@@ -8430,7 +8468,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v108';
+  var APP_VERSION = 'v109';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
