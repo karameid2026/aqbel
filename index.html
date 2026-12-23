@@ -7860,6 +7860,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
 
   (function pnInit() {
+    function bind() {
     var go = document.getElementById('pnGo');
     var x = document.getElementById('pnX');
     if (go) go.addEventListener('click', function () {
@@ -7871,17 +7872,24 @@ window.__D2=null;window.__DM2=null;</script>
       });
     });
     if (x) x.addEventListener('click', function () { pnSetAsked(); pnHide(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
     /* first visit: ask once, quietly, after the app has settled */
     setTimeout(function () { pnMaybeAsk(0); }, 3200);
   })();
 
   (function adhanPushInit() {
+    function bind() {
     var el = document.getElementById('adhanEnable');
     if (!el) return;
     el.addEventListener('change', function () {
       if (el.checked) pushEnable().then(function () { setTimeout(function () { try { pushSync(); } catch (e) { } }, 800); });
       else setTimeout(function () { try { pushSync(); } catch (e) { } }, 500);
     });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
   })();
 
   (function aqrInit() {
@@ -8232,7 +8240,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v97';
+  var APP_VERSION = 'v98';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
