@@ -7563,6 +7563,95 @@ window.__D2=null;window.__DM2=null;</script>
     return item;
   }
 
+
+  /* ---------- إشعارات الويب: التذكير يوصل والتطبيق مقفول ---------- */
+  var PUSH_API = 'https://aqbel-push.karameid2026.workers.dev';
+  var PUSH_KEY = 'BPSK6mKdjkFlgbtWhB059LLWREG4SNQULe-QFHYhXEVF2YK948o-00zdo_r-2JZzh21mpdH9x6dIMiDJg0V4DKg';
+  var PUSH_ID = 'aqbel.push.id';
+  var pushLast = 0;
+
+  function pushSupported() {
+    return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window) && location.protocol === 'https:';
+  }
+  function pushKeyBytes() {
+    var t = PUSH_KEY.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var bin = atob(t), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function pushItems() {
+    var pool = aqrPool();
+    if (!pool.length) return [];
+    var byId = {};
+    for (var i = 0; i < pool.length; i++) byId[pool[i].i] = pool[i];
+    var order = AQR.order.slice(AQR.pos).concat(AQR.order.slice(0, AQR.pos));
+    var out = [];
+    for (var j = 0; j < order.length && out.length < 40; j++) {
+      var it = byId[order[j]];
+      if (it) out.push({ t: it.t, b: it.b });
+    }
+    return out;
+  }
+  function pushStoreId(id) { try { if (id) localStorage.setItem(PUSH_ID, id); else localStorage.removeItem(PUSH_ID); } catch (e) { } }
+  function pushGetId() { try { return localStorage.getItem(PUSH_ID) || ''; } catch (e) { return ''; } }
+  function pushBody(sub) {
+    return JSON.stringify({
+      subscription: sub.toJSON(), mins: AQR.mins, kind: AQR.kind,
+      tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), items: pushItems()
+    });
+  }
+  function pushPost(path, body) {
+    return fetch(PUSH_API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body })
+      .then(function (r) { return r.json(); });
+  }
+  function pushSubscribe() {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (cur) {
+        return cur || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() });
+      });
+    });
+  }
+  function pushEnable() {
+    if (!pushSupported()) return Promise.resolve('unsupported');
+    return Notification.requestPermission().then(function (perm) {
+      if (perm !== 'granted') return 'denied';
+      return pushSubscribe().then(function (sub) {
+        return pushPost('/sub', pushBody(sub)).then(function (d) {
+          if (d && d.id) pushStoreId(d.id);
+          return d && d.ok ? 'on' : 'fail';
+        });
+      });
+    }).catch(function () { return 'fail'; });
+  }
+  function pushDisable() {
+    var id = pushGetId();
+    var off = id ? pushPost('/off', JSON.stringify({ id: id })).catch(function () { }) : Promise.resolve();
+    return off.then(function () {
+      pushStoreId('');
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (x) { return x ? x.unsubscribe() : null; });
+      }).catch(function () { });
+    });
+  }
+  function pushSync() {
+    if (!AQR.on) return pushDisable();
+    if (!pushGetId()) return pushEnable();
+    return pushSubscribe().then(function (sub) {
+      return pushPost('/sub', pushBody(sub)).then(function (d) {
+        if (d && d.id) pushStoreId(d.id);
+        return d && d.ok ? 'on' : 'fail';
+      });
+    }).catch(function () { return 'fail'; });
+  }
+  /* refresh the queued text at most every 10 minutes */
+  function pushSyncSoon() {
+    var now = Date.now();
+    if (now - pushLast < 600000) return;
+    pushLast = now;
+    pushSync();
+  }
+
   function aqrTestSec() {
     var n = 0;
     try { n = parseInt(localStorage.getItem('aqbel.reminder.testSec') || '0', 10) || 0; } catch (e) { }
@@ -7722,7 +7811,8 @@ window.__D2=null;window.__DM2=null;</script>
     if (info) {
       var pool = aqrPool().length;
       var withSnd = aqrPool().filter(function (x) { return !!x.a; }).length;
-      info.textContent = 'المجموعة الحالية: ' + arNum(pool) + ' ذكر ودعاء' + (withSnd ? '، منهم ' + arNum(withSnd) + ' بصوت.' : '.');
+      info.textContent = 'المجموعة الحالية: ' + arNum(pool) + ' ذكر ودعاء' + (withSnd ? '، منهم ' + arNum(withSnd) + ' بصوت.' : '.') +
+        (pushSupported() ? (pushGetId() ? ' التذكير بيوصل كإشعار والتطبيق مقفول.' : ' لو دوست تشغيل هيطلب إذن الإشعارات عشان التذكير يوصل والتطبيق مقفول.') : ' على المتصفح ده التذكير بيشتغل والتطبيق مفتوح بس.');
     }
   }
 
@@ -7734,8 +7824,14 @@ window.__D2=null;window.__DM2=null;</script>
       AQR.last = AQR.on ? Date.now() : 0;
       aqrSave();
       aqrPaintSettings();
-      if (AQR.on) toast('التذكير اشتغل — أول تذكير بعد ' + (AQR.mins >= 60 ? arNum(AQR.mins / 60) + ' ساعة' : arNum(AQR.mins) + ' دقيقة'));
-      else { aqrHide(); toast('اتقفل التذكير بالدعاء'); }
+      if (AQR.on) {
+        toast('التذكير اشتغل — أول تذكير بعد ' + (AQR.mins >= 60 ? arNum(AQR.mins / 60) + ' ساعة' : arNum(AQR.mins) + ' دقيقة'));
+        pushEnable().then(function (st) {
+          if (st === 'denied') toast('الإشعارات مقفولة من إعدادات المتصفح — التذكير هيشتغل والتطبيق مفتوح بس');
+          else if (st === 'fail') toast('مقدرتش أسجّل الإشعارات دلوقتي — التذكير هيشتغل والتطبيق مفتوح');
+          aqrPaintSettings();
+        });
+      } else { aqrHide(); pushDisable(); toast('اتقفل التذكير بالدعاء'); }
     });
     var every = document.getElementById('aqrEvery');
     if (every) every.addEventListener('click', function (e) {
@@ -7743,7 +7839,7 @@ window.__D2=null;window.__DM2=null;</script>
       if (!b) return;
       var m = parseInt(b.getAttribute('data-min'), 10);
       if (AQR_MINS.indexOf(m) < 0) return;
-      AQR.mins = m; AQR.last = Date.now(); aqrSave(); aqrPaintSettings();
+      AQR.mins = m; AQR.last = Date.now(); aqrSave(); aqrPaintSettings(); pushSyncSoon();
     });
     var kind = document.getElementById('aqrKind');
     if (kind) kind.addEventListener('click', function (e) {
@@ -7751,7 +7847,7 @@ window.__D2=null;window.__DM2=null;</script>
       if (!b) return;
       var k = b.getAttribute('data-kind');
       if (k !== 'dua' && k !== 'dhikr' && k !== 'both') return;
-      AQR.kind = k; AQR.order = []; AQR.pos = 0; AQR.last = Date.now(); aqrSave(); aqrPaintSettings();
+      AQR.kind = k; AQR.order = []; AQR.pos = 0; AQR.last = Date.now(); aqrSave(); aqrPaintSettings(); pushSyncSoon();
     });
     var mode = document.getElementById('aqrMode');
     if (mode) mode.addEventListener('click', function (e) {
@@ -7783,7 +7879,7 @@ window.__D2=null;window.__DM2=null;</script>
     if (again) again.addEventListener('click', function () { aqrShow({ autoplay: true }); });
     var off = document.getElementById('aqrOff');
     if (off) off.addEventListener('click', function () {
-      AQR.on = false; AQR.last = 0; aqrSave(); aqrPaintSettings(); aqrHide();
+      AQR.on = false; AQR.last = 0; aqrSave(); aqrPaintSettings(); aqrHide(); pushDisable();
       toast('اتقفل التذكير بالدعاء — تقدر تشغله من الإعدادات');
     });
     var play = document.getElementById('aqrPlay');
@@ -7792,8 +7888,9 @@ window.__D2=null;window.__DM2=null;</script>
     aqrPaintSettings();
     setInterval(aqrTick, 1000);
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) aqrPaintSettings();
+      if (!document.hidden) { aqrPaintSettings(); if (AQR.on) pushSyncSoon(); }
     });
+    if (AQR.on && pushGetId()) { pushLast = Date.now(); pushSync(); }
   })();
 
   window.AQBREM = {
@@ -8047,7 +8144,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v91';
+  var APP_VERSION = 'v92';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;

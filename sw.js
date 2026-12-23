@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v92';
+const VERSION = 'v93';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
@@ -39,6 +39,46 @@ self.addEventListener('activate', event => {
       return caches.delete(k);
     }));
     await self.clients.claim();
+  })());
+});
+
+
+/* ---------- push: التذكير يوصل والتطبيق مقفول ---------- */
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; }
+  catch (e) { d = { title: 'تذكير بالدعاء', body: event.data ? event.data.text() : '' }; }
+  const title = d.title || 'تذكير بالدعاء';
+  const opts = {
+    body: d.body || '',
+    icon: new URL('./icons/icon-192.png', base).href,
+    badge: new URL('./icons/icon-192.png', base).href,
+    dir: 'rtl',
+    lang: 'ar',
+    tag: d.tag || 'aqbel-reminder',
+    renotify: false,
+    data: { url: d.url || './' }
+  };
+  event.waitUntil((async () => {
+    try {
+      const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      cs.forEach(c => { try { c.postMessage({ type: 'aqbel-push', title: title, body: opts.body || '' }); } catch (e) { } });
+    } catch (e) { }
+    await self.registration.showNotification(title, opts);
+  })());
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || './', base).href;
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) {
+      if (c.url.indexOf(base.origin + base.pathname) === 0) {
+        try { await c.focus(); return; } catch (e) { }
+      }
+    }
+    await self.clients.openWindow(url);
   })());
 });
 
