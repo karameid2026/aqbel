@@ -7726,6 +7726,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
 
   function aqrStopSound() {
+    try { if (window.AD && AD.aqrNode) { AD.aqrNode.stop(0); AD.aqrNode = null; } } catch (e) { }
     if (aqrSnd) {
       try { aqrSnd.pause(); } catch (e) { }
       aqrSnd = null;
@@ -7773,6 +7774,36 @@ window.__D2=null;window.__DM2=null;</script>
     if (!item || !item.a) { toast('الذكر ده مفيش له تسجيل — النص بس'); return; }
     if (aqrSnd && !aqrSnd.paused) { aqrStopSound(); return; }
     if (btn) { btn.textContent = '⏳'; btn.classList.remove('on'); }
+    /* لو قناة الصوت في المتصفح مفتوحة (زي الأذان) نشغّل من خلالها */
+    try {
+      if (window.AD && AD.ctx && AD.ctx.state === 'running') {
+        var src = item.a;
+        fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+          return new Promise(function (res, rej) { AD.ctx.decodeAudioData(b, res, rej); });
+        }).then(function (buf) {
+          if (aqrCur !== item) return;
+          if (aqrSnd) { try { aqrSnd.pause(); } catch (e) { } aqrSnd = null; }
+          var node = AD.ctx.createBufferSource();
+          node.buffer = buf;
+          node.connect(AD.ctx.destination);
+          AD.aqrNode = node;
+          node.onended = function () {
+            if (AD.aqrNode !== node) return;
+            var b2 = document.getElementById('aqrPlay');
+            if (b2) { b2.classList.remove('on'); b2.textContent = '▶'; }
+          };
+          node.start(0);
+          if (btn) { btn.classList.add('on'); btn.textContent = '❙❙'; }
+        }).catch(function () { aqrFallbackAudio(item); });
+        return;
+      }
+    } catch (e) { }
+    aqrFallbackAudio(item);
+  }
+
+  function aqrFallbackAudio(item) {
+    var btn = document.getElementById('aqrPlay');
+    if (!item || !item.a) return;
     if (!aqrSnd) {
       aqrSnd = new Audio();
       aqrSnd.preload = 'none';
@@ -8398,7 +8429,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v106';
+  var APP_VERSION = 'v107';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
