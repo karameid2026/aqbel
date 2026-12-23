@@ -7906,12 +7906,18 @@ window.__D2=null;window.__DM2=null;</script>
     (function prayerFromPush() {
       var m = /[?&]prayer=([a-z]+)/.exec(location.search || '');
       if (!m) return;
+      window.__prayerFromPush = m[1];
       setTimeout(function () {
         try { go('adhan'); } catch (e) { }
         setTimeout(function () {
           try {
-            if (S.adhanOn && S.adhanType !== 'off' && S.adhanType !== 'notify') adStart(adVoice(S.adhanVoice), 'test');
-            else { var b = document.getElementById('adhanPlayNow'); if (b && !b.hidden) b.click(); }
+            if (S.adhanOn && S.adhanType !== 'off' && S.adhanType !== 'notify') {
+              adStart(adVoice(S.adhanVoice), 'test');
+              /* لو المتصفح منع التشغيل التلقائي، نعرض زرار «شغّل الأذان» بدل ما يفضل ساكت */
+              setTimeout(function () {
+                try { if (!AD.mode) { AD.pending = true; AD.message = 'حان الآن وقت أذان ' + (NAME[window.__prayerFromPush] || '') + ' — دوس تشغيل'; adRender(); } } catch (e) { }
+              }, 1500);
+            } else { var b = document.getElementById('adhanPlayNow'); if (b && !b.hidden) b.click(); }
           } catch (e) { }
         }, 700);
       }, 900);
@@ -8169,7 +8175,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v94';
+  var APP_VERSION = 'v95';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
