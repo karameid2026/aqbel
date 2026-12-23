@@ -2505,6 +2505,15 @@ setTimeout(function () {
         <button data-asr="2">الحنفي</button>
       </div>
     </div>
+
+    <div class="block">
+      <h3>تحديث النسخة</h3>
+      <p class="hint" style="margin:0 0 10px">لو التطبيق بان على شكل قديم أو حاجة مش ظاهرة، دوس هنا: بيمسح النسخة المخزنة على الجهاز وينزّل الجديدة من النت.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" class="mini-btn" id="hardUpdate">تحديث النسخة</button>
+        <span id="appVer" style="font-size:calc(10.5px * var(--fs));color:#9A8A6B;letter-spacing:.4px"></span>
+      </div>
+    </div>
   </section>
 
   <section class="screen" id="s-adhan">
@@ -7605,6 +7614,29 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
+  var APP_VERSION = 'v83';
+  (function () {
+    var vb = document.getElementById('appVer');
+    if (vb) vb.textContent = APP_VERSION;
+    var b = document.getElementById('hardUpdate');
+    if (b) b.addEventListener('click', function () {
+      b.disabled = true; b.textContent = 'بيحدّث…';
+      var go = function () { location.reload(); };
+      (async function () {
+        try { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } catch (e) { }
+        try { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.unregister(); })); } catch (e) { }
+        go();
+      })();
+    });
+    /* a new service worker taking over means a new build is live: load it once */
+    if ('serviceWorker' in navigator) {
+      var hadCtl = !!navigator.serviceWorker.controller, reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadCtl || reloaded) return;
+        reloaded = true; location.reload();
+      });
+    }
+  })();
   if ('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); },{once:true});})();
 </script>
 <script>

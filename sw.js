@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v82';
+const VERSION = 'v83';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
@@ -35,8 +35,7 @@ self.addEventListener('activate', event => {
     const keys = await caches.keys();
     await Promise.all(keys.map(k => {
       if (k === version) return null;
-      if (k.indexOf(prefix) === 0 || k.indexOf(legacy) === 0) return caches.delete(k);
-      return null;
+      return caches.delete(k);
     }));
     await self.clients.claim();
   })());
