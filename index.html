@@ -8012,9 +8012,15 @@ window.__D2=null;window.__DM2=null;</script>
           document.removeEventListener(t, fire, true);
         });
         adUnlockAudio();
-        try { if (AD.mode) adEnd(''); } catch (e) { }
-        try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
-        setTimeout(function () { if (adReallyPlaying()) adBigHide(); }, 1200);
+        if (!adReallyPlaying()) {
+          try { if (AD.mode) adEnd(''); } catch (e) { }
+          try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
+        }
+        var tries = 0;
+        var iv = setInterval(function () {
+          if (adReallyPlaying()) { adBigHide(); clearInterval(iv); }
+          if (++tries > 12) clearInterval(iv);
+        }, 250);
       }
       ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (t) {
         document.addEventListener(t, fire, true);
@@ -8052,12 +8058,17 @@ window.__D2=null;window.__DM2=null;</script>
     var adBigBtn = document.getElementById('adBig');
     if (adBigBtn) adBigBtn.addEventListener('click', function () {
       adUnlockAudio();
+      if (adReallyPlaying()) { adBigHide(); return; }
       try { if (AD.mode) adEnd(''); } catch (e) { }
       try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
-      setTimeout(function () {
-        if (adReallyPlaying()) adBigHide();
-        else toast('الصوت مش شغّال — اتأكد إن صوت الموبايل مفتوح وجرّب تاني');
-      }, 1400);
+      var tries = 0;
+      var iv = setInterval(function () {
+        if (adReallyPlaying()) { adBigHide(); clearInterval(iv); }
+        else if (++tries > 12) {
+          clearInterval(iv);
+          toast('الصوت مش شغّال — اتأكد إن صوت الموبايل مفتوح وجرّب تاني');
+        }
+      }, 250);
     });
     /* أول لمسة في الجلسة تفتح الصوت لأي تشغيل جاي */
     (function primeOnce() {
@@ -8337,7 +8348,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v102';
+  var APP_VERSION = 'v103';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
