@@ -1869,7 +1869,7 @@ body.in-reader .inst-bar{display:none}
 .vol-grid{padding-bottom:90px}
 
 /* ===== v74 — the reading screen is a printed mushaf page ===== */
-@font-face{font-family:"KFGQPC Hafs";src:url("fonts/kfgqpc-hafs.otf") format("opentype");
+@font-face{font-family:"Amiri Quran";src:url("fonts/amiri-quran.woff2") format("woff2");
   font-weight:400;font-style:normal;font-display:swap}
 
 #s-reader.active{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;overflow:hidden;
@@ -1916,7 +1916,7 @@ body.in-reader .inst-bar{display:none}
 
 /* the 15-line text block */
 #s-reader .ms-text{flex:1 1 auto;min-height:0;overflow:hidden;
-  font-family:"KFGQPC Hafs","Scheherazade","Amiri",serif;font-weight:400;
+  font-family:"Amiri Quran","Scheherazade","Amiri",serif;font-weight:400;
   color:#16261C;text-align:justify;text-align-last:center;text-justify:inter-word;
   -webkit-font-feature-settings:"liga" 1,"calt" 1;font-feature-settings:"liga" 1,"calt" 1;
   font-kerning:normal;letter-spacing:0;word-spacing:0}
@@ -2332,7 +2332,7 @@ setTimeout(function () {
       <input id="surahSearch" type="text" inputmode="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off">
     </div>
     <div class="surah-list" id="surahList"></div>
-    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com. الخط: KFGQPC Uthmanic Script HAFS — مجمع الملك فهد لطباعة المصحف الشريف.</div>
+    <div class="note">نص المصحف بالرسم العثماني من مشروع تنزيل، الإصدار ١٫١، وتم التحقق منه آية بآية مقابل نص Quran.com. الخط: Amiri Quran — خط مصحفي مجاني (SIL OFL) متوافق مع الرسم العثماني.</div>
   </section>
 
   <!-- ===================== READER ===================== -->
@@ -2480,6 +2480,8 @@ setTimeout(function () {
 
     <div class="block">
       <h3>الصوت</h3>
+      <label class="ad-toggle"><input type="checkbox" id="pageSoundToggle"><span>صوت تقليب الورق</span></label>
+      <p class="hint" style="margin:6px 0 10px">همسة ورق خفيفة وقت ما تقلب صفحة في المصحف. اقفلها لو بتحب الهدوء.</p>
       <label class="ad-toggle"><input type="checkbox" id="soundToggle"><span>صوت الافتتاح والترحيب</span></label>
       <p class="hint" style="margin:6px 0 0">صوت الترحيب وقت ما تفتح التطبيق.</p>
     </div>
@@ -3697,7 +3699,7 @@ window.__D2=null;window.__DM2=null;</script>
   var HAFS_READY = false;
   function loadHafs(cb) {
     if (!document.fonts || !document.fonts.load) { HAFS_READY = true; if (cb) cb(); return; }
-    document.fonts.load('20px "KFGQPC Hafs"').then(function () {
+    document.fonts.load('20px "Amiri Quran"').then(function () {
       document.fonts.ready.then(function () {
         HAFS_READY = true; FITCACHE = {};
         if (cb) cb();
@@ -3733,7 +3735,11 @@ window.__D2=null;window.__DM2=null;</script>
     el.style.fontSize = best.toFixed(2) + 'px';
     n = Math.max(1, Math.round(contentBottom(el) / lh));
     if (n > rows) { el.style.fontSize = (best * 0.94).toFixed(2) + 'px'; n = Math.max(1, Math.round(contentBottom(el) / lh)); }
-    if (n < rows) el.style.lineHeight = (H / n).toFixed(3) + 'px';
+    if (n < rows) {
+      var lh2 = H / n, guard = 0;
+      el.style.lineHeight = lh2.toFixed(3) + 'px';
+      while (contentBottom(el) > H - 1 && guard++ < 8) { lh2 *= 0.985; el.style.lineHeight = lh2.toFixed(3) + 'px'; }
+    }
     var h = Math.min(H, n * parseFloat(el.style.lineHeight));
     var pad = Math.max(0, Math.round((H - h) * 0.42));
     if (pad > 0) el.style.paddingTop = pad + 'px';
@@ -4007,38 +4013,49 @@ window.__D2=null;window.__DM2=null;</script>
   function openSurah(n) { curSurah = n; openMushaf(pageOfVerse(n, 1)); }
   window.openSurah = openSurah;
 
+  function pageSoundOn() {
+    try { return localStorage.getItem('aqbel_pagesnd') !== '0'; } catch (e) { return true; }
+  }
+  window.__pageSoundOn = pageSoundOn;
+  (function () {
+    var el = document.getElementById('pageSoundToggle');
+    if (!el) return;
+    el.checked = pageSoundOn();
+    el.addEventListener('change', function () {
+      try { localStorage.setItem('aqbel_pagesnd', el.checked ? '1' : '0'); } catch (e) { }
+    });
+  })();
+  /* a sheet of paper, not a bell: short, quiet, band-limited noise */
   function rustle(soft) {
     try {
+      if (!pageSoundOn()) return;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       actx = actx || new AC();
       if (actx.state === 'suspended') actx.resume();
-      var dur = soft ? 0.26 : 0.34, sr = actx.sampleRate, n = Math.floor(sr * dur);
+      var dur = soft ? 0.15 : 0.19, sr = actx.sampleRate, n = Math.floor(sr * dur);
       var buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0), lp = 0, lp2 = 0, lp3 = 0;
       for (var i = 0; i < n; i++) {
         var t = i / n;
-        /* soft bell: slow enough attack that there is no click, long smooth tail */
-        var env = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.85)), 2.4);
-        /* slow wobble so the sheet slides instead of hitting */
-        var wob = 0.82 + 0.18 * Math.sin(t * 6.2832 * 3.2);
+        /* fast soft attack, quick even decay: the sound of paper sliding */
+        var env = Math.min(1, t / 0.12) * Math.pow(1 - t, 2.1);
         var w = Math.random() * 2 - 1;
-        lp = lp * 0.85 + w * 0.15;
-        lp2 = lp2 * 0.93 + lp * 0.07;
-        lp3 = lp3 * 0.70 + lp2 * 0.30;
-        d[i] = lp3 * env * wob;
+        lp = lp * 0.55 + w * 0.45;
+        lp2 = lp2 * 0.72 + lp * 0.28;
+        lp3 = lp3 * 0.55 + lp2 * 0.45;
+        d[i] = lp3 * env * (0.85 + 0.15 * Math.sin(t * 6.2832 * 7.5));
       }
-      /* وحّدنا الذروة الأول عشان الصوت يبقى مسموع من غير ما يبقى حاد */
       var mx = 0;
       for (var k = 0; k < n; k++) { var av = Math.abs(d[k]); if (av > mx) mx = av; }
       if (mx > 0) { var norm = 1 / mx; for (var k2 = 0; k2 < n; k2++) d[k2] *= norm; }
       var src = actx.createBufferSource(); src.buffer = buf;
-      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90;
-      var lpF = actx.createBiquadFilter(); lpF.type = 'lowpass'; lpF.frequency.value = soft ? 1100 : 1500; lpF.Q.value = 0.4;
-      var peak = soft ? 0.13 : 0.18, t0 = actx.currentTime;
+      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700;
+      var lpF = actx.createBiquadFilter(); lpF.type = 'lowpass'; lpF.frequency.value = soft ? 2100 : 2800; lpF.Q.value = 0.5;
+      var peak = soft ? 0.045 : 0.06, t0 = actx.currentTime + 0.01;
       var g = actx.createGain();
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(peak, t0 + 0.06);
-      g.gain.linearRampToValueAtTime(peak * 0.55, t0 + dur * 0.55);
+      g.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+      g.gain.linearRampToValueAtTime(peak * 0.45, t0 + dur * 0.45);
       g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
       src.connect(hp); hp.connect(lpF); lpF.connect(g); g.connect(actx.destination);
       src.start(t0); src.stop(t0 + dur + 0.02);
