@@ -29,5 +29,12 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://karameid2026.github.io/aqbel/manifest.json",
+   "id": "https://karameid2026.github.io/aqbel/"
+  }
  ]
 }

@@ -9,6 +9,8 @@
 .pager-bar b,.pager-bar span{font-size:calc(11px * min(var(--fs), 1.15))}
 .city-chip{font-size:calc(10.5px * min(var(--fs), 1.15))}
 .page.fs-zoom{overflow-y:auto}
+
+.iw-card::-webkit-scrollbar{display:none}
 </style>
 <style id="s2imgbg">.splash{background-color:#07241A}.splash img{background:#07241A}.sp-stage{background-color:#07241A}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1609,66 +1611,76 @@ body.in-reader .nav{display:none}
 .fs-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1}
 .fs-btn .fs-a{font-family:var(--display);font-weight:700;font-size:15px;margin-top:-1px}
 .fs-btn .fs-p{font-size:7.5px;font-weight:600;opacity:.72;letter-spacing:0;margin-top:1px}
-.iw{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:rgba(4,14,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.iw{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(4,14,10,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .iw[hidden]{display:none}
-.iw-card{width:100%;max-width:360px;border-radius:24px;padding:16px 15px 14px;position:relative;
+.iw-card{scrollbar-width:none;width:100%;max-width:352px;border-radius:24px;padding:14px 14px 12px;position:relative;max-height:96vh;overflow-y:auto;
   background:linear-gradient(168deg,#0F3D2B,#07241A 62%);border:1px solid rgba(211,174,104,.55);
   box-shadow:0 26px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(245,224,172,.12)}
-.iw-head{font-family:var(--display);font-weight:700;font-size:19px;color:#FFF6DE;text-align:center}
-.iw-sub{font-size:11.5px;color:rgba(255,246,222,.66);text-align:center;margin-top:4px;line-height:1.7}
-.iw-inapp{margin-top:10px;padding:10px 11px;border-radius:14px;background:rgba(198,161,91,.12);border:1px solid rgba(211,174,104,.4)}
+.iw-head{font-family:var(--display);font-weight:700;font-size:18px;color:#FFF6DE;text-align:center;padding:0 22px}
+.iw-sub{font-size:11px;color:rgba(255,246,222,.62);text-align:center;margin-top:3px}
+.iw-inapp{margin-top:9px;padding:9px 10px;border-radius:13px;background:rgba(198,161,91,.12);border:1px solid rgba(211,174,104,.4)}
 .iw-inapp[hidden]{display:none}
-.iw-inapp .t{font-size:11.5px;color:#FFEFCF;line-height:1.8}
-.iw-inapp .b{display:flex;gap:8px;margin-top:8px}
-.iw-inapp .b button,.iw-inapp .b a{flex:1 1 0;text-align:center;border:0;border-radius:11px;padding:9px 8px;font-size:11.5px;font-weight:700;
+.iw-inapp .t{font-size:11px;color:#FFEFCF;line-height:1.8}
+.iw-inapp .b{display:flex;gap:7px;margin-top:7px}
+.iw-inapp .b button,.iw-inapp .b a{flex:1 1 0;text-align:center;border:0;border-radius:10px;padding:8px 6px;font-size:11px;font-weight:700;
   color:#2A1D06;background:linear-gradient(180deg,#F5E0AC,#D3AE68);text-decoration:none;line-height:1.2}
-.iw-phone{position:relative;margin:14px auto 0;width:100%;max-width:300px;height:250px;border-radius:16px;overflow:hidden;
-  background:#0B1B14;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
-.iw-bar{position:absolute;inset:0 0 auto 0;height:34px;display:flex;align-items:center;gap:6px;padding:0 8px;
+.iw-phone{position:relative;margin:12px auto 0;width:100%;max-width:302px;height:262px;border-radius:15px;overflow:hidden;
+  background:#0B1B14;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 34px rgba(0,0,0,.6);direction:ltr}
+.iw-bar{position:absolute;inset:0 0 auto 0;height:32px;display:flex;align-items:center;gap:7px;padding:0 8px;
   background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.08)}
-.iw-url{flex:1 1 auto;height:16px;border-radius:8px;background:rgba(255,255,255,.12);font-size:8px;color:rgba(255,255,255,.55);
-  display:flex;align-items:center;padding:0 7px;direction:ltr;overflow:hidden;white-space:nowrap}
-.iw-kebab{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;
-  color:#FFF6DE;background:rgba(255,255,255,.08);position:relative}
-.iw-kebab.pulse{animation:iwPulse 1.2s ease-in-out infinite}
-@keyframes iwPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,224,172,.0);background:rgba(255,255,255,.08)}
-  50%{box-shadow:0 0 0 7px rgba(245,224,172,.18);background:rgba(245,224,172,.28)}}
-.iw-ring{position:absolute;top:-3px;right:-3px;width:32px;height:32px;border-radius:50%;border:2px solid rgba(245,224,172,.9);
-  opacity:0;pointer-events:none}
-.iw.s1 .iw-ring{animation:iwRing 1.4s ease-out infinite}
-@keyframes iwRing{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
-.iw-phone.ios .iw-kebab,.iw-phone.samsung .iw-kebab{position:absolute;bottom:10px;width:30px;height:30px;
-  background:rgba(255,255,255,.14);z-index:3}
-.iw-phone.ios .iw-kebab{left:50%;transform:translateX(-50%)}
-.iw-phone.samsung .iw-kebab{right:10px}
-.iw-phone.ios .iw-sheet,.iw-phone.samsung .iw-sheet{bottom:48px}
-.iw-lines{position:absolute;top:44px;left:10px;right:10px;display:flex;flex-direction:column;gap:7px}
-.iw-lines i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.10)}
+.iw-url{flex:1 1 auto;height:15px;border-radius:8px;background:rgba(255,255,255,.12);font-size:7.5px;color:rgba(255,255,255,.5);
+  display:flex;align-items:center;padding:0 7px;overflow:hidden;white-space:nowrap;direction:ltr}
+.iw-kebab{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;
+  color:#FFF6DE;background:rgba(255,255,255,.10);position:relative;font-weight:700}
+.iw-kebab.pulse{animation:iwPulse 1.3s ease-in-out infinite}
+@keyframes iwPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,224,172,0);background:rgba(255,255,255,.10)}
+  50%{box-shadow:0 0 0 7px rgba(245,224,172,.22);background:rgba(245,224,172,.32);color:#2A1D06}}
+.iw-lines{position:absolute;top:42px;left:10px;right:10px;display:flex;flex-direction:column;gap:6px;opacity:.85}
+.iw-lines i{display:block;height:7px;border-radius:5px;background:rgba(255,255,255,.09)}
 .iw-lines i:nth-child(1){width:78%}.iw-lines i:nth-child(2){width:92%}.iw-lines i:nth-child(3){width:64%}
 .iw-lines i:nth-child(4){width:86%}.iw-lines i:nth-child(5){width:70%}.iw-lines i:nth-child(6){width:88%}
-.iw-lines i:nth-child(7){width:55%}.iw-lines i:nth-child(8){width:80%}
-.iw-sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .45s cubic-bezier(.3,.8,.3,1);
-  background:#122A20;border-top-left-radius:14px;border-top-right-radius:14px;padding:9px 9px 12px;border-top:1px solid rgba(211,174,104,.4)}
-.iw.s2 .iw-sheet,.iw.s3 .iw-sheet,.iw.s4 .iw-sheet{transform:translateY(0)}
-.iw-row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;font-size:11px;color:rgba(255,246,222,.82);
-  border:1px solid transparent;transition:all .3s ease}
-.iw-row i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.14);flex:0 0 auto}
-.iw-row.target{color:#2A1D06;background:rgba(245,224,172,.16);border-color:rgba(211,174,104,.35)}
-.iw.s3 .iw-row.target{background:linear-gradient(180deg,#F5E0AC,#D3AE68);color:#2A1D06;border-color:#FFF3D0;
-  box-shadow:0 0 0 3px rgba(245,224,172,.22),0 10px 20px -14px rgba(0,0,0,.9);animation:iwTarget 1.4s ease-in-out infinite}
-@keyframes iwTarget{0%,100%{box-shadow:0 0 0 3px rgba(245,224,172,.18)}50%{box-shadow:0 0 0 7px rgba(245,224,172,.10)}}
-.iw-check{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s ease;background:rgba(7,36,26,.55)}
+.iw-menu{position:absolute;left:0;right:0;bottom:0;transform:translateY(103%);transition:transform .45s cubic-bezier(.3,.8,.3,1);
+  background:#122A20;border-top-left-radius:13px;border-top-right-radius:13px;padding:6px 7px 8px;border-top:1px solid rgba(211,174,104,.4);
+  direction:rtl}
+.iw.s2 .iw-menu,.iw.s3 .iw-menu,.iw.s4 .iw-menu{transform:translateY(0)}
+.iw-row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:9px;font-size:9.5px;color:rgba(255,246,222,.78);
+  border:1px solid transparent;transition:all .3s ease;white-space:nowrap}
+.iw-row svg{width:13px;height:13px;flex:0 0 auto;opacity:.85}
+.iw-row.target{font-weight:700}
+.iw.s2 .iw-row.target{color:#2A1D06;background:linear-gradient(180deg,#F5E0AC,#D3AE68);border-color:#FFF3D0;
+  box-shadow:0 0 0 3px rgba(245,224,172,.22);animation:iwGlow 1.5s ease-in-out infinite}
+@keyframes iwGlow{0%,100%{box-shadow:0 0 0 3px rgba(245,224,172,.18)}50%{box-shadow:0 0 0 7px rgba(245,224,172,.10)}}
+.iw-dialog{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%) scale(.92);opacity:0;pointer-events:none;
+  background:#14301F;border:1px solid rgba(211,174,104,.6);border-radius:14px;padding:11px 11px 10px;direction:rtl;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.95);transition:all .3s ease}
+.iw.s3 .iw-dialog,.iw.s4 .iw-dialog{opacity:1;transform:translateY(-50%) scale(1)}
+.iw-dialog .dt{font-size:11.5px;font-weight:700;color:#FFF6DE;text-align:center}
+.iw-dialog .ds{font-size:9px;color:rgba(255,246,222,.6);text-align:center;margin-top:3px;direction:ltr}
+.iw-dialog .db{display:flex;gap:7px;justify-content:flex-end;margin-top:10px}
+.iw-dialog .db span{font-size:10px;padding:5px 12px;border-radius:9px;color:rgba(255,246,222,.75);background:rgba(255,255,255,.08)}
+.iw-dialog .db span.add{color:#2A1D06;font-weight:700;background:linear-gradient(180deg,#F5E0AC,#D3AE68);position:relative}
+.iw.s3 .iw-menu{opacity:.45}
+.iw.s3 .iw-dialog .db span.add{animation:iwGlow 1.5s ease-in-out infinite}
+.iw-arrow{position:absolute;width:38px;height:38px;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.iw.s1 .iw-arrow,.iw.s2 .iw-arrow,.iw.s3 .iw-arrow{opacity:1}
+.iw.s1 .iw-arrow{top:2px;right:-6px;transform:rotate(38deg);animation:iwBounce1 1.1s ease-in-out infinite}
+.iw.s2 .iw-arrow{top:118px;right:-8px;transform:rotate(8deg);animation:iwBounce2 1.1s ease-in-out infinite}
+.iw.s3 .iw-arrow{top:150px;left:2px;right:auto;bottom:auto;transform:rotate(-6deg);animation:iwBounce3 1.1s ease-in-out infinite}
+@keyframes iwBounce1{0%,100%{margin-top:0}50%{margin-top:5px}}
+@keyframes iwBounce2{0%,100%{margin-top:0}50%{margin-top:6px}}
+@keyframes iwBounce3{0%,100%{margin-bottom:0}50%{margin-bottom:6px}}
+.iw-check{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s ease;background:rgba(7,36,26,.62);z-index:7}
 .iw.s4 .iw-check{opacity:1}
-.iw-check span{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#07241A;
+.iw-check span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#07241A;
   background:linear-gradient(180deg,#9BE3B6,#4FBF83);box-shadow:0 12px 26px -14px rgba(0,0,0,.9);transform:scale(.8);transition:transform .3s ease}
 .iw.s4 .iw-check span{transform:scale(1)}
-.iw-cap{min-height:38px;margin-top:12px;text-align:center;font-size:12.5px;line-height:1.9;color:#FFF6DE}
+.iw-cap{min-height:34px;margin-top:10px;text-align:center;font-size:12px;line-height:1.9;color:#FFF6DE}
 .iw-cap b{color:var(--gold-2)}
-.iw-btn{width:100%;margin-top:10px;border:0;border-radius:14px;padding:12px;font-size:14px;font-weight:700;color:#2A1D06;
+.iw-btn{width:100%;margin-top:8px;border:0;border-radius:13px;padding:11px;font-size:13.5px;font-weight:700;color:#2A1D06;
   background:linear-gradient(180deg,#F5E0AC,#D3AE68);box-shadow:0 14px 26px -18px rgba(0,0,0,.9)}
-.iw-x{position:absolute;top:10px;left:10px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.08);
-  color:rgba(255,246,222,.8);font-size:16px;line-height:1;display:grid;place-items:center}
+.iw-x{position:absolute;top:8px;left:8px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.08);
+  color:rgba(255,246,222,.8);font-size:15px;line-height:1;display:grid;place-items:center}
 .boot-warn{margin:10px 16px 0;padding:12px 14px;border-radius:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   background:linear-gradient(168deg,#3A1F14,#241109);border:1px solid rgba(211,174,104,.5)}
 .boot-warn[hidden]{display:none}
@@ -2995,7 +3007,7 @@ setTimeout(function () {
   <div class="iw-card" role="dialog" aria-modal="true" aria-label="طريقة تثبيت أقبل">
     <button class="iw-x" type="button" onclick="window.closeWalk()" aria-label="إغلاق">×</button>
     <div class="iw-head">ثبّت أقبل على شاشتك</div>
-    <div class="iw-sub" id="iwSub">خطوتين بس — والأيقونة تبقى زي أي تطبيق</div>
+    <div class="iw-sub" id="iwSub">خطوتين بس</div>
     <div class="iw-inapp" id="iwInapp" hidden>
       <div class="t">إنت فاتح اللينك من جوه تطبيق تاني، ومش هينفع تثبّت من هنا. انسخ اللينك وافتحه في كروم (أو سفاري في الآيفون).</div>
       <div class="b">
@@ -3006,14 +3018,25 @@ setTimeout(function () {
     <div class="iw-phone" id="iwPhone">
       <div class="iw-bar">
         <div class="iw-url">karameid2026.github.io/aqbel</div>
-        <div class="iw-kebab" id="iwKebab">⋮<span class="iw-ring"></span></div>
+        <div class="iw-kebab" id="iwKebab">⋮</div>
       </div>
-      <div class="iw-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="iw-sheet" id="iwSheet">
-        <div class="iw-row"><i></i><span>مشاركة</span></div>
-        <div class="iw-row target" id="iwTarget"><i></i><span id="iwTargetText">تثبيت التطبيق</span></div>
-        <div class="iw-row"><i></i><span>إعدادات</span></div>
+      <div class="iw-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="iw-menu" id="iwMenu">
+        <div class="iw-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>مشاركة...</span></div>
+        <div class="iw-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span>البحث في الصفحة</span></div>
+        <div class="iw-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M9 6v2c0 4-2 7-5 8M6 11c1 3 3 4 6 5"/><path d="M13 20l3.6-9 3.6 9M14.4 17h5"/></svg><span>ترجمة...</span></div>
+        <div class="iw-row target" id="iwTarget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="12" rx="2.5"/><path d="M13 4h7v7M20 4l-8 8"/></svg><span id="iwTargetText">الإضافة إلى الشاشة الرئيسية</span></div>
+        <div class="iw-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6"/></svg><span>موقع مصمّم لـ...</span></div>
       </div>
+      <div class="iw-dialog" id="iwDialog">
+        <div class="dt" id="iwDialogTitle">تثبيت التطبيق</div>
+        <div class="ds">karameid2026.github.io</div>
+        <div class="db"><span>إلغاء</span><span class="add" id="iwAddBtn">إضافة</span></div>
+      </div>
+      <svg class="iw-arrow" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M7 33C7 19 17 9 31 9" fill="none" stroke="#F5E0AC" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25 4.5L33 9l-8 4.5" fill="none" stroke="#F5E0AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div class="iw-check"><span>✓</span></div>
     </div>
     <div class="iw-cap" id="iwCap"></div>
@@ -7175,7 +7198,7 @@ window.__D2=null;window.__DM2=null;</script>
   var bodyEl = document.getElementById('instBody');
   var sheetEl = document.getElementById('installSheet');
 
-  function installed() {
+  function installedNow() {
     try {
       if (navigator.standalone === true) return true;
       if (window.matchMedia('(display-mode: standalone)').matches) return true;
@@ -7185,6 +7208,36 @@ window.__D2=null;window.__DM2=null;</script>
     } catch (e) { }
     return false;
   }
+  var __installedDeep = false;
+  function installed() { return installedNow() || __installedDeep; }
+  function seenBefore() {
+    try {
+      if (localStorage.getItem('aqbel_seen')) return true;
+      localStorage.setItem('aqbel_seen', String(Date.now()));
+    } catch (e) { }
+    return false;
+  }
+  function probeInstalled() {
+    if (installedNow()) { __installedDeep = true; refresh(); return; }
+    try {
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function (list) {
+          if (list && list.length) { __installedDeep = true; refresh(); }
+        }).catch(function () { });
+      }
+    } catch (e) { }
+    /* Chrome never fires beforeinstallprompt for an app that is already installed:
+       if it is still silent a few seconds in, on a device that has visited before, treat it as installed */
+    var wasSeen = seenBefore();
+    setTimeout(function () {
+      if (installedNow() || window.__bip || inAppBrowser()) return;
+      if (!wasSeen) return;
+      if (window.__bip) return;
+      __installedDeep = true;
+      refresh();
+      if (bar) bar.hidden = true;
+    }, 3600);
+  }
   function refresh() {
     var hb = document.getElementById('hdrInstall');
     if (hb) hb.hidden = installed();
@@ -7193,7 +7246,12 @@ window.__D2=null;window.__DM2=null;</script>
     if (installed()) {
       card.classList.add('done');
       titleEl.textContent = 'أقبل متثبت على شاشتك';
-      subEl.textContent = 'بتفتحه من الأيقونة زي أي تطبيق.';
+      subEl.textContent = 'بتفتحه من الأيقونة زي أي تطبيق — مش محتاج تثبيت تاني.';
+      if (bar) bar.hidden = true;
+    } else {
+      card.classList.remove('done');
+      titleEl.textContent = 'ثبّت التطبيق على شاشتك';
+      subEl.textContent = 'يفتح من الأيقونة زي أي تطبيق، وبيشتغل من غير نت.';
     }
   }
   function inAppSteps() {
@@ -7270,7 +7328,7 @@ window.__D2=null;window.__DM2=null;</script>
   function barVisible() { return bar && !bar.hidden; }
   function syncBar(screen) {
     if (!bar) return;
-    if (installed() || dismissedRecently()) { bar.hidden = true; return; }
+    if (installed() || dismissedRecently() || inAppBrowser()) { bar.hidden = true; return; }
     if (screen && screen !== 'home') { bar.hidden = true; return; }
     if (isIOS) { barSub.textContent = 'من زر المشاركة ← «إضافة إلى الشاشة الرئيسية».'; barBtn.textContent = 'إزاي'; }
     bar.hidden = false;
@@ -7314,6 +7372,7 @@ window.__D2=null;window.__DM2=null;</script>
     return a ? a.id.replace(/^s-/, '') : 'home';
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
+  probeInstalled();
   if ('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); },{once:true});})();
 </script>
 <script>
@@ -7431,16 +7490,21 @@ window.__D2=null;window.__DM2=null;</script>
 })();
 </script>
 
+
+
 <script>
 (function () {
   var el = document.getElementById('installWalk');
   if (!el) return;
   var capEl = document.getElementById('iwCap');
   var kebab = document.getElementById('iwKebab');
-  var targetText = document.getElementById('iwTargetText');
+  var phoneEl = document.getElementById('iwPhone');
   var subEl = document.getElementById('iwSub');
   var inappEl = document.getElementById('iwInapp');
   var openChrome = document.getElementById('iwOpenChrome');
+  var targetText = document.getElementById('iwTargetText');
+  var dialogTitle = document.getElementById('iwDialogTitle');
+  var addBtn = document.getElementById('iwAddBtn');
   var timers = [], loopT = null, running = false;
   var ua = navigator.userAgent || '';
   var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7453,36 +7517,55 @@ window.__D2=null;window.__DM2=null;</script>
     if (ios) return 'ios';
     if (samsung) return 'samsung';
     if (firefox && android) return 'firefox';
-    if (android) return 'android';
     return 'android';
   }
   var COPY = {
-    ios: { sub: 'خطوتين بس — من سفاري', target: 'إضافة إلى الشاشة الرئيسية', kebab: '⇧', caps: ['دوس على زرار المشاركة اللي تحت في النص — المربع اللي فيه سهم لفوق', 'اختار <b>«إضافة إلى الشاشة الرئيسية»</b>', 'دوس <b>«إضافة»</b> فوق', 'تم — الأيقونة بقت على شاشتك'] },
-    samsung: { sub: 'خطوتين بس — من سامسونج إنترنت', target: 'إضافة صفحة إلى', kebab: '☰', caps: ['دوس على التلات شرط اللي تحت يمين الشاشة', 'اختار <b>«إضافة صفحة إلى»</b>', 'اختار <b>«الشاشة الرئيسية»</b>', 'تم — الأيقونة بقت على شاشتك'] },
-    firefox: { sub: 'خطوتين بس — من فايرفوكس', target: 'تثبيت', kebab: '⋮', caps: ['دوس على التلات نقط اللي فوق يمين الشاشة', 'اختار <b>«تثبيت»</b>', 'دوس <b>«تثبيت»</b> تاني للتأكيد', 'تم — الأيقونة بقت على شاشتك'] },
-    android: { sub: 'خطوتين بس — من كروم', target: 'تثبيت التطبيق', kebab: '⋮', caps: ['دوس على التلات نقط اللي فوق يمين الشاشة', 'اختار <b>«تثبيت التطبيق»</b>', 'دوس <b>«تثبيت»</b>', 'تم — الأيقونة بقت على شاشتك'] }
+    android: {
+      sub: 'خطوتين بس — من كروم',
+      target: 'الإضافة إلى الشاشة الرئيسية',
+      dialog: 'تثبيت التطبيق',
+      add: 'إضافة',
+      caps: ['دوس على التلات نقط اللي فوق يمين الشاشة', 'اختار <b>«الإضافة إلى الشاشة الرئيسية»</b>', 'هتلاقي رسالة فيها <b>«تثبيت التطبيق»</b> — دوس <b>«إضافة»</b>', 'تم — الأيقونة بقت على شاشتك']
+    },
+    ios: {
+      sub: 'خطوتين بس — من سفاري',
+      target: 'إضافة إلى الشاشة الرئيسية',
+      dialog: 'إضافة إلى الشاشة الرئيسية',
+      add: 'إضافة',
+      caps: ['دوس على زرار المشاركة اللي تحت في النص', 'اختار <b>«إضافة إلى الشاشة الرئيسية»</b>', 'دوس <b>«إضافة»</b> فوق', 'تم — الأيقونة بقت على شاشتك']
+    },
+    samsung: {
+      sub: 'خطوتين بس — من سامسونج إنترنت',
+      target: 'إضافة صفحة إلى',
+      dialog: 'إضافة إلى الشاشة الرئيسية',
+      add: 'إضافة',
+      caps: ['دوس على التلات شرط اللي تحت يمين الشاشة', 'اختار <b>«إضافة صفحة إلى»</b>', 'اختار <b>«الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>', 'تم — الأيقونة بقت على شاشتك']
+    },
+    firefox: {
+      sub: 'خطوتين بس — من فايرفوكس',
+      target: 'تثبيت',
+      dialog: 'تثبيت',
+      add: 'إضافة',
+      caps: ['دوس على التلات نقط اللي فوق يمين الشاشة', 'اختار <b>«تثبيت»</b>', 'دوس <b>«إضافة»</b>', 'تم — الأيقونة بقت على شاشتك']
+    }
   };
   var d = COPY[device()];
-  var phoneEl = document.getElementById('iwPhone');
-  if (phoneEl) {
-    phoneEl.className = 'iw-phone ' + device();
-    /* on iPhone and Samsung the menu/share button lives at the bottom of the screen,
-       so move it out of the address bar to the right place */
-    if ((device() === 'ios' || device() === 'samsung') && kebab && kebab.parentNode !== phoneEl) {
-      phoneEl.appendChild(kebab);
-    }
-  }
   subEl.textContent = d.sub;
   targetText.textContent = d.target;
-  kebab.firstChild.nodeValue = d.kebab;
+  dialogTitle.textContent = d.dialog;
+  addBtn.textContent = d.add;
+  if (phoneEl) {
+    phoneEl.className = 'iw-phone ' + device();
+    if ((device() === 'ios' || device() === 'samsung') && kebab && kebab.parentNode !== phoneEl) phoneEl.appendChild(kebab);
+    else if (device() !== 'ios' && device() !== 'samsung' && kebab && kebab.parentNode !== document.querySelector('.iw-bar')) {
+      var bar = document.querySelector('.iw-bar');
+      if (bar) bar.appendChild(kebab);
+    }
+  }
   if (inapp) {
     inappEl.hidden = false;
-    var link = 'https://karameid2026.github.io/aqbel/';
-    if (/Android/.test(ua)) {
-      openChrome.href = 'intent://karameid2026.github.io/aqbel/#Intent;scheme=https;package=com.android.chrome;end';
-    } else { openChrome.hidden = true; }
-    openChrome.textContent = 'افتح في كروم';
-    void link;
+    if (/Android/.test(ua)) openChrome.href = 'intent://karameid2026.github.io/aqbel/#Intent;scheme=https;package=com.android.chrome;end';
+    else openChrome.hidden = true;
   }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; if (loopT) { clearTimeout(loopT); loopT = null; } }
   function setStage(n) {
@@ -7494,23 +7577,13 @@ window.__D2=null;window.__DM2=null;</script>
   function cycle() {
     if (!running) return;
     setStage(1);
-    timers.push(setTimeout(function () { if (running) setStage(2); }, 1500));
-    timers.push(setTimeout(function () { if (running) setStage(3); }, 3000));
-    timers.push(setTimeout(function () { if (running) setStage(4); }, 4300));
-    loopT = setTimeout(function () { if (running) cycle(); }, 6600);
+    timers.push(setTimeout(function () { if (running) setStage(2); }, 1700));
+    timers.push(setTimeout(function () { if (running) setStage(3); }, 3400));
+    timers.push(setTimeout(function () { if (running) setStage(4); }, 5200));
+    loopT = setTimeout(function () { if (running) cycle(); }, 7400);
   }
-  window.openWalk = function () {
-    el.hidden = false;
-    running = true;
-    clearTimers();
-    cycle();
-  };
-  window.closeWalk = function () {
-    running = false;
-    clearTimers();
-    el.hidden = true;
-    el.classList.remove('s1', 's2', 's3', 's4');
-  };
+  window.openWalk = function () { el.hidden = false; running = true; clearTimers(); cycle(); };
+  window.closeWalk = function () { running = false; clearTimers(); el.hidden = true; el.classList.remove('s1', 's2', 's3', 's4'); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) window.closeWalk(); });
 })();
 </script>
