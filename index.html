@@ -7670,6 +7670,8 @@ window.__D2=null;window.__DM2=null;</script>
   function pnShow() {
     var c = document.getElementById('pnCard');
     if (!c) return;
+    var ib = document.getElementById('instBar');
+    c.classList.toggle('pn-up', !!(ib && !ib.hidden));
     c.hidden = false;
     requestAnimationFrame(function () { c.classList.add('on'); });
   }
@@ -8240,7 +8242,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v98';
+  var APP_VERSION = 'v99';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -8522,10 +8524,11 @@ window.__D2=null;window.__DM2=null;</script>
 
     /* v97: one-time card asking for the notification permission */
     .pn-card{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
-      width:min(342px,calc(100vw - 28px));z-index:60;border-radius:18px;padding:14px 15px 13px;opacity:0;pointer-events:none;
+      width:min(342px,calc(100vw - 28px));z-index:80;border-radius:18px;padding:14px 15px 13px;opacity:0;pointer-events:none;
       background:linear-gradient(180deg,var(--panel),var(--paper));border:1px solid var(--line-2);
       box-shadow:0 14px 34px rgba(4,20,14,.34);transition:opacity .22s ease,transform .22s ease}
     .pn-card.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+    .pn-card.pn-up{bottom:calc(168px + env(safe-area-inset-bottom))}
     .pn-card[hidden]{display:none}
     .pn-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
     .pn-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:calc(11px * var(--fs));font-weight:700;color:var(--gold-2)}
