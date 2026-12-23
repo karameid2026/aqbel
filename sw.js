@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v78';
+const VERSION = 'v79';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
@@ -11,7 +11,7 @@ const files = [
   './stage1.js', './stage2.js', './stories.js', './tajweed.js', './tajweed.json', './hifz.js',
   './radios.json', './adhkar.json', './mutun.json',
   './books/bidaya/index.json', './books/riyad/index.json',
-  './marks.json', './daily.json', './audio/intro.mp3'
+  './marks.json', './daily.json', './audio/intro.mp3', './fonts/kfgqpc-hafs.otf'
 ];
 
 /* one file failing must never block the install (that is what used to leave an old
