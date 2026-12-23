@@ -7039,7 +7039,14 @@ window.__D2=null;window.__DM2=null;</script>
   var sheetEl = document.getElementById('installSheet');
 
   function installed() {
-    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    try {
+      if (navigator.standalone === true) return true;
+      if (window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia('(display-mode: fullscreen)').matches) return true;
+      if (window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+      if (document.referrer && document.referrer.indexOf('android-app://') === 0) return true;
+    } catch (e) { }
+    return false;
   }
   function refresh() {
     var hb = document.getElementById('hdrInstall');
@@ -7066,9 +7073,8 @@ window.__D2=null;window.__DM2=null;</script>
           '<div class="inst-step"><b>٢</b><span>دوس زرار المشاركة، واختار «إضافة إلى الشاشة الرئيسية».</span></div>' +
           '<div class="inst-step"><b>٣</b><span>دوس «إضافة».</span></div>';
     } else if (android) {
-      s = '<div class="inst-step"><b>١</b><span>دوس النقط التلاتة ⋮ فوق على اليمين.</span></div>' +
-          '<div class="inst-step"><b>٢</b><span>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</span></div>' +
-          '<div class="inst-step"><b>٣</b><span>أكّد بـ«تثبيت» أو «إضافة».</span></div>';
+      s = '<div class="inst-step"><b>١</b><span>من قائمة المتصفح ⋮ اختار «تثبيت التطبيق».</span></div>' +
+          '<div class="inst-step"><b>٢</b><span>أكّد «تثبيت» — الأيقونة هتظهر على شاشتك.</span></div>';
     } else {
       s = '<div class="inst-step"><b>١</b><span>من قائمة المتصفح (⋮ أو المزيد) اختار «تثبيت أقبل» أو «إضافة إلى الشاشة الرئيسية».</span></div>' +
           '<div class="inst-step"><b>٢</b><span>أكّد التثبيت — هيبقى ليه أيقونة زي أي تطبيق.</span></div>';
