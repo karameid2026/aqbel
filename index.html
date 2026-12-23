@@ -6170,7 +6170,7 @@ window.__D2=null;window.__DM2=null;</script>
          الخط في الملف) — مالهاش معنى في التلاوة، فبتتشال من النص المعروض بس.
          ملف quran.json نفسه بيفضل زي ما هو بالرسم العثماني الكامل. */
       try {
-        var __dropMarks = /[\u06DF\u06E3\u06EA\u06EB\u06ED]/g;
+        var __dropMarks = /[\u06DF\u06E0\u06E3\u06EA\u06EB\u06EC\u06ED]/g;
         if (D.quran && D.quran.surahs) {
           D.quran.surahs.forEach(function (su) {
             for (var qi = 0; qi < su.ayahs.length; qi++) su.ayahs[qi] = su.ayahs[qi].replace(__dropMarks, '');
