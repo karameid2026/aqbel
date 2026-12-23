@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v106';
+const VERSION = 'v107';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
@@ -76,9 +76,11 @@ self.addEventListener('notificationclick', event => {
     for (const c of all) {
       if (c.url.indexOf(base.origin + base.pathname) === 0) {
         try {
+          const nd = event.notification.data || {};
           c.postMessage({
-            type: 'aqbel-prayer',
-            prayer: (event.notification.data && event.notification.data.prayer) || ''
+            type: nd.prayer ? 'aqbel-prayer' : 'aqbel-adhkar',
+            prayer: nd.prayer || '',
+            url: nd.url || ''
           });
         } catch (e) { }
         try { await c.focus(); return; } catch (e) { }

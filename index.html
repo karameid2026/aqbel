@@ -8044,20 +8044,61 @@ window.__D2=null;window.__DM2=null;</script>
         }
       } catch (e) { }
     }
+    /* محاولة تشغيل واحدة: بنفكّ الصوت الأول وبعدين بنشغّل */
+    function adTryPlay() {
+      if (adReallyPlaying()) { adBigHide(); return true; }
+      adUnlockAudio();
+      try { if (AD.mode) adEnd(''); } catch (e) { }
+      try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
+      return false;
+    }
+    /* بنحاول بسرعة كذا مرة (بدون لمسة) قبل ما نستسلم للزرار */
+    function adAutoplayHard(prayer, onGiveUp) {
+      var delays = [0, 120, 320, 650, 1100, 1700, 2400, 3200, 4200];
+      var i = 0, done = false;
+      function finish(ok) {
+        if (done) return;
+        done = true;
+        if (ok) adBigHide();
+        else onGiveUp();
+      }
+      function step() {
+        if (done) return;
+        if (adReallyPlaying()) { finish(true); return; }
+        if (i >= delays.length) { finish(false); return; }
+        var d = delays[i++];
+        setTimeout(function () {
+          if (done) return;
+          adTryPlay();
+          setTimeout(function () { if (adReallyPlaying()) finish(true); else step(); }, 90);
+        }, d);
+      }
+      /* أي إشارة من المتصفح إن الصفحة بقت نشطة = فرصة تانية */
+      function retry() { if (!done && !adReallyPlaying()) adTryPlay(); if (adReallyPlaying()) finish(true); }
+      ['visibilitychange', 'focus', 'pageshow'].forEach(function (ev) {
+        try { window.addEventListener(ev, retry, { once: true }); } catch (e) { }
+      });
+      try { requestAnimationFrame(function () { setTimeout(retry, 0); }); } catch (e) { }
+      step();
+    }
     function adFromNotification(prayer) {
       prayer = prayer || '';
       window.__prayerFromPush = prayer;
       try { go('adhan'); } catch (e) { }
-      if (S.adhanType === 'notify' || S.adhanOn !== true) { adBigShow(prayer); return; }
-      setTimeout(function () {
-        adUnlockAudio();
-        try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { }
+      if (S.adhanOn !== true || S.adhanType === 'notify' || S.adhanType === 'off') { adBigShow(prayer); return; }
+      /* التطبيق المتثبت (standalone) غالبًا بيسمح بالتشغيل من غير لمسة، وبنحاول برضه في كل الحالات */
+      adAutoplayHard(prayer, function () { adBigShow(prayer); adArmGesture(prayer); });
+    }
+    /* كارت الذكر اللي بيتفتح من إشعار: يشغّل الصوت لوحده، والزرار احتياطي */
+    function aqrOpenFromNotification() {
+      try { aqrShow({ autoplay: false }); } catch (e) { return; }
+      var delays = [0, 150, 400, 800, 1400, 2200, 3200];
+      delays.forEach(function (d) {
         setTimeout(function () {
-          /* لو فعلاً مش شغال: زرار كبير + أول لمسة في أي حاجة تشغّله */
-          if (!adReallyPlaying()) { adBigShow(prayer); adArmGesture(prayer); }
-          else adBigHide();
-        }, 1200);
-      }, 350);
+          if (aqrSnd && !aqrSnd.paused) return;
+          try { aqrPlayCurrent(); } catch (e) { }
+        }, d);
+      });
     }
     var adBigBtn = document.getElementById('adBig');
     if (adBigBtn) adBigBtn.addEventListener('click', function () {
@@ -8090,10 +8131,15 @@ window.__D2=null;window.__DM2=null;</script>
       if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
         navigator.serviceWorker.addEventListener('message', function (e) {
           var d = e.data || {};
-          if (d.type === 'aqbel-prayer') adFromNotification(d.prayer);
+          if (d.prayer) adFromNotification(d.prayer);
+          else if (d.type === 'aqbel-adhkar' || (d.url && /adhkar=1/.test(d.url))) aqrOpenFromNotification();
         });
       }
     } catch (e) { }
+    (function adhkarFromPushUrl() {
+      if (!/[?&]adhkar=1/.test(location.search || '')) return;
+      setTimeout(function () { aqrOpenFromNotification(); }, 1200);
+    })();
     (function prayerFromPushUrl() {
       var m = /[?&]prayer=([a-z]+)/.exec(location.search || '');
       if (!m) return;
@@ -8352,7 +8398,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v105';
+  var APP_VERSION = 'v106';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
