@@ -7585,7 +7585,9 @@ window.__D2=null;window.__DM2=null;</script>
     if (!pool.length) return [];
     var byId = {};
     for (var i = 0; i < pool.length; i++) byId[pool[i].i] = pool[i];
-    var order = AQR.order.slice(AQR.pos).concat(AQR.order.slice(0, AQR.pos));
+    var order = AQR.order.length
+      ? AQR.order.slice(AQR.pos).concat(AQR.order.slice(0, AQR.pos))
+      : pool.map(function (x) { return x.i; });
     var out = [];
     for (var j = 0; j < order.length && out.length < 40; j++) {
       var it = byId[order[j]];
@@ -8144,7 +8146,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v92';
+  var APP_VERSION = 'v93';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
