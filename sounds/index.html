@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أصوات تقليب الورق — أقبل</title>
+<meta name="theme-color" content="#0B1C14">
+<style>
+  :root{--green:#0B1C14;--green2:#102A1E;--gold:#C6A15B;--gold2:#E8C37A;--ink:#F3EAD6;--dim:#9A8A6B}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#123024 0%,#0B1C14 55%,#07110C 100%);
+       color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+       min-height:100vh;padding:26px 16px 44px}
+  header{text-align:center;margin:6px 0 22px}
+  h1{font-size:22px;margin:0 0 6px;color:var(--gold2);font-weight:700}
+  .sub{font-size:13.5px;color:var(--dim);line-height:1.7;max-width:420px;margin:0 auto}
+  .grid{display:grid;gap:14px;max-width:520px;margin:0 auto}
+  .card{background:linear-gradient(160deg,rgba(24,52,39,.92),rgba(11,28,20,.94));
+        border:1px solid rgba(198,161,91,.34);border-radius:18px;padding:14px 16px 16px;
+        box-shadow:0 18px 40px -30px #000}
+  .row{display:flex;align-items:center;gap:14px}
+  .num{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+       font-size:30px;font-weight:700;color:#0B1C14;
+       background:linear-gradient(160deg,var(--gold2),var(--gold));box-shadow:0 6px 18px -10px var(--gold)}
+  .txt{flex:1;min-width:0}
+  .name{font-size:16px;font-weight:700;margin-bottom:3px}
+  .desc{font-size:12.5px;color:var(--dim);line-height:1.55}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  button{font-family:inherit;font-size:15px;font-weight:700;border-radius:12px;cursor:pointer;
+         padding:12px 18px;border:1px solid transparent;transition:transform .12s ease,filter .12s ease}
+  button:active{transform:scale(.97)}
+  .play{flex:1;background:linear-gradient(160deg,var(--gold2),var(--gold));color:#0B1C14}
+  .again{background:transparent;color:var(--gold2);border-color:rgba(198,161,91,.5)}
+  .meta{font-size:11.5px;color:var(--dim);margin-top:9px;letter-spacing:.2px}
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:26px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>أصوات تقليب الورق</h1>
+  <p class="sub">خمس نسخ مختلفة. دوس على الرقم تسمع، و«تسمع تاني» تعيد نفس الصوت. اختار اللي يعجبك وأنا أركّبه في المصحف.</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>كل الأصوات من غير أي نقرة في الأول أو الآخر · أعلى مستوى ٠٫٠٦ · أقبل</footer>
+
+<script>
+(function () {
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n) { return String(n).split('').map(function (d) { return AR[+d]; }).join(''); }
+
+  var VARIANTS = [
+    { id: 1, name: 'ورق ناعم قصير', desc: 'خفيف وسريع، زي ورقة مصحف رقيقة', ms: 180 },
+    { id: 2, name: 'ورق أسمك وأعمق', desc: 'صوت أعمق وله جسم، زي ورق أثقل', ms: 300 },
+    { id: 3, name: 'ورق خفيف سريع', desc: 'لمسة سريعة جداً، خفيفة على الودن', ms: 120 },
+    { id: 4, name: 'ورقة بتتني ببطء', desc: 'بداية ناعمة وذيل طويل، إحساس ورقة كبيرة', ms: 400 },
+    { id: 5, name: 'ورق دافئ كتاني', desc: 'أقل حِدّة، دافئ ومكتوم', ms: 260 }
+  ];
+
+  var actx = null;
+  function ctx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended') { try { actx.resume(); } catch (e) { } }
+    return actx;
+  }
+
+  /* one noise bed, shaped per variant; every one fades in and out to exact zero */
+  function build(ctx, v) {
+    var sr = ctx.sampleRate, dur = v.ms / 1000;
+    var n = Math.max(64, Math.round(sr * dur));
+    var buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    var a1 = 0, a2 = 0, b1 = 0, b2 = 0;
+    var grainHz = v.id === 4 ? 6.5 : (v.id === 3 ? 15 : 10);
+    var depth = v.id === 4 ? 0.34 : 0.24;
+    for (var i = 0; i < n; i++) {
+      var t = i / (n - 1);
+      var w1 = Math.random() * 2 - 1, w2 = Math.random() * 2 - 1;
+      a1 = a1 * 0.62 + w1 * 0.38; a2 = a2 * 0.80 + a1 * 0.20;
+      b1 = b1 * 0.34 + w2 * 0.66; b2 = b2 * 0.55 + b1 * 0.45;
+      var grain = (1 - depth) + depth * Math.sin(t * 6.2832 * grainHz + Math.sin(t * 6.2832 * 2.4) * 1.9);
+      d[i] = (a2 * 0.70 + b2 * 0.30) * grain;
+    }
+    var fi = Math.max(1, Math.round(sr * (v.id === 4 ? 0.075 : v.id === 3 ? 0.020 : 0.028)));
+    var fo = Math.max(1, Math.round(sr * (v.id === 4 ? 0.150 : v.id === 3 ? 0.045 : 0.070)));
+    for (var j = 0; j < n; j++) {
+      var e = 1;
+      if (j < fi) { var u = j / fi; e = u * u; }
+      if (j > n - 1 - fo) { var w = (n - 1 - j) / fo; e *= w * w; }
+      d[j] *= e;
+    }
+    var mx = 0;
+    for (var k = 0; k < n; k++) { var av = Math.abs(d[k]); if (av > mx) mx = av; }
+    if (mx > 0) { var g0 = 1 / mx; for (var k2 = 0; k2 < n; k2++) d[k2] *= g0; }
+    return buf;
+  }
+
+  function graph(ctx, v, t0) {
+    var src = ctx.createBufferSource(); src.buffer = build(ctx, v);
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.Q.value = 0.6;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = v.id === 5 ? 0.6 : 0.85;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.55;
+    var gain = v.id === 2 ? 0.075 : v.id === 3 ? 0.070 : v.id === 4 ? 0.072 : v.id === 5 ? 0.066 : 0.062;
+    if (v.id === 1) { hp.frequency.value = 900; bp.frequency.value = 2900; lp.frequency.value = 6200; }
+    if (v.id === 2) { hp.frequency.value = 420; bp.frequency.value = 1750; lp.frequency.value = 3800; }
+    if (v.id === 3) { hp.frequency.value = 1800; bp.frequency.value = 3900; lp.frequency.value = 8200; }
+    if (v.id === 4) { hp.frequency.value = 520; bp.frequency.value = 2100; lp.frequency.value = 4200; }
+    if (v.id === 5) { hp.frequency.value = 340; bp.frequency.value = 1250; lp.frequency.value = 2600; }
+    var g = ctx.createGain(); g.gain.value = gain;
+    var ceil = 0.058, knee = ceil * 0.7, N = 4096, span = ceil - knee;
+    var curve = new Float32Array(N);
+    for (var ci = 0; ci < N; ci++) {
+      var x = (ci / (N - 1)) * 2 - 1, ax = Math.abs(x), y;
+      if (ax <= knee) y = x;
+      else y = (x < 0 ? -1 : 1) * (knee + span * Math.tanh((ax - knee) / span));
+      curve[ci] = y;
+    }
+    var sh = ctx.createWaveShaper(); sh.curve = curve; sh.oversample = '2x';
+    src.connect(hp); hp.connect(bp); bp.connect(lp); lp.connect(g); g.connect(sh); sh.connect(ctx.destination);
+    src.start(t0);
+    return src;
+  }
+
+  function play(v) {
+    var c = ctx();
+    if (!c) return;
+    graph(c, v, c.currentTime + 0.01);
+  }
+  window.__playVariant = function (id) { var v = VARIANTS[id - 1]; if (v) play(v); };
+  window.__variants = VARIANTS;
+
+  /* offline render for checking the numbers */
+  window.__offline = function (id) {
+    var v = VARIANTS[id - 1];
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OC || !v) return Promise.resolve(null);
+    var c = new OC(1, Math.round(44100 * (v.ms / 1000 + 0.16)), 44100);
+    graph(c, v, 0);
+    return c.startRendering().then(function (b) {
+      var d = b.getChannelData(0), n = d.length, peak = 0, last = 0, sum = 0;
+      for (var i = 0; i < n; i++) { var a = Math.abs(d[i]); if (a > peak) peak = a; sum += d[i] * d[i]; if (a > 0.0005) last = i; }
+      var edge = Math.round(b.sampleRate * 0.010), h = 0, t2 = 0;
+      for (var i2 = 0; i2 < edge; i2++) { h = Math.max(h, Math.abs(d[i2])); t2 = Math.max(t2, Math.abs(d[n - 1 - i2])); }
+      return { id: id, peak: +peak.toFixed(4), rms: +Math.sqrt(sum / n).toFixed(4),
+               durMs: Math.round(last / b.sampleRate * 1000), headMax: +h.toFixed(5), tailMax: +t2.toFixed(6) };
+    });
+  };
+
+  var grid = document.getElementById('grid');
+  VARIANTS.forEach(function (v) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="row"><div class="num">' + arNum(v.id) + '</div>' +
+      '<div class="txt"><div class="name">' + v.name + '</div><div class="desc">' + v.desc + '</div></div></div>' +
+      '<div class="btns"><button class="play" type="button">اسمع</button>' +
+      '<button class="again" type="button">تسمع تاني</button></div>' +
+      '<div class="meta">المدة ' + arNum(v.ms) + ' مللي ثانية</div>';
+    var b1 = card.querySelector('.play'), b2 = card.querySelector('.again');
+    function fire() { play(v); }
+    b1.addEventListener('click', fire);
+    b2.addEventListener('click', fire);
+    grid.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
