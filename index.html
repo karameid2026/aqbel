@@ -1469,6 +1469,12 @@ body{background:var(--bg-deep);color:var(--ink)}
 .vc-play.on{background:linear-gradient(180deg,#E4674B,#A9341F);color:#fff}
 .vc-listen .mini-btn{flex:0 0 auto;padding:9px 12px;font-size:calc(10.5px * var(--fs))}
 .vc-w.hid{opacity:0}
+.vc-modes{display:flex;gap:8px;margin:14px 18px 0}
+.vc-mode{flex:1;padding:10px 8px;border-radius:14px;font-size:calc(11.5px * var(--fs));font-weight:700;border:1px solid var(--line-2);color:var(--muted);background:transparent}
+.vc-mode.on{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);border-color:transparent}
+.vc-selfrow{display:flex;align-items:center;gap:8px;margin:14px 18px 0;flex-wrap:wrap}
+.vc-selfrow .mini-btn{flex:0 0 auto;padding:9px 12px;font-size:calc(10.5px * var(--fs))}
+.vc-off{display:none!important}
 .vc-mic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
   background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);box-shadow:0 14px 26px -14px rgba(0,0,0,.7)}
 .vc-mic.on{background:linear-gradient(180deg,#E4674B,#A9341F);color:#fff;animation:vcPulse 1.5s infinite}
@@ -2865,17 +2871,28 @@ setTimeout(function () {
     </div>
     <label class="tz-row" style="margin:6px 18px 0"><span>السورة</span>
       <select id="vcSurah" onchange="window.vcPick && window.vcPick(this.value)"></select></label>
+    <label class="tz-row" style="margin:6px 18px 0"><span>القارئ</span>
+      <select id="vcRec" onchange="window.vcRecPick && window.vcRecPick(this.value)"></select></label>
+    <div class="vc-modes">
+      <button class="vc-mode on" id="vcModeSelf">سمّع نفسك</button>
+      <button class="vc-mode" id="vcModeMic">جرّب بالميك</button>
+    </div>
     <div class="vc-card">
       <div class="vc-head"><b id="vcRef">—</b><span id="vcState">مستعد</span></div>
       <div class="vc-text" id="vcText"></div>
       <div class="vc-legend"><i class="vc-lg ok"></i> صح <i class="vc-lg no"></i> غلط <i class="vc-lg pend"></i> لسه</div>
+    </div>
+    <div class="vc-selfrow" id="vcSelfRow">
+      <button class="vc-play" id="vcNextWord" aria-label="اكشف الكلمة اللي بعدها"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg><span>اكشف الكلمة اللي بعدها</span></button>
+      <button class="mini-btn" id="vcRevealAll">اكشف الكل</button>
+      <button class="mini-btn" id="vcSelfReset">من الأول</button>
     </div>
     <div class="vc-listen">
       <button class="vc-play" id="vcPlayBtn" aria-label="اسمع الآية"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.2v13.6L19.5 12z"/></svg><span>اسمع الآية</span></button>
       <button class="mini-btn" id="vcShowAll">أظهر الآية كاملة</button>
       <button class="mini-btn" id="vcAgain">أعد من الأول</button>
     </div>
-    <div class="vc-bar">
+    <div class="vc-bar vc-off" id="vcBar">
       <button class="vc-mic" id="vcMic" aria-label="ابدأ التسميع" aria-pressed="false">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
       </button>
@@ -2883,7 +2900,7 @@ setTimeout(function () {
       <button class="mini-btn vc-nav" id="vcNext">اللي بعدها</button>
     </div>
     <div class="vc-feedback" id="vcFeedback" role="status" aria-live="polite" hidden></div>
-    <div class="vc-note">التسميع بيسمع من مايك الجهاز، والصوت بيتبعت لخدمة التعرف على الكلام اللي في المتصفح عشان يتحوّل نص، فمحتاج إنترنت. إحنا مش بنخزّن أي تسجيل. والكلام مش دقيق ١٠٠٪، فبنعدّي الفرق البسيط ومش بنعلّم أحمر غير على الغلط الواضح.</div>
+    <div class="vc-note">«سمّع نفسك»: الآية مخفية وانت بتقرأ من حفظك، ودوس «اكشف الكلمة اللي بعدها» لما تحتاج. «جرّب بالميك» بيسمع من مايك الجهاز، والصوت بيتبعت لخدمة التعرف على الكلام اللي في المتصفح عشان يتحوّل نص، فمحتاج إنترنت. إحنا مش بنخزّن أي تسجيل. والكلام مش دقيق ١٠٠٪، فبنعدّي الفرق البسيط ومش بنعلّم أحمر غير على الغلط الواضح.</div>
   </section>
 
   <!-- ===================== ASMAA ALLAH ===================== -->
@@ -7207,6 +7224,7 @@ window.__D2=null;window.__DM2=null;</script>
 
   /* ---------------- تسميع بصوتك ---------------- */
   var vcS = 1, vcA = 1, vcRec = null, vcOn = false, vcExp = [], vcSt = [], vcLastOk = -1, vcTried = 0;
+  var vcMode = 'self', vcHide = true, vcWantMic = false, vcRecId = 'minshawi';
 
   function vcNorm(w) {
     return (w || '')
@@ -7244,7 +7262,7 @@ window.__D2=null;window.__DM2=null;</script>
     if (!box) return;
     box.innerHTML = vcExp.map(function (w, i) {
       var c = vcSt[i] === 1 ? ' w-ok' : (vcSt[i] === 2 ? ' w-no' : '');
-      if (vcReveal >= 0 && i > vcReveal) c += ' hid';
+      if (vcHide && i > vcReveal) c += ' hid';
       return '<span class="vc-w' + c + '">' + w + '</span>';
     }).join(' ');
     vcSpans = vcSpansGet();
@@ -7266,6 +7284,8 @@ window.__D2=null;window.__DM2=null;</script>
     vcSt = vcExp.map(function () { return 0; });
     vcLastOk = -1;
     vcAudioReset();
+    vcHide = (vcMode === 'self');
+    vcReveal = -1;
     var ref = document.getElementById('vcRef');
     if (ref) ref.textContent = 'سورة ' + su.name + ' · آية ' + arNum(vcA);
     var sel = document.getElementById('vcSurah');
@@ -7280,20 +7300,21 @@ window.__D2=null;window.__DM2=null;</script>
     vcLastOk = -1; vcTried = 0;
     vcRender();
   }
-  function vcApply(text) {
+  function vcApply(text, isFinal) {
     var tr = text.split(/\s+/).map(vcNorm).filter(function (w) { return w.length > 1; });
     if (!tr.length) return;
     vcTried++;
     var n = vcExp.length, m = tr.length, i = 0, j = 0;
     var st = vcSt.map(function (x) { return x === 1 ? 1 : 0; });
-    var lastOk = -1;
+    while (i < n && st[i] === 1) i++;
+    var lastOk = i - 1;
     while (i < n && j < m) {
       if (vcNear(vcNorm(vcExp[i]), tr[j])) { st[i] = 1; lastOk = i; i++; j++; }
       else if (j + 1 < m && vcNear(vcNorm(vcExp[i]), tr[j + 1])) { j++; }
       else if (i + 1 < n && vcNear(vcNorm(vcExp[i + 1]), tr[j])) { i++; }
       else { i++; j++; }
     }
-    for (i = 0; i < lastOk; i++) if (st[i] === 0) st[i] = 2;
+    if (isFinal !== false) { for (i = 0; i < lastOk; i++) if (st[i] === 0) st[i] = 2; }
     if (lastOk > vcLastOk) vcLastOk = lastOk;
     vcSt = st;
     vcRender();
@@ -7302,13 +7323,13 @@ window.__D2=null;window.__DM2=null;</script>
   function vcFeedback(code) {
     var msg = {
       origin: 'المايك مش متاح من طريقة الفتح دي. افتح لينك التطبيق اللي بيبدأ بـ https في Chrome نفسه، مش من معاينة الملف جوّه التطبيق.',
-      unsupported: 'المتصفح ده مفيهوش خدمة التعرّف على الكلام. افتح التطبيق في Chrome نفسه وحدّثه من Google Play لو على أندرويد.',
+      unsupported: 'الميك مش متاح على المتصفح ده — استخدم «سمّع نفسك».',
       policy: 'المعاينة دي مانعة المايك. افتح لينك التطبيق مباشرة في تبويب Chrome بدل معاينة الصفحة.',
       permission: 'الإذن للمايك مش متاح. في Chrome، دوس الرمز جنب العنوان، وافتح «الأذونات» واسمح بالميكروفون. ولو لسه، من إعدادات التليفون: التطبيقات ← Chrome ← الأذونات ← الميكروفون. بعدها دوس المايك تاني.',
-      service: 'المتصفح مش قادر يشغّل خدمة التعرّف على الكلام، وده مش نفس إذن المايك. حدّث Chrome وجرّب في تبويب عادي. لو استمرت المشكلة، الخدمة ممكن ما تكونش متاحة على الجهاز ده.',
+      service: 'الميك مش متاح على المتصفح ده — استخدم «سمّع نفسك».',
       capture: 'المتصفح مش قادر يوصل للمايك. اتأكد إن الميكروفون شغّال من إعدادات التليفون، واقفل أي تطبيق تاني بيستخدمه وجرّب تاني.',
-      network: 'خدمة التعرّف على الكلام مردّتش. اتأكد من الإنترنت وجرّب تاني. لو النت شغّال، الخدمة نفسها ممكن تكون مش متاحة دلوقتي.',
-      language: 'خدمة التعرّف على الكلام مش بتدعم العربي على الجهاز ده. جرّب تحديث المتصفح.',
+      network: 'الشبكة قطعت فالميك وقف — استخدم «سمّع نفسك» أو جرّب تاني لما النت يرجع.',
+      language: 'الميك مش بيدعم العربي على المتصفح ده — استخدم «سمّع نفسك».',
       quiet: 'مسمعناش كلام واضح. قرّب من المايك، ودوس عليه واقرأ الآية تاني.',
       aborted: 'التسميع اتوقف قبل ما يكمّل. دوس المايك لو عايز تبدأ تاني.',
       ended: 'التسميع وقف. دوس المايك لو عايز تكمّل.',
@@ -7321,17 +7342,20 @@ window.__D2=null;window.__DM2=null;</script>
     status.classList.toggle('error', !!code && code !== 'prompt' && code !== 'ended');
   }
   function vcFinish(code, abort) {
+    vcWantMic = false;
     ++vcToken;
     clearTimeout(vcTimer);
     var r = vcRec;
     vcRec = null; vcPending = false; vcOn = false;
     if (r && abort) { try { r.abort(); } catch (e) { } }
     vcBtn(false);
+    if (code === 'unsupported' || code === 'service' || code === 'language') vcSetMode('self');
     vcFeedback(code);
     if (code && code !== 'ended') document.getElementById('vcState').textContent = 'التسميع مش شغّال';
   }
   function vcStart() {
     if (vcA2) vcAudioReset();
+    vcWantMic = true;
     if (vcOn || vcPending) { vcStop(); return; }
     if (!window.isSecureContext) { vcFinish('origin'); return; }
     var policy = document.permissionsPolicy || document.featurePolicy;
@@ -7369,12 +7393,23 @@ window.__D2=null;window.__DM2=null;</script>
         rec.onresult = function (e) {
           if (token !== vcToken) return;
           hadResult = true;
-          var txt = '';
-          for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + ' ';
-          vcApply(txt);
+          var txt = '', fin = false;
+          for (var i = 0; i < e.results.length; i++) {
+            txt += e.results[i][0].transcript + ' ';
+            if (e.results[i].isFinal) fin = true;
+          }
+          vcApply(txt, fin);
         };
         rec.onerror = function (e) { if (token === vcToken) vcFinish(mappedError(e.error)); };
-        rec.onend = function () { if (token === vcToken) vcFinish(hadResult ? 'ended' : vcOn ? 'quiet' : 'failed'); };
+        rec.onend = function () {
+          if (token !== vcToken) return;
+          if (vcWantMic && vcMode === 'mic') {
+            vcRec = null;
+            setTimeout(function () { if (vcWantMic && vcMode === 'mic') begin(); }, 300);
+            return;
+          }
+          vcFinish(hadResult ? 'ended' : vcOn ? 'quiet' : 'failed');
+        };
         rec.start();
         vcTimer = setTimeout(function () { if (token === vcToken && vcPending) vcFinish('service', true); }, 15000);
       } catch (e) {
@@ -7397,7 +7432,7 @@ window.__D2=null;window.__DM2=null;</script>
       begin();
     }
   }
-  function vcStop() { vcFinish(null, true); }
+  function vcStop() { vcWantMic = false; vcFinish(null, true); }
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && vcA2 && !vcA2.paused) { try { vcA2.pause(); } catch (e) { } vcBtn2(false); }
     if (document.hidden && (vcOn || (vcPending && vcRec))) vcStop();
@@ -7418,12 +7453,23 @@ window.__D2=null;window.__DM2=null;</script>
       }).join('');
     }
     if (sel) sel.value = String(vcS);
+    vcFillRec();
+    var bnd = function (id, fn) {
+      var e = document.getElementById(id);
+      if (e && !e.__b) { e.__b = 1; e.addEventListener('click', fn); }
+    };
+    bnd('vcModeSelf', function () { vcSetMode('self'); });
+    bnd('vcModeMic', function () { vcSetMode('mic'); });
+    bnd('vcNextWord', vcNextWord);
+    bnd('vcRevealAll', vcShowAll);
+    bnd('vcSelfReset', vcSelfReset);
     var pb = document.getElementById('vcPlayBtn');
     if (pb && !pb.__b) { pb.__b = 1; pb.addEventListener('click', vcListen); }
     var sa = document.getElementById('vcShowAll');
     if (sa && !sa.__b) { sa.__b = 1; sa.addEventListener('click', vcShowAll); }
     var ag = document.getElementById('vcAgain');
     if (ag && !ag.__b) { ag.__b = 1; ag.addEventListener('click', vcRestart); }
+    vcPaintMode();
     vcLoad();
   }
   /* ---------- اسمع الآية: الكلام يظهر كلمة كلمة مع الصوت ---------- */
@@ -7431,7 +7477,7 @@ window.__D2=null;window.__DM2=null;</script>
   function vcSpansGet() { return Array.prototype.slice.call(document.querySelectorAll('#vcText .vc-w')); }
   function vcDir() {
     var rs = (window.DATA && DATA.reciters) || [];
-    var r = rs.filter(function (x) { return x.id === 'minshawi'; })[0] || rs[0];
+    var r = rs.filter(function (x) { return x.id === vcRecId; })[0] || rs[0];
     return (r && r.dir) ? r.dir : 'Minshawi_Murattal_128kbps';
   }
   function vcUrl() {
@@ -7485,6 +7531,7 @@ window.__D2=null;window.__DM2=null;</script>
     var st = document.getElementById('vcState');
     var a = vcA2 = new Audio(vcUrl());
     a.preload = 'auto';
+    vcHide = true;
     vcSpans = vcSpansGet();
     vcReveal = -2; vcRevealPaint(-1);
     if (st) { st.textContent = 'بيحمّل…'; st.className = ''; }
@@ -7519,6 +7566,7 @@ window.__D2=null;window.__DM2=null;</script>
     vcRevealPaint(vcExp.length - 1);
   }
   function vcRestart() {
+    if (vcMode === 'self' && !vcA2) { vcSelfReset(); return; }
     vcSpans = vcSpansGet();
     if (vcA2) {
       vcReveal = -2; vcRevealPaint(-1);
@@ -7534,6 +7582,87 @@ window.__D2=null;window.__DM2=null;</script>
   window.__vcShowAll = vcShowAll;
   window.__vcReveal = function () { return vcReveal; };
   window.__vcState = function () { return { t: vcA2 ? vcA2.currentTime : -1, dur: vcA2 ? vcA2.duration : -1, paused: vcA2 ? vcA2.paused : null, revealed: vcReveal, words: vcExp.length, starts: vcStarts }; };
+
+  /* ---------- الأوضاع: سمّع نفسك / جرّب بالميك ---------- */
+  function vcPaintMode() {
+    var sb = document.getElementById('vcModeSelf');
+    var mb = document.getElementById('vcModeMic');
+    if (sb) sb.classList.toggle('on', vcMode === 'self');
+    if (mb) mb.classList.toggle('on', vcMode === 'mic');
+    var row = document.getElementById('vcSelfRow');
+    if (row) row.classList.toggle('vc-off', vcMode !== 'self');
+    var bar = document.getElementById('vcBar');
+    if (bar) bar.classList.toggle('vc-off', vcMode !== 'mic');
+    var lg = document.querySelector('.vc-legend');
+    if (lg) lg.classList.toggle('vc-off', vcMode !== 'mic');
+  }
+  function vcSetMode(m) {
+    vcMode = (m === 'mic') ? 'mic' : 'self';
+    if (vcA2) vcAudioReset();
+    if (vcMode === 'self') {
+      if (vcOn || vcPending) vcStop();
+      vcHide = true;
+      vcReveal = -1;
+    } else {
+      vcHide = false;
+      vcReveal = vcExp.length - 1;
+    }
+    vcSt = vcExp.map(function () { return 0; });
+    vcLastOk = -1;
+    vcRender();
+    vcPaintMode();
+    var st = document.getElementById('vcState');
+    if (st) { st.textContent = 'مستعد'; st.className = ''; }
+    if (vcMode === 'mic') vcFeedback();
+  }
+  function vcNextWord() {
+    if (!vcExp.length) return;
+    vcHide = true;
+    if (vcReveal < vcExp.length - 1) vcReveal++;
+    vcRender();
+    var st = document.getElementById('vcState');
+    if (st && vcReveal >= vcExp.length - 1) { st.textContent = 'الآية كاملة'; st.className = 'on'; }
+  }
+  function vcSelfReset() {
+    if (vcA2) { try { vcA2.pause(); } catch (e) { } vcBtn2(false); }
+    vcHide = true;
+    vcReveal = -1;
+    vcSt = vcExp.map(function () { return 0; });
+    vcLastOk = -1;
+    vcRender();
+    var st = document.getElementById('vcState');
+    if (st) { st.textContent = 'مستعد'; st.className = ''; }
+  }
+  function vcFillRec() {
+    var sel = document.getElementById('vcRec');
+    if (!sel || sel.options.length) return;
+    var rs = (window.DATA && DATA.reciters) || [];
+    sel.innerHTML = rs.filter(function (r) { return !!r.dir; }).map(function (r) {
+      return '<option value="' + r.id + '">' + r.ar + '</option>';
+    }).join('');
+    sel.value = vcRecId;
+  }
+  window.vcRecPick = function (v) {
+    vcRecId = v || 'minshawi';
+    if (vcA2) vcAudioReset();
+    vcStarts = [];
+    vcReveal = vcHide ? -1 : vcExp.length - 1;
+    vcSt = vcExp.map(function () { return 0; });
+    vcLastOk = -1;
+    vcRender();
+    var st = document.getElementById('vcState');
+    if (st) { st.textContent = 'مستعد'; st.className = ''; }
+  };
+  window.__vcSetMode = vcSetMode;
+  window.__vcNext = vcNextWord;
+  window.__vcSelfReset = vcSelfReset;
+  window.__vcRecPick = window.vcRecPick;
+  window.__vcInfo = function () {
+    return { mode: vcMode, hide: vcHide, revealed: vcReveal, words: vcExp.length,
+      hid: document.querySelectorAll('#vcText .vc-w.hid').length,
+      rec: vcRecId, url: vcUrl(), t: vcA2 ? vcA2.currentTime : -1, dur: vcA2 ? vcA2.duration : -1,
+      paused: vcA2 ? vcA2.paused : null, micOn: vcOn, status: (document.getElementById('vcState') || {}).textContent };
+  };
 
   window.vcPick = function (v) { vcS = +v || 1; vcA = 1; vcLoad(); };
   window.__vcTest = function (t) { vcApply(t); return vcSt.join(''); };
@@ -8685,7 +8814,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v114';
+  var APP_VERSION = 'v115';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
