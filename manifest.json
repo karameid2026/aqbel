@@ -36,5 +36,20 @@
    "url": "https://karameid2026.github.io/aqbel/manifest.json",
    "id": "https://karameid2026.github.io/aqbel/"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "الإذاعة",
+   "short_name": "الإذاعة",
+   "description": "افتح إذاعة القرآن الكريم على طول",
+   "url": "./?go=radio",
+   "icons": [
+    {
+     "src": "icons/radio-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }
