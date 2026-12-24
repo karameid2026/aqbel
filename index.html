@@ -1464,6 +1464,11 @@ body{background:var(--bg-deep);color:var(--ink)}
 .vc-lg{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-start:9px}
 .vc-lg.ok{background:#7FD3A4}.vc-lg.no{background:#E4674B}.vc-lg.pend{background:var(--muted)}
 .vc-bar{display:flex;align-items:center;gap:10px;margin:14px 18px 0}
+.vc-listen{display:flex;align-items:center;gap:8px;margin:14px 18px 0;flex-wrap:wrap}
+.vc-play{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;font-size:calc(11.5px * var(--fs));font-weight:700;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold)}
+.vc-play.on{background:linear-gradient(180deg,#E4674B,#A9341F);color:#fff}
+.vc-listen .mini-btn{flex:0 0 auto;padding:9px 12px;font-size:calc(10.5px * var(--fs))}
+.vc-w.hid{opacity:0}
 .vc-mic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
   background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);box-shadow:0 14px 26px -14px rgba(0,0,0,.7)}
 .vc-mic.on{background:linear-gradient(180deg,#E4674B,#A9341F);color:#fff;animation:vcPulse 1.5s infinite}
@@ -2856,7 +2861,7 @@ setTimeout(function () {
   <section class="screen" id="s-voice">
     <div class="page-head">
       <button class="icon-btn" onclick="go('tasmee')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
-      <div><div class="page-title">تسميع بصوتك</div><div class="page-sub">اتكلم والآية بتظهر كلمة كلمة</div></div>
+      <div><div class="page-title">تسميع بصوتك</div><div class="page-sub">اسمع والآية بتظهر كلمة كلمة — أو اتكلم وهي بتسمعك</div></div>
     </div>
     <label class="tz-row" style="margin:6px 18px 0"><span>السورة</span>
       <select id="vcSurah" onchange="window.vcPick && window.vcPick(this.value)"></select></label>
@@ -2864,6 +2869,11 @@ setTimeout(function () {
       <div class="vc-head"><b id="vcRef">—</b><span id="vcState">مستعد</span></div>
       <div class="vc-text" id="vcText"></div>
       <div class="vc-legend"><i class="vc-lg ok"></i> صح <i class="vc-lg no"></i> غلط <i class="vc-lg pend"></i> لسه</div>
+    </div>
+    <div class="vc-listen">
+      <button class="vc-play" id="vcPlayBtn" aria-label="اسمع الآية"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.2v13.6L19.5 12z"/></svg><span>اسمع الآية</span></button>
+      <button class="mini-btn" id="vcShowAll">أظهر الآية كاملة</button>
+      <button class="mini-btn" id="vcAgain">أعد من الأول</button>
     </div>
     <div class="vc-bar">
       <button class="vc-mic" id="vcMic" aria-label="ابدأ التسميع" aria-pressed="false">
@@ -7234,8 +7244,10 @@ window.__D2=null;window.__DM2=null;</script>
     if (!box) return;
     box.innerHTML = vcExp.map(function (w, i) {
       var c = vcSt[i] === 1 ? ' w-ok' : (vcSt[i] === 2 ? ' w-no' : '');
+      if (vcReveal >= 0 && i > vcReveal) c += ' hid';
       return '<span class="vc-w' + c + '">' + w + '</span>';
     }).join(' ');
+    vcSpans = vcSpansGet();
     var st = document.getElementById('vcState');
     if (st) {
       var okN = vcSt.filter(function (x) { return x === 1; }).length;
@@ -7253,6 +7265,7 @@ window.__D2=null;window.__DM2=null;</script>
     vcExp = txt.split(/\s+/).filter(Boolean);
     vcSt = vcExp.map(function () { return 0; });
     vcLastOk = -1;
+    vcAudioReset();
     var ref = document.getElementById('vcRef');
     if (ref) ref.textContent = 'سورة ' + su.name + ' · آية ' + arNum(vcA);
     var sel = document.getElementById('vcSurah');
@@ -7272,7 +7285,7 @@ window.__D2=null;window.__DM2=null;</script>
     if (!tr.length) return;
     vcTried++;
     var n = vcExp.length, m = tr.length, i = 0, j = 0;
-    var st = vcExp.map(function () { return 0; });
+    var st = vcSt.map(function (x) { return x === 1 ? 1 : 0; });
     var lastOk = -1;
     while (i < n && j < m) {
       if (vcNear(vcNorm(vcExp[i]), tr[j])) { st[i] = 1; lastOk = i; i++; j++; }
@@ -7318,6 +7331,7 @@ window.__D2=null;window.__DM2=null;</script>
     if (code && code !== 'ended') document.getElementById('vcState').textContent = 'التسميع مش شغّال';
   }
   function vcStart() {
+    if (vcA2) vcAudioReset();
     if (vcOn || vcPending) { vcStop(); return; }
     if (!window.isSecureContext) { vcFinish('origin'); return; }
     var policy = document.permissionsPolicy || document.featurePolicy;
@@ -7385,6 +7399,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   function vcStop() { vcFinish(null, true); }
   document.addEventListener('visibilitychange', function () {
+    if (document.hidden && vcA2 && !vcA2.paused) { try { vcA2.pause(); } catch (e) { } vcBtn2(false); }
     if (document.hidden && (vcOn || (vcPending && vcRec))) vcStop();
   });
   function vcBtn(on) {
@@ -7403,8 +7418,123 @@ window.__D2=null;window.__DM2=null;</script>
       }).join('');
     }
     if (sel) sel.value = String(vcS);
+    var pb = document.getElementById('vcPlayBtn');
+    if (pb && !pb.__b) { pb.__b = 1; pb.addEventListener('click', vcListen); }
+    var sa = document.getElementById('vcShowAll');
+    if (sa && !sa.__b) { sa.__b = 1; sa.addEventListener('click', vcShowAll); }
+    var ag = document.getElementById('vcAgain');
+    if (ag && !ag.__b) { ag.__b = 1; ag.addEventListener('click', vcRestart); }
     vcLoad();
   }
+  /* ---------- اسمع الآية: الكلام يظهر كلمة كلمة مع الصوت ---------- */
+  var vcA2 = null, vcRaf = 0, vcReveal = -1, vcStarts = [], vcSpans = [], vcLead = 0.12;
+  function vcSpansGet() { return Array.prototype.slice.call(document.querySelectorAll('#vcText .vc-w')); }
+  function vcDir() {
+    var rs = (window.DATA && DATA.reciters) || [];
+    var r = rs.filter(function (x) { return x.id === 'minshawi'; })[0] || rs[0];
+    return (r && r.dir) ? r.dir : 'Minshawi_Murattal_128kbps';
+  }
+  function vcUrl() {
+    var p = function (n) { return ('00' + n).slice(-3); };
+    return 'https://everyayah.com/data/' + vcDir() + '/' + p(vcS) + p(vcA) + '.mp3';
+  }
+  function vcStartsBuild(dur) {
+    var w = vcExp.map(function (x) { return Math.max(1, vcNorm(x).length) + 0.6; });
+    var tot = w.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var acc = 0, out = [];
+    w.forEach(function (x) { out.push((acc / tot) * dur); acc += x; });
+    return out;
+  }
+  function vcRevealPaint(n) {
+    if (n === vcReveal) return;
+    vcReveal = n;
+    vcSpans.forEach(function (sp, i) { sp.classList.toggle('hid', i > n); });
+  }
+  function vcTick() {
+    vcRaf = 0;
+    if (!vcA2 || vcA2.paused) return;
+    var t = vcA2.currentTime, n = -1, i;
+    for (i = 0; i < vcStarts.length; i++) { if (t + vcLead >= vcStarts[i]) n = i; else break; }
+    vcRevealPaint(n);
+    vcRaf = requestAnimationFrame(vcTick);
+  }
+  function vcBtn2(on) {
+    var b = document.getElementById('vcPlayBtn');
+    if (!b) return;
+    b.classList.toggle('on', !!on);
+    b.setAttribute('aria-label', on ? 'وقّف الصوت' : 'اسمع الآية');
+  }
+  function vcAudioReset() {
+    if (vcRaf) { cancelAnimationFrame(vcRaf); vcRaf = 0; }
+    var a = vcA2; vcA2 = null;
+    if (a) {
+      try {
+        a.onended = a.onerror = a.onplay = a.onpause = a.onloadedmetadata = null;
+        a.pause(); a.removeAttribute('src'); a.load();
+      } catch (e) { }
+    }
+    vcReveal = -1; vcStarts = [];
+    vcBtn2(false);
+    var st = document.getElementById('vcState');
+    if (st) { st.textContent = 'مستعد'; st.className = ''; }
+  }
+  function vcListen() {
+    if (vcA2 && !vcA2.paused) { try { vcA2.pause(); } catch (e) { } vcBtn2(false); return; }
+    if (vcA2) { var pr0 = vcA2.play(); if (pr0 && pr0['catch']) pr0['catch'](function () { }); vcBtn2(true); return; }
+    if (vcOn || vcPending) vcStop();
+    var st = document.getElementById('vcState');
+    var a = vcA2 = new Audio(vcUrl());
+    a.preload = 'auto';
+    vcSpans = vcSpansGet();
+    vcReveal = -2; vcRevealPaint(-1);
+    if (st) { st.textContent = 'بيحمّل…'; st.className = ''; }
+    a.onloadedmetadata = function () {
+      if (vcA2 !== a) return;
+      vcStarts = vcStartsBuild(a.duration || 0);
+      vcReveal = -2; vcRevealPaint(-1);
+    };
+    a.onplay = function () {
+      if (vcA2 !== a) return;
+      vcSpans = vcSpansGet();
+      vcBtn2(true);
+      if (st) { st.textContent = 'بيسمّع…'; st.className = 'on'; }
+      if (!vcRaf) vcRaf = requestAnimationFrame(vcTick);
+    };
+    a.onended = function () {
+      if (vcA2 !== a) return;
+      vcRevealPaint(vcExp.length - 1);
+      vcBtn2(false);
+      if (st) { st.textContent = 'خلصت الآية'; st.className = 'on'; }
+    };
+    a.onerror = function () {
+      if (vcA2 !== a) return;
+      if (st) { st.textContent = 'الآية مش راضية تتحمّل — اتأكد من النت'; st.className = ''; }
+      vcBtn2(false);
+    };
+    var pr = a.play();
+    if (pr && pr['catch']) pr['catch'](function () { if (vcA2 === a && st) st.textContent = 'مش قادر يشغّل الصوت'; });
+  }
+  function vcShowAll() {
+    vcSpans = vcSpansGet();
+    vcRevealPaint(vcExp.length - 1);
+  }
+  function vcRestart() {
+    vcSpans = vcSpansGet();
+    if (vcA2) {
+      vcReveal = -2; vcRevealPaint(-1);
+      try { vcA2.currentTime = 0; } catch (e) { }
+      var pr = vcA2.play();
+      if (pr && pr['catch']) pr['catch'](function () { });
+      vcBtn2(true);
+      return;
+    }
+    vcListen();
+  }
+  window.__vcListen = vcListen;
+  window.__vcShowAll = vcShowAll;
+  window.__vcReveal = function () { return vcReveal; };
+  window.__vcState = function () { return { t: vcA2 ? vcA2.currentTime : -1, dur: vcA2 ? vcA2.duration : -1, paused: vcA2 ? vcA2.paused : null, revealed: vcReveal, words: vcExp.length, starts: vcStarts }; };
+
   window.vcPick = function (v) { vcS = +v || 1; vcA = 1; vcLoad(); };
   window.__vcTest = function (t) { vcApply(t); return vcSt.join(''); };
   window.__vcGo = function (s, a) { vcS = s; vcA = a; vcLoad(); return vcExp.join(' '); };
@@ -8555,7 +8685,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v113';
+  var APP_VERSION = 'v114';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
