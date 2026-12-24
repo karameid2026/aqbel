@@ -5557,6 +5557,7 @@ window.__D2=null;window.__DM2=null;</script>
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
+    try { if (window.__splashGate) window.__splashGate.stopIntro(); } catch (e) { }
     if (name === 'adhan') {
       try { localStorage.removeItem('aqbel.push.asked'); } catch (e) { }
       setTimeout(function () { pnMaybeAsk(1200); }, 300);
@@ -5628,6 +5629,30 @@ window.__D2=null;window.__DM2=null;</script>
     a.style.strokeDashoffset = ARC_C * (1 - Math.min(1, T.count / T.target));
   }
 
+  /* ---------------- بوابة الصوت: مفيش صوتين في نفس الوقت ---------------- */
+  window.__splashGate = (function () {
+    var done = false, waiters = [], intro = null, introDone = false;
+    function fire() {
+      if (!done) return;
+      if (intro && !intro.paused && !introDone) return;   /* استنى لحن الترحيب يخلص */
+      var w = waiters; waiters = [];
+      w.forEach(function (fn) { try { fn(); } catch (e) { } });
+    }
+    return {
+      done: function () { return done && (!intro || introDone || intro.paused); },
+      finish: function () { done = true; fire(); },
+      setIntro: function (a) {
+        intro = a; introDone = false;
+        try {
+          a.addEventListener('ended', function () { introDone = true; fire(); });
+          a.addEventListener('pause', function () { fire(); });
+        } catch (e) { }
+      },
+      when: function (fn) { if (done && (!intro || introDone || intro.paused)) { try { fn(); } catch (e) { } } else waiters.push(fn); },
+      stopIntro: function () { try { if (intro && !intro.paused) intro.pause(); } catch (e) { } fire(); }
+    };
+  })();
+
   /* ---------------- intro sound ---------------- */
   var introSnd = null, introPlayed = false;
   function playIntroSound() {
@@ -5639,6 +5664,7 @@ window.__D2=null;window.__DM2=null;</script>
       window.__intro = introSnd;
       introSnd.preload = 'auto';
       introSnd.volume = 0.9;
+      try { window.__splashGate.setIntro(introSnd); } catch (e) { }
       var p = introSnd.play();
       if (p && p.catch) p.catch(function () { });
     } catch (e) { }
@@ -6087,7 +6113,10 @@ window.__D2=null;window.__DM2=null;</script>
         if (withSound) playIntroSound();
         splash.classList.add('spin');
         setTimeout(function () { splash.classList.add('hide'); }, 420);
-        setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 950);
+        setTimeout(function () {
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+          try { window.__splashGate.finish(); } catch (e) { }
+        }, 950);
       };
       var spIntro = document.getElementById('spIntro'), spStage = document.getElementById('spStage');
       var revealed = false;
@@ -8206,13 +8235,17 @@ window.__D2=null;window.__DM2=null;</script>
     /* كارت الذكر اللي بيتفتح من إشعار: يشغّل الصوت لوحده، والزرار احتياطي */
     function aqrOpenFromNotification() {
       try { aqrShow({ autoplay: false }); } catch (e) { return; }
-      var delays = [0, 150, 400, 800, 1400, 2200, 3200, 4200];
-      delays.forEach(function (d) {
-        setTimeout(function () {
-          if (aqrIsPlaying()) return;
-          try { aqrTryPlay(); } catch (e) { }
-        }, d);
-      });
+      function startRetries() {
+        var delays = [0, 150, 400, 800, 1400, 2200, 3200, 4200];
+        delays.forEach(function (d) {
+          setTimeout(function () {
+            if (aqrIsPlaying()) return;
+            try { aqrTryPlay(); } catch (e) { }
+          }, d);
+        });
+      }
+      /* البوابة: نستنى السبلاش يخلص ولحنه يقف، وبعدها بس نبدأ الذكر */
+      if (window.__splashGate) window.__splashGate.when(startRetries); else startRetries();
       /* أي إشارة إن الصفحة بقت نشطة = محاولة كمان */
       ['visibilitychange', 'focus', 'pageshow'].forEach(function (ev) {
         try {
@@ -8522,7 +8555,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v112';
+  var APP_VERSION = 'v113';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
