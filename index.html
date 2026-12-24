@@ -8260,6 +8260,10 @@ window.__D2=null;window.__DM2=null;</script>
       if (!/[?&]adhkar=1/.test(location.search || '')) return;
       setTimeout(function () { aqrOpenFromNotification(); }, 1200);
     })();
+    (function radioFromShortcut() {
+      if (!/[?&]go=radio/.test(location.search || '')) return;
+      setTimeout(function () { try { window.go('radio'); } catch (e) { } }, 700);
+    })();
     (function prayerFromPushUrl() {
       var m = /[?&]prayer=([a-z]+)/.exec(location.search || '');
       if (!m) return;
@@ -8518,7 +8522,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v111';
+  var APP_VERSION = 'v112';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
