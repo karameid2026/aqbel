@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v114';
+const VERSION = 'v115';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
@@ -56,7 +56,12 @@ self.addEventListener('push', event => {
     dir: 'rtl',
     lang: 'ar',
     tag: d.tag || 'aqbel-reminder',
-    renotify: false,
+    renotify: true,
+    /* الصوت والاهتزاز: من غير silent، وباهتزاز واضح زي رسالة عادية */
+    silent: false,
+    vibrate: [180, 90, 180, 90, 320],
+    requireInteraction: false,
+    timestamp: Date.now(),
     data: { url: d.url || './', prayer: d.prayer || '' }
   };
   event.waitUntil((async () => {
