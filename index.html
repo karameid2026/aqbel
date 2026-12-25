@@ -6110,6 +6110,11 @@ window.__D2=null;window.__DM2=null;</script>
   }
   window.__egPlay = egPlay;
   window.__egOpen = egOpen;
+  window.__egState = function () {
+    return { surah: EG.s, t: EG.snd ? EG.snd.currentTime : -1, dur: EG.snd ? EG.snd.duration : -1,
+      paused: EG.snd ? EG.snd.paused : null, ready: EG.snd ? EG.snd.readyState : -1,
+      src: EG.snd ? EG.snd.currentSrc : '' };
+  };
 
 
   /* ---------------- scene 1: birdsong ---------------- */
@@ -8962,7 +8967,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v116';
+  var APP_VERSION = 'v117';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
