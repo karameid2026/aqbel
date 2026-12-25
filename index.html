@@ -8455,6 +8455,27 @@ window.__D2=null;window.__DM2=null;</script>
     } catch (e) { }
     return null;
   }
+  window.__audioDiag = {
+    gate: function () { return aqrSoundGate(); },
+    adhanWindow: function () { return adhanQuietWindow(); },
+    showReminder: function (o) { return aqrShow(o || {}); },
+    testAdhan: function () { try { adStart(adVoice(S.adhanVoice), 'test'); } catch (e) { return String(e); } },
+    stopAdhan: function () { try { adEnd(''); } catch (e) { } },
+    setTimesNow: function () {
+      try {
+        var now = new Date();
+        ST.times = ST.times || {};
+        PRAYERS.forEach(function (k) { ST.times[k] = new Date(now.getTime() - 60000); });
+        return 'ok';
+      } catch (e) { return String(e); }
+    },
+    clearTimes: function () { try { ST.times = null; } catch (e) { } },
+    state: function () {
+      return { cur: AudioBus.current(), playing: { radio: AudioBus.playing('radio'), adhan: AudioBus.playing('adhan'), adhkar: AudioBus.playing('adhkar'), ayah: AudioBus.playing('ayah'), tasmee: AudioBus.playing('tasmee'), qari: AudioBus.playing('qari'), hifz: AudioBus.playing('hifz'), reminder: AudioBus.playing('reminder'), bird: AudioBus.playing('bird'), intro: AudioBus.playing('intro') },
+        quiet: S.aqrQuietAdhan, log: (AudioBus.log || []).slice(-12).map(function (x) { return x.ev; }) };
+    }
+  };
+
   function aqrSoundGate() {
     if (S.aqrQuietAdhan !== false) {
       var p = adhanQuietWindow();
@@ -9111,7 +9132,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v118';
+  var APP_VERSION = 'v119';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
