@@ -2531,7 +2531,7 @@ setTimeout(function () {
     </div>
 
     <div class="block">
-      <h3>الصوت</h3>
+      <h3>الأذكار والأذان</h3>
       <label class="ad-toggle"><input type="checkbox" id="quietAdhan"><span>اسكت تنبيهات الأذكار وقت الأذان</span></label>
       <p class="hint" style="margin:8px 0 0">لو شغّال: صوت كارت الذكر أو الدعاء ما يشتغلش قبل الأذان بعشر دقايق ولا بعده ٢٥ دقيقة، وما يشتغلش وهو شغّال حاجة تانية. الكارت نفسه بيظهر عادي.</p>
     </div>
@@ -6205,7 +6205,15 @@ window.__D2=null;window.__DM2=null;</script>
     active: function () { try { return !!(audio && !audio.paused); } catch (e) { return false; } } });
   AudioBus.reg('tasmee', {
     stop: function () { try { vcAudioReset(); } catch (e) { } },
-    pause: function () { try { if (vcA2 && !vcA2.paused) { vcA2.pause(); vcBtn2(false); } } catch (e) { } },
+    pause: function () {
+      try {
+        if (vcA2 && !vcA2.paused) {
+          vcA2.pause(); vcBtn2(false);
+          var st = document.getElementById('vcState');
+          if (st) { st.textContent = 'وقفت مؤقتًا'; st.className = ''; }
+        }
+      } catch (e) { }
+    },
     active: function () { try { return !!(vcA2 && !vcA2.paused); } catch (e) { return false; } } });
   AudioBus.reg('qari', {
     stop: function () { try { if (EG.snd) { EG.snd.pause(); } } catch (e) { } var b = document.getElementById('egmPlay'); if (b) b.classList.remove('on'); },
@@ -9132,7 +9140,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v119';
+  var APP_VERSION = 'v120';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
