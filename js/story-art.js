@@ -83,10 +83,10 @@ window.STORY_ART = (function () {
       '<circle cx="330" cy="196" r="4" fill="#E9C88A"><animate attributeName="opacity" values=".3;1;.3" dur="2.6s" repeatCount="indefinite"/></circle>'),
 
     ibrahim: wrap(
-      '<g class="flick" transform="translate(200 150)">' +
+      '<g transform="translate(200 150)"><g class="flick">' +
       '<path d="M0 0 q-26 -30 -6 -58 q6 16 18 24 q10 -14 6 -34 q30 26 22 56 q-4 16 -40 12z" fill="#E4813F" opacity=".92"/>' +
       '<path d="M0 -6 q-14 -18 -2 -34 q10 12 16 22 q6 -10 4 -22 q16 18 10 34 q-4 12 -28 0z" fill="#F2C97A"/>' +
-      '</g>' +
+      '</g></g>' +
       '<g fill="#0E3B2A" stroke="#C6A15B" stroke-width="2">' +
       '<rect x="40" y="170" width="70" height="46" rx="4"/><rect x="52" y="180" width="18" height="22" rx="2" fill="#12301F"/></g>' +
       '<g stroke="#C6A15B" stroke-width="1.5" fill="none" opacity=".45">' +
