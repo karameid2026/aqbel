@@ -34,6 +34,31 @@
 .qr-card b{display:block;margin-top:7px;font-size:calc(11px * var(--fs));font-weight:600;color:var(--ink);line-height:1.45}
 .qr-card .bd{display:block;margin-top:2px;font-size:calc(9px * var(--fs));color:var(--body);opacity:.85}
 .qr-card.weak .qr-ph{border-style:dashed}
+/* أصوات مصرية جديدة — دولة التلاوة */
+.eg-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 8px;scroll-snap-type:x mandatory}
+.eg-strip::-webkit-scrollbar{display:none}
+.eg-card{flex:0 0 auto;width:112px;scroll-snap-align:start;text-align:center;display:block;background:none;padding:0;text-decoration:none;color:inherit}
+.eg-ph{width:84px;height:84px;margin:0 auto;border-radius:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line-2)}
+.eg-ph > span:first-child{font-family:var(--display);font-weight:700;font-size:26px;color:var(--gold-3)}
+.eg-ph .eg-ic{position:absolute;inset-inline-end:6px;bottom:6px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold)}
+.eg-card b{display:block;margin-top:7px;font-size:calc(11px * var(--fs));font-weight:600;color:var(--ink);line-height:1.45}
+.eg-card .bd{display:block;margin-top:2px;font-size:calc(9px * var(--fs));color:var(--body);opacity:.85;line-height:1.6}
+.eg-note{margin:0 18px;font-size:calc(10px * var(--fs));line-height:1.9;color:var(--muted)}
+.eg-modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.58);display:flex;align-items:flex-end;justify-content:center}
+.eg-modal[hidden]{display:none}
+.egm-card{width:100%;max-width:540px;max-height:86vh;display:flex;flex-direction:column;background:var(--paper);
+  border-radius:22px 22px 0 0;border:1px solid var(--line);padding:14px 14px 18px}
+.egm-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.egm-h b{font-family:var(--display);font-size:calc(15px * var(--fs));color:var(--ink)}
+.egm-src{font-size:calc(10px * var(--fs));color:var(--muted);margin-top:5px;line-height:1.85}
+.egm-now{margin-top:10px;font-size:calc(12px * var(--fs));color:var(--gold-2);font-weight:700}
+.egm-bar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.egm-list{margin-top:12px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:4px}
+.egm-list button{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  font-size:calc(11px * var(--fs));text-align:start}
+.egm-list button.on{border-color:var(--gold-3);background:rgba(198,161,91,.18)}
 .qr-card.on .qr-ph{border-color:var(--gold-3);box-shadow:0 0 0 2px rgba(198,161,91,.4)}
 .qr-ph.qr-name{border-radius:16px;overflow:hidden;padding:7px 6px;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(125% 105% at 50% 0%,#14402F 0%,#0A1F17 62%,#071410 100%);
@@ -3079,6 +3104,10 @@ setTimeout(function () {
     <div class="rd-sec-t">القراء</div>
     <div class="qr-strip" id="qrStrip"></div>
 
+    <div class="rd-sec-t">أصوات مصرية جديدة · دولة التلاوة</div>
+    <div class="eg-strip" id="egStrip"></div>
+    <div class="eg-note">اللي عنده تلاوة كاملة جوه التطبيق بيتشغّل من هنا. واللي مسجّل على قناة البرنامج الرسمية أو وزارة الأوقاف، الزرار بيفتح التلاوة من المصدر نفسه في تاب جديد.</div>
+
     <img class="rd-deco" src="images/deco/aqbel-divider.svg" alt="" loading="lazy">
     <div class="block">
       <h3>عن البث</h3>
@@ -3113,6 +3142,21 @@ setTimeout(function () {
   </nav>
 
   <div class="toast" id="toast"></div>
+
+  <div class="eg-modal" id="egModal" hidden>
+    <div class="egm-card">
+      <div class="egm-h"><b id="egmTitle">قارئ</b>
+        <button class="icon-btn small" id="egmClose" aria-label="إغلاق"><svg width="15" height="15"><use href="#i-close"/></svg></button></div>
+      <div class="egm-src" id="egmSrc"></div>
+      <div class="egm-now" id="egmNow">اختار السورة</div>
+      <div class="egm-bar">
+        <button class="vc-play" id="egmPlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.2v13.6L19.5 12z"/></svg><span>تشغيل</span></button>
+        <button class="mini-btn" id="egmPrev">اللي قبلها</button>
+        <button class="mini-btn" id="egmNext">اللي بعدها</button>
+      </div>
+      <div class="egm-list" id="egmList"></div>
+    </div>
+  </div>
 </div>
 
 <!-- ===================== NAME MODAL ===================== -->
@@ -5822,6 +5866,7 @@ window.__D2=null;window.__DM2=null;</script>
     rdLoadList();
     rdRenderStations();
     qrRender();
+    egRender();
     rdPaint();
     if (RD.state === 'on') rdClock();
     else if (RD.state === 'idle') rdText('دوس تشغيل');
@@ -5904,6 +5949,30 @@ window.__D2=null;window.__DM2=null;</script>
     { name: 'الغامدي', full: 'سعد الغامدي', match: 'سعد الغامدي', img: 'images/qurra/ghamdi.jpg' },
     { name: 'العجمي', full: 'أحمد بن علي العجمي', match: 'أحمد العجمي', img: 'images/qurra/ajmi.png' }
   ];
+
+  /* أصوات مصرية جديدة من برنامج «دولة التلاوة» (وزارة الأوقاف المصرية).
+     كل رابط هنا اتفتح واتأكد منه: الصوت أو الفيديو موجود فعلًا على قناة البرنامج الرسمية
+     أو قناة وزارة الأوقاف المصرية. اللي عنده تلاوة كاملة متاحة كملفات mp3 بيتشغّل جوه التطبيق. */
+  var EG_VOICES = [
+    { name: 'الشيخ حسن صالح', sub: 'مصحف مرتل كامل · جوه التطبيق', kind: 'full',
+      server: 'https://cdn.mp3quran.net/audio/hassan-saleh/r1/', source: 'mp3quran.net' },
+    { name: 'بلال سيف', sub: 'أشرف سيف صالح · فايز الترتيل', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=QCnrku0e_vM', source: 'برنامج دولة التلاوة' },
+    { name: 'محمد كامل', sub: 'فايز التجويد · موسم ١', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=Y9ZX5PwLshI', source: 'برنامج دولة التلاوة' },
+    { name: 'عمر علي', sub: 'جائزة الجمهور · موسم ١', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=k8D9Y1QE_QQ', source: 'برنامج دولة التلاوة' },
+    { name: 'محمد أحمد حسن', sub: 'نهائي موسم ١', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=k-zLt7x887o', source: 'برنامج دولة التلاوة' },
+    { name: 'أحمد علي', sub: 'نهائي موسم ١', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=DHkQMQZttas', source: 'برنامج دولة التلاوة' },
+    { name: 'محمد القلاجي', sub: 'أصغر متسابق · موسم ١', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=gXb1s9inV_E', source: 'برنامج دولة التلاوة' },
+    { name: 'محمد ماهر الشناوي', sub: 'من نجوم البرنامج', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=_qn8tX264Fc', source: 'برنامج دولة التلاوة' },
+    { name: 'عبد الرحمن عبد اللاه', sub: 'موسم ٢ · متسابق كفيف', kind: 'link',
+      url: 'https://www.youtube.com/watch?v=wpa-zn4ef6Y', source: 'وزارة الأوقاف المصرية' }
+  ];
   function rdPaintStations() {
     var box = rdEl('rdStations'); if (!box) return;
     Array.prototype.forEach.call(box.children, function (el, i) {
@@ -5962,6 +6031,85 @@ window.__D2=null;window.__DM2=null;</script>
     try { RD.urls = [RD_LIST[hit].url]; RD.idx = 0; rdPlay(); } catch (e) { }
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
+
+  /* ---------- أصوات مصرية جديدة ---------- */
+  var EG = { snd: null, i: -1, s: 1 };
+  function egRender() {
+    var box = rdEl('egStrip'); if (!box || box.__done) return;
+    box.__done = 1;
+    var playIco = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.2v13.6L19.5 12z"/></svg>';
+    var linkIco = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/></svg>';
+    box.innerHTML = EG_VOICES.map(function (v, i) {
+      var ini = v.name.replace(/^الشيخ\s+/, '').split(' ')[0].slice(0, 2);
+      var badge = '<span class="eg-ic">' + (v.kind === 'full' ? playIco : linkIco) + '</span>';
+      var inner = '<span class="eg-ph"><span>' + ini + '</span>' + badge + '</span>' +
+        '<b>' + v.name + '</b><span class="bd">' + v.sub + '</span>';
+      return v.kind === 'full'
+        ? '<button type="button" class="eg-card" data-eg="' + i + '">' + inner + '</button>'
+        : '<a class="eg-card" href="' + v.url + '" target="_blank" rel="noopener noreferrer" data-eg="' + i + '">' + inner + '</a>';
+    }).join('');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-eg]') : null; if (!b) return;
+      var v = EG_VOICES[+b.getAttribute('data-eg')];
+      if (v && v.kind === 'full') { e.preventDefault(); egOpen(+b.getAttribute('data-eg')); }
+    });
+    var cl = rdEl('egmClose'); if (cl && !cl.__b) { cl.__b = 1; cl.addEventListener('click', egClose); }
+    var pb = rdEl('egmPlay'); if (pb && !pb.__b) { pb.__b = 1; pb.addEventListener('click', egToggle); }
+    var pv = rdEl('egmPrev'); if (pv && !pv.__b) { pv.__b = 1; pv.addEventListener('click', function () { if (EG.s > 1) egPlay(EG.s - 1); }); }
+    var nx = rdEl('egmNext'); if (nx && !nx.__b) { nx.__b = 1; nx.addEventListener('click', function () { if (EG.s < 114) egPlay(EG.s + 1); }); }
+    var ls = rdEl('egmList'); if (ls && !ls.__b) {
+      ls.__b = 1;
+      ls.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-s]') : null; if (!b) return;
+        egPlay(+b.getAttribute('data-s'));
+      });
+    }
+  }
+  function egOpen(i) {
+    var v = EG_VOICES[i]; if (!v) return;
+    EG.i = i;
+    var m = rdEl('egModal'); if (!m) return;
+    var ss = (D.quran && D.quran.surahs) || [];
+    var ls = rdEl('egmList');
+    if (ls && !ls.children.length) {
+      ls.innerHTML = ss.map(function (x, k) {
+        return '<button type="button" data-s="' + (k + 1) + '">' + arNum(k + 1) + ' · ' + x.name + '</button>';
+      }).join('');
+    }
+    rdEl('egmTitle').textContent = v.name;
+    rdEl('egmSrc').textContent = 'تلاوة مرتّلة كاملة · الصوت من ' + v.source;
+    rdEl('egmNow').textContent = 'اختار السورة';
+    m.hidden = false;
+  }
+  function egClose() {
+    var m = rdEl('egModal'); if (m) m.hidden = true;
+    if (EG.snd) { try { EG.snd.pause(); } catch (e) { } }
+    var pb = rdEl('egmPlay'); if (pb) pb.classList.remove('on');
+  }
+  function egToggle() {
+    if (!EG.snd) { egPlay(EG.s || 1); return; }
+    var pb = rdEl('egmPlay');
+    if (EG.snd.paused) { EG.snd.play(); if (pb) pb.classList.add('on'); }
+    else { EG.snd.pause(); if (pb) pb.classList.remove('on'); }
+  }
+  function egPlay(s) {
+    var v = EG_VOICES[EG.i]; if (!v || !v.server) return;
+    EG.s = s;
+    if (EG.snd) { try { EG.snd.pause(); } catch (e) { } }
+    var a = EG.snd = new Audio(v.server + ('00' + s).slice(-3) + '.mp3');
+    var ss = (D.quran && D.quran.surahs) || [];
+    var nm = ss[s - 1] ? ss[s - 1].name : '';
+    rdEl('egmNow').textContent = 'بيتشغّل: سورة ' + nm;
+    var ls = rdEl('egmList');
+    if (ls) Array.prototype.forEach.call(ls.children, function (b) { b.classList.toggle('on', +b.getAttribute('data-s') === s); });
+    a.onended = function () { if (EG.snd === a && s < 114) egPlay(s + 1); };
+    a.onerror = function () { rdEl('egmNow').textContent = 'السورة مش راضية تتحمّل — اتأكد من النت'; };
+    var pb = rdEl('egmPlay'); if (pb) pb.classList.add('on');
+    var pr = a.play();
+    if (pr && pr['catch']) pr['catch'](function () { rdEl('egmNow').textContent = 'مش قادر يشغّل الصوت — دوس تشغيل'; if (pb) pb.classList.remove('on'); });
+  }
+  window.__egPlay = egPlay;
+  window.__egOpen = egOpen;
 
 
   /* ---------------- scene 1: birdsong ---------------- */
@@ -8814,7 +8962,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v115';
+  var APP_VERSION = 'v116';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
