@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v125';
+const VERSION = 'v126';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
