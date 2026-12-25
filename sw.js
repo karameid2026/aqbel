@@ -1,6 +1,6 @@
 const prefix = 'aqbel-shell:';
 const legacy = String.fromCharCode(107, 97, 114, 97, 109) + '-muslim-shell:';
-const VERSION = 'v122';
+const VERSION = 'v124';
 const scope = self.registration.scope;
 const version = prefix + scope + ':' + VERSION;
 const base = new URL('./', self.location.href);
@@ -8,7 +8,7 @@ const files = [
   './', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/radio-192.png', './icons/radio-512.png',
   './icons/apple-touch-icon.png', './icons/wordmark.jpg',
-  './stage1.js', './stage2.js', './stories.js', './tajweed.js', './tajweed.json', './hifz.js',
+  './stage1.js', './stage2.js', './stories.js', './tajweed.js', './tajweed.json', './hifz.js', './js/story-art.js',
   './radios.json', './adhkar.json', './mutun.json',
   './books/bidaya/index.json', './books/riyad/index.json',
   './marks.json', './daily.json', './audio/intro.mp3',
