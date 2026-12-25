@@ -2531,6 +2531,12 @@ setTimeout(function () {
     </div>
 
     <div class="block">
+      <h3>الصوت</h3>
+      <label class="ad-toggle"><input type="checkbox" id="quietAdhan"><span>اسكت تنبيهات الأذكار وقت الأذان</span></label>
+      <p class="hint" style="margin:8px 0 0">لو شغّال: صوت كارت الذكر أو الدعاء ما يشتغلش قبل الأذان بعشر دقايق ولا بعده ٢٥ دقيقة، وما يشتغلش وهو شغّال حاجة تانية. الكارت نفسه بيظهر عادي.</p>
+    </div>
+
+    <div class="block">
       <h3>تحديث النسخة</h3>
       <p class="hint" style="margin:0 0 10px">لو التطبيق بان على شكل قديم أو حاجة مش ظاهرة، دوس هنا: بيمسح النسخة المخزنة على الجهاز وينزّل الجديدة من النت.</p>
       <div style="display:flex;align-items:center;gap:10px">
@@ -3304,6 +3310,7 @@ window.__D2=null;window.__DM2=null;</script>
     adhanType: 'full',
     adhanPrayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
     adhanVoice: 'makkah',
+    aqrQuietAdhan: true,
     waqfa: null,
     theme: 'green',
     pattern: true,
@@ -3333,6 +3340,7 @@ window.__D2=null;window.__DM2=null;</script>
             adhanType: (o.adhanType === 'takbir' || o.adhanType === 'notify' || o.adhanType === 'off') ? o.adhanType : 'full',
             adhanPrayers: (o.adhanPrayers && typeof o.adhanPrayers === 'object') ? o.adhanPrayers : JSON.parse(JSON.stringify(DEF.adhanPrayers)),
             adhanVoice: typeof o.adhanVoice === 'string' && o.adhanVoice !== 'fajr' ? o.adhanVoice : DEF.adhanVoice,
+            aqrQuietAdhan: (o.aqrQuietAdhan === undefined ? true : o.aqrQuietAdhan === true),
             waqfa: o.waqfa || null,
             theme: o.theme || DEF.theme,
             pattern: o.pattern !== false,
@@ -3361,6 +3369,54 @@ window.__D2=null;window.__DM2=null;</script>
     } catch (e) { }
   }
 
+  /* ---------------- مدير الصوت المركزي ----------------
+     كل مشغّل صوت في التطبيق بيسجّل نفسه هنا، وبينادي AudioBus.claim قبل ما يشتغل.
+     claim بيوقف كل المشغّلات التانية فورًا، فمستحيل أذان وذكر وإذاعة وتسميع يشتغلوا فوق بعض.
+     اللي مسموح له يفضل شغّال والتطبيق في الخلفية: الإذاعة والأذان بس (bg). */
+  var AudioBus = (function () {
+    var P = {}, cur = null, log = [];
+    function note(ev) {
+      log.push({ t: Date.now(), ev: ev });
+      if (log.length > 120) log.shift();
+      window.__audioLog = log;
+    }
+    function reg(id, def) { P[id] = def || {}; }
+    function playing(id) {
+      var p = P[id];
+      try { return !!(p && p.active && p.active()); } catch (e) { return false; }
+    }
+    function stop(id) {
+      var p = P[id]; if (!p) return;
+      try { if (p.stop) p.stop(); } catch (e) { }
+      if (cur === id) cur = null;
+      note('stop ' + id);
+    }
+    function claim(id) {
+      Object.keys(P).forEach(function (k) { if (k !== id && playing(k)) stop(k); });
+      cur = id;
+      note('play ' + id);
+    }
+    function release(id) { if (cur === id) { cur = null; note('end ' + id); } }
+    function others(id) {
+      var k = Object.keys(P).filter(function (x) { return x !== id && playing(x); });
+      return k.length ? k[0] : null;
+    }
+    function pauseHidden() {
+      var p = cur && P[cur];
+      if (p && !p.bg) {
+        try { (p.pause || p.stop).call(p); } catch (e) { }
+        note('hidden-pause ' + cur);
+      }
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pauseHidden(); });
+    window.addEventListener('blur', function () {
+      setTimeout(function () { if (!document.hasFocus() && document.hidden) pauseHidden(); }, 1200);
+    });
+    return { reg: reg, claim: claim, release: release, stop: stop, note: note,
+      current: function () { return cur; }, others: others, playing: playing, log: log, players: P };
+  })();
+  window.AudioBus = AudioBus;
+
   /* ---------------- themes ---------------- */
   var THEMES = [
     { id: 'emerald', ar: 'زمردي' },
@@ -3383,6 +3439,8 @@ window.__D2=null;window.__DM2=null;</script>
     document.body.classList.toggle('nopat', !on);
     var t = document.getElementById('patToggle');
     if (t) t.checked = on;
+    var qa = document.getElementById('quietAdhan');
+    if (qa) qa.checked = (S.aqrQuietAdhan !== false);
   }
 
   function applyTheme() {
@@ -4390,7 +4448,8 @@ window.__D2=null;window.__DM2=null;</script>
     var url = 'https://everyayah.com/data/' + r.dir + '/' +
       ('00' + cur.s).slice(-3) + ('00' + cur.a).slice(-3) + '.mp3';
     audio = new Audio(url);
-    audio.onended = function () { setPlay(false); };
+    try { AudioBus.claim('ayah'); } catch (e) { }
+    audio.onended = function () { setPlay(false); try { AudioBus.release('ayah'); } catch (e) { } };
     audio.play().then(function () { setPlay(true); })['catch'](function () {
       setPlay(false);
       toast('مش قادر يشغّل الصوت — اتأكد من الاتصال');
@@ -4481,6 +4540,7 @@ window.__D2=null;window.__DM2=null;</script>
       adhSnd.dataset.obj = obj;
       adhSnd.src = obj;
       adhCur = id;
+      try { AudioBus.claim('adhkar'); } catch (e) { }
       Array.prototype.forEach.call(document.querySelectorAll('.adh-play.on'), function (b) { b.classList.remove('on'); });
       btn.classList.add('on'); btn.classList.remove('busy');
       adhSnd.play().catch(function () { btn.classList.remove('on'); });
@@ -4634,6 +4694,7 @@ window.__D2=null;window.__DM2=null;</script>
     if(old){old.onended=null; try{old.stop();}catch(e){} try{old.disconnect();}catch(e){}}
     if(AD.remote){try{AD.remote.pause();AD.remote.src='';}catch(e){} AD.remote=null;}
     adSay(message||'');
+    try { AudioBus.release('adhan'); } catch (e) { }
   }
   function adPrime() {
     try {
@@ -4692,6 +4753,7 @@ window.__D2=null;window.__DM2=null;</script>
   function adStart(v,mode,prayer,at){
     if(AD.mode===mode&&(mode==='test'||mode==='preview'&&AD.voice===v.id)){adEnd('وقفنا الصوت.');return;}
     adEnd();
+    try { AudioBus.claim('adhan'); } catch (e) { }
     if(mode==='auto'&&(S.adhanType||'full')==='notify'){try{if(navigator.vibrate)navigator.vibrate([200,120,200]);}catch(e){} adSay('حان وقت '+NAME[prayer]+' — تنبيه بدون صوت.'); return;}
     if(mode==='auto'&&(!AD.ctx||AD.ctx.state!=='running')){adSay('أذان '+NAME[prayer]+' ما اشتغلش. '+adLocked(),prayer);return;}
     if(document.hidden){if(mode==='auto')adSay(adMiss(prayer));return;}
@@ -5736,6 +5798,7 @@ window.__D2=null;window.__DM2=null;</script>
       introSnd.preload = 'auto';
       introSnd.volume = 0.9;
       try { window.__splashGate.setIntro(introSnd); } catch (e) { }
+      try { AudioBus.claim('intro'); } catch (e) { }
       var p = introSnd.play();
       if (p && p.catch) p.catch(function () { });
     } catch (e) { }
@@ -5786,7 +5849,11 @@ window.__D2=null;window.__DM2=null;</script>
       try { a.removeAttribute('src'); a.load(); } catch (e) { }
     }
   }
-  function rdSet(state, msg) { RD.state = state; rdPaint(); if (msg) rdText(msg); if (state === 'on') rdTimer(); else rdStopTimer(); }
+  function rdSet(state, msg) {
+    RD.state = state; rdPaint(); if (msg) rdText(msg);
+    if (state === 'on') { try { AudioBus.claim('radio'); } catch (e) { } rdTimer(); }
+    else { try { AudioBus.release('radio'); } catch (e) { } rdStopTimer(); }
+  }
   function rdNext() {
     rdClear();
     RD.idx++;
@@ -6097,6 +6164,7 @@ window.__D2=null;window.__DM2=null;</script>
     EG.s = s;
     if (EG.snd) { try { EG.snd.pause(); } catch (e) { } }
     var a = EG.snd = new Audio(v.server + ('00' + s).slice(-3) + '.mp3');
+    try { AudioBus.claim('qari'); } catch (e) { }
     var ss = (D.quran && D.quran.surahs) || [];
     var nm = ss[s - 1] ? ss[s - 1].name : '';
     rdEl('egmNow').textContent = 'بيتشغّل: سورة ' + nm;
@@ -6116,6 +6184,44 @@ window.__D2=null;window.__DM2=null;</script>
       src: EG.snd ? EG.snd.currentSrc : '' };
   };
 
+
+
+  /* ---------- تسجيل كل مشغّلات الصوت عند المدير المركزي ---------- */
+  AudioBus.reg('radio', { bg: true,
+    stop: function () { try { radioPause(); } catch (e) { } },
+    active: function () { try { return RD.state === 'on' || RD.state === 'load'; } catch (e) { return false; } } });
+  AudioBus.reg('adhan', { bg: true,
+    stop: function () { try { adEnd(''); } catch (e) { } },
+    active: function () { try { return !!AD.mode; } catch (e) { return false; } } });
+  AudioBus.reg('adhkar', {
+    stop: function () {
+      try { if (adhSnd) { adhSnd.pause(); } } catch (e) { }
+      adhCur = null;
+      Array.prototype.forEach.call(document.querySelectorAll('.adh-play.on'), function (b) { b.classList.remove('on'); });
+    },
+    active: function () { try { return !!(adhSnd && !adhSnd.paused); } catch (e) { return false; } } });
+  AudioBus.reg('ayah', {
+    stop: function () { try { if (audio) { audio.pause(); } } catch (e) { } audio = null; try { setPlay(false); } catch (e) { } },
+    active: function () { try { return !!(audio && !audio.paused); } catch (e) { return false; } } });
+  AudioBus.reg('tasmee', {
+    stop: function () { try { vcAudioReset(); } catch (e) { } },
+    pause: function () { try { if (vcA2 && !vcA2.paused) { vcA2.pause(); vcBtn2(false); } } catch (e) { } },
+    active: function () { try { return !!(vcA2 && !vcA2.paused); } catch (e) { return false; } } });
+  AudioBus.reg('qari', {
+    stop: function () { try { if (EG.snd) { EG.snd.pause(); } } catch (e) { } var b = document.getElementById('egmPlay'); if (b) b.classList.remove('on'); },
+    active: function () { try { return !!(EG.snd && !EG.snd.paused); } catch (e) { return false; } } });
+  AudioBus.reg('hifz', {
+    stop: function () { try { if (window.HIFZ_STOP) HIFZ_STOP(); } catch (e) { } },
+    active: function () { try { return !!(window.HIFZ_ON && HIFZ_ON()); } catch (e) { return false; } } });
+  AudioBus.reg('intro', {
+    stop: function () { try { if (introSnd) introSnd.pause(); } catch (e) { } },
+    active: function () { try { return !!(introSnd && !introSnd.paused); } catch (e) { return false; } } });
+  AudioBus.reg('bird', {
+    stop: function () { try { birdStop(0); } catch (e) { } },
+    active: function () { try { return !!(BIRD.snd && !BIRD.snd.paused); } catch (e) { return false; } } });
+  AudioBus.reg('reminder', {
+    stop: function () { try { aqrStopSound(); } catch (e) { } },
+    active: function () { try { return aqrIsPlaying(); } catch (e) { return false; } } });
 
   /* ---------------- scene 1: birdsong ---------------- */
   /* Birdsong belongs to scene 1 only: it starts on its own the moment the app opens and is
@@ -6148,6 +6254,7 @@ window.__D2=null;window.__DM2=null;</script>
       } catch (e) { BIRD.done = true; return; }
     }
     var el = BIRD.snd;
+    try { AudioBus.claim('bird'); } catch (e) { }
     try { el.muted = false; } catch (e) { }
     var pr = el.play();
     if (pr && pr.then) {
@@ -6268,6 +6375,10 @@ window.__D2=null;window.__DM2=null;</script>
     document.addEventListener('change', function (e) {
       if (!e.target) return;
       if (e.target.id === 'patToggle') { S.pattern = e.target.checked; save(); applyPattern(); }
+      if (e.target.id === 'quietAdhan') {
+        S.aqrQuietAdhan = !!e.target.checked; save();
+        toast(e.target.checked ? 'تنبيهات الأذكار هتسكت وقت الأذان' : 'تنبيهات الأذكار هتشتغل وقت الأذان');
+      }
       if (e.target.id === 'soundToggle') {
         try { localStorage.setItem('aqbel_sound', e.target.checked ? 'on' : 'off'); } catch (err) { }
         if (!e.target.checked) { try { birdStop(200); } catch (err) { } }
@@ -7684,6 +7795,7 @@ window.__D2=null;window.__DM2=null;</script>
     var st = document.getElementById('vcState');
     var a = vcA2 = new Audio(vcUrl());
     a.preload = 'auto';
+    try { AudioBus.claim('tasmee'); } catch (e) { }
     vcHide = true;
     vcSpans = vcSpansGet();
     vcReveal = -2; vcRevealPaint(-1);
@@ -8322,7 +8434,35 @@ window.__D2=null;window.__DM2=null;</script>
     var item = aqrCur;
     if (!item || !item.a) { toast('الذكر ده مفيش له تسجيل — النص بس'); return; }
     if (aqrIsPlaying()) { aqrStopSound(); return; }
+    if (AD.mode) { toast('الأذان شغّال — نسمع الذكر بعدين'); return; }
+    try { AudioBus.claim('reminder'); } catch (e) { }
     aqrTryPlay();
+  }
+
+  /* نافذة الأذان: قبل الأذان بعشر دقايق وبعده ٢٥ دقيقة */
+  function adhanQuietWindow() {
+    try {
+      if (typeof ST === 'undefined' || !ST.times) return null;
+      var now = Date.now(), before = 10 * 60000, after = 25 * 60000;
+      var rows = [ST.yesterday, ST.times, ST.tomorrow];
+      for (var i = 0; i < rows.length; i++) {
+        if (!rows[i]) continue;
+        for (var j = 0; j < PRAYERS.length; j++) {
+          var t = rows[i][PRAYERS[j]].getTime();
+          if (now >= t - before && now <= t + after) return PRAYERS[j];
+        }
+      }
+    } catch (e) { }
+    return null;
+  }
+  function aqrSoundGate() {
+    if (S.aqrQuietAdhan !== false) {
+      var p = adhanQuietWindow();
+      if (p) return 'adhan-window:' + p;
+    }
+    var busy = AudioBus.others('reminder');
+    if (busy) return 'busy:' + busy;
+    return null;
   }
 
   function aqrFallbackAudio(item) {
@@ -8386,7 +8526,11 @@ window.__D2=null;window.__DM2=null;</script>
     }
     if (aqrHideTimer) clearTimeout(aqrHideTimer);
     aqrHideTimer = setTimeout(aqrHide, AQR_HOLD);
-    if (AQR.mode === 'sound' && item.a && opts.autoplay !== false) aqrPlayCurrent();
+    if (AQR.mode === 'sound' && item.a && opts.autoplay !== false) {
+      var gate = aqrSoundGate();
+      if (gate) { try { AudioBus.note('reminder-sound-skipped ' + gate); } catch (e) { } }
+      else aqrPlayCurrent();
+    }
     return true;
   }
 
@@ -8967,7 +9111,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v117';
+  var APP_VERSION = 'v118';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
