@@ -7572,6 +7572,11 @@ window.__D2=null;window.__DM2=null;</script>
       ST.pausedAt = false;
       stPlay(ST.seg + 1);
     });
+    ST.playing = false;
+    var pb2 = document.getElementById('stpPlay');
+    if (pb2) pb2.classList.remove('on');
+    var t2 = document.getElementById('stpPlayT');
+    if (t2) t2.textContent = 'كمّل القصة';
     var st = document.getElementById('stpState');
     if (st) st.textContent = 'وقفة — دوس «كمّل» لما تكون جاهز';
   }
@@ -7588,6 +7593,14 @@ window.__D2=null;window.__DM2=null;</script>
 
   function stToggle() {
     if (ST.playing) { stStop(); var s = document.getElementById('stpState'); if (s) s.textContent = 'وقفت'; return; }
+    if (ST.done) { stPlay(1); return; }
+    if (ST.pausedAt) {
+      var box = document.getElementById('stpPause');
+      if (box) box.innerHTML = '';
+      ST.pausedAt = false;
+      stPlay(ST.seg + 1);
+      return;
+    }
     stPlay(ST.seg || 1);
   }
 
@@ -9328,7 +9341,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v121';
+  var APP_VERSION = 'v122';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
