@@ -158,6 +158,7 @@
     H.a = a; H.aRep = 1;
     paintBar();
     var snd = new Audio(urlFor(a));
+    try { if (window.AudioBus) AudioBus.claim('hifz'); } catch (e) { }
     H.snd = snd;
     try { snd.playbackRate = H.speed; } catch (e) { }
     snd.onended = function () { if (H.snd === snd) step(); };
@@ -177,6 +178,7 @@
     if (!skip && H.aRep < H.repA) {
       H.aRep++;
       var snd = new Audio(urlFor(H.a));
+      try { if (window.AudioBus) AudioBus.claim('hifz'); } catch (e) { }
       H.snd = snd;
       try { snd.playbackRate = H.speed; } catch (e) { }
       snd.onended = function () { if (H.snd === snd) step(); };
@@ -208,6 +210,8 @@
     var st = el('hzStart'); if (st) st.textContent = 'شغّال';
     try { toast('بدأنا من آية ' + ar(H.from) + ' — كل آية ' + ar(H.repA) + ' مرات'); } catch (e) { }
   }
+  window.HIFZ_STOP = function () { try { stop(true); } catch (e) { } };
+  window.HIFZ_ON = function () { return !!(H.on && H.snd && !H.snd.paused); };
   function stop(finished) {
     H.on = false; H.paused = false;
     clearSnd();
