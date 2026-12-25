@@ -1463,6 +1463,25 @@ body{background:var(--bg-deep);color:var(--ink)}
 .st-ic.big svg{width:34px;height:34px}
 .st-n{font-family:var(--display);font-size:calc(14.5px * var(--fs));font-weight:700;color:var(--ink);line-height:1.35}
 .st-t{font-size:calc(9.5px * var(--fs));color:var(--muted);line-height:1.5}
+.st-play{margin:12px 18px 0}
+.stp-card{padding:14px;border-radius:18px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line)}
+.stp-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.stp-btn{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;font-size:calc(12px * var(--fs));font-weight:700;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold)}
+.stp-btn.on{background:linear-gradient(180deg,#E4674B,#A9341F);color:#fff}
+.stp-mini{padding:8px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--gold-2);font-size:calc(10.5px * var(--fs));font-weight:700}
+.stp-ai{font-size:calc(9px * var(--fs));color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px}
+.stp-dots{display:flex;gap:6px;margin-top:10px}
+.stp-dots i{width:26px;height:4px;border-radius:99px;background:rgba(255,255,255,.14);display:block}
+.stp-dots i.on{background:var(--gold-2)}
+.stp-state{margin-top:9px;font-size:calc(11px * var(--fs));color:var(--body);line-height:1.8}
+.stp-pause{margin-top:11px;padding:12px 13px;border-radius:14px;background:rgba(198,161,91,.12);border:1px solid rgba(198,161,91,.35)}
+.stp-pause b{display:block;font-size:calc(11.5px * var(--fs));color:var(--gold-2);margin-bottom:6px}
+.stp-pause p{font-size:calc(12px * var(--fs));color:var(--ink);line-height:1.95;margin:0}
+.stp-pause button{margin-top:10px}
+.st-body p.cur{color:var(--ink)}
+.st-body p{transition:color .2s ease}
+.st-body p.dim{color:var(--muted)}
 .st-hero{margin:14px 18px 0;padding:20px 16px;border-radius:22px;text-align:center;position:relative;overflow:hidden;
   background:linear-gradient(165deg,var(--card-1),var(--card-2));border:1px solid rgba(var(--glow),.35);box-shadow:var(--shadow-soft)}
 .st-hero:before{content:"";position:absolute;inset:7px;border:1px solid rgba(var(--glow),.16);border-radius:16px;pointer-events:none}
@@ -2961,6 +2980,7 @@ setTimeout(function () {
       <div><div class="page-title" id="stHead">قصة</div><div class="page-sub">من القرآن الكريم</div></div>
     </div>
     <div class="st-hero" id="stHero"></div>
+    <div class="st-play" id="stPlay"></div>
     <div class="st-body" id="storyBody"></div>
     <button class="st-open" id="stOpenBtn">افتح القصة في المصحف</button>
     <div class="st-src" id="stSrc"></div>
@@ -5690,6 +5710,7 @@ window.__D2=null;window.__DM2=null;</script>
 
   function go(name) {
     if (SCREENS.indexOf(name) < 0) name = 'home';
+    if (name !== 'story') { try { if (window.__stStop) __stStop(); } catch (e) { } }
     try { if (window.__splashGate) window.__splashGate.stopIntro(); } catch (e) { }
     if (name === 'adhan') {
       try { localStorage.removeItem('aqbel.push.asked'); } catch (e) { }
@@ -7490,9 +7511,176 @@ window.__D2=null;window.__DM2=null;</script>
     document.getElementById('stOpenBtn').setAttribute('data-open', i);
     document.getElementById('stHead').textContent = x.name;
     go('story');
+    try { stOpen(i); } catch (e) { }
     window.scrollTo(0, 0);
   }
 
+
+
+  /* ---------------- مشغّل قصص الأنبياء: صورة متحركة + صوت + وقفات ---------------- */
+  var ST_PLAY = {
+    'آدم عليه السلام': { key: 'adam', art: 'adam', pauseAfter: 1,
+      pause: 'إبليس كان مع الملائكة، ومع ذلك رفض السجود. ليه؟ لأنه قال «أنا خير منه». الكِبر هو أول ذنب.' },
+    'نوح عليه السلام': { key: 'nuh', art: 'nuh', pauseAfter: 1,
+      pause: 'ألف سنة إلا خمسين عامًا من الدعوة، والنتيجة قليل. الصبر على الخير مش على قدر النتيجة، على قدر الصدق.' },
+    'هود عليه السلام': { key: 'hud', art: 'hud', pauseAfter: 2,
+      pause: 'هم أقوياء، وقوتهم خلّتهم يظنوا إنهم مش محتاجين حد. القوة مش دليل على الحق.' },
+    'صالح عليه السلام': { key: 'saleh', art: 'saleh', pauseAfter: 2,
+      pause: 'آية واضحة قدام عينهم، وعقروها. المشكلة مش في الدليل، المشكلة في القلب اللي اتقفل.' },
+    'إبراهيم عليه السلام': { key: 'ibrahim', art: 'ibrahim', pauseAfter: 3,
+      pause: 'النار ما حرقتش إبراهيم، لأن الله قال لها: كوني بردًا وسلامًا. اللي الله يحميه، مفيش حاجة تضره.' }
+  };
+  var ST = { i: -1, seg: 0, snd: null, playing: false, done: false };
+
+  function stCfg(i) { var x = D.stories && D.stories[i]; return x ? ST_PLAY[x.name] : null; }
+  function stUrl(cfg, seg) { return 'audio/stories/p/' + cfg.key + '-' + seg + '.mp3'; }
+
+  function stRender() {
+    var box = document.getElementById('stPlay');
+    if (!box) return;
+    var cfg = stCfg(ST.i);
+    if (!cfg) { box.innerHTML = ''; return; }
+    box.innerHTML =
+      '<div class="stp-card">' +
+      '<div class="stp-top">' +
+      '<button class="stp-btn" id="stpPlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.2v13.6L19.5 12z"/></svg><span id="stpPlayT">اسمع القصة</span></button>' +
+      '<button class="stp-mini" id="stpAgain">من الأول</button>' +
+      '<span class="stp-ai">صوت آلي</span>' +
+      '</div>' +
+      '<div class="stp-dots">' + [1, 2, 3].map(function (n) {
+        return '<i class="' + (n <= ST.seg ? 'on' : '') + '"></i>';
+      }).join('') + '</div>' +
+      '<div class="stp-state" id="stpState">' + (ST.done ? 'خلصت القصة' : (ST.playing ? 'بيتشغّل…' : 'المقطع ' + arNum(Math.max(1, ST.seg)) + ' من ' + arNum(3))) + '</div>' +
+      '<div id="stpPause"></div>' +
+      '</div>';
+    var pb = document.getElementById('stpPlay');
+    if (pb) pb.addEventListener('click', stToggle);
+    var ag = document.getElementById('stpAgain');
+    if (ag) ag.addEventListener('click', function () { stPlay(1); });
+    if (ST.pausedAt) stShowPause();
+  }
+
+  function stShowPause() {
+    var box = document.getElementById('stpPause');
+    var cfg = stCfg(ST.i);
+    if (!box || !cfg) return;
+    box.innerHTML = '<div class="stp-pause"><b>وقفة تأمل</b><p>' + cfg.pause + '</p>' +
+      '<button class="stp-btn" id="stpGo">كمّل</button></div>';
+    var g = document.getElementById('stpGo');
+    if (g) g.addEventListener('click', function () {
+      box.innerHTML = '';
+      ST.pausedAt = false;
+      stPlay(ST.seg + 1);
+    });
+    var st = document.getElementById('stpState');
+    if (st) st.textContent = 'وقفة — دوس «كمّل» لما تكون جاهز';
+  }
+
+  function stStop() {
+    if (ST.snd) { try { ST.snd.pause(); } catch (e) { } }
+    ST.snd = null; ST.playing = false;
+    try { AudioBus.release('story'); } catch (e) { }
+    var pb = document.getElementById('stpPlay');
+    if (pb) { pb.classList.remove('on'); }
+    var t = document.getElementById('stpPlayT');
+    if (t) t.textContent = 'اسمع القصة';
+  }
+
+  function stToggle() {
+    if (ST.playing) { stStop(); var s = document.getElementById('stpState'); if (s) s.textContent = 'وقفت'; return; }
+    stPlay(ST.seg || 1);
+  }
+
+  function stPlay(seg) {
+    var cfg = stCfg(ST.i);
+    if (!cfg) return;
+    if (ST.snd) { try { ST.snd.pause(); } catch (e) { } }
+    ST.seg = seg; ST.done = false; ST.pausedAt = false;
+    var a = ST.snd = new Audio(stUrl(cfg, seg));
+    a.preload = 'auto';
+    try { AudioBus.claim('story'); } catch (e) { }
+    ST.playing = true;
+    var pb = document.getElementById('stpPlay');
+    if (pb) pb.classList.add('on');
+    var t = document.getElementById('stpPlayT');
+    if (t) t.textContent = 'وقّف';
+    var st = document.getElementById('stpState');
+    if (st) st.textContent = 'المقطع ' + arNum(seg) + ' من ' + arNum(3);
+    stHighlight(seg);
+    var box = document.getElementById('stpPause');
+    if (box) box.innerHTML = '';
+    var dots = document.querySelectorAll('#stPlay .stp-dots i');
+    Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k < seg); });
+    a.onended = function () {
+      if (ST.snd !== a) return;
+      if (seg >= 3) {
+        ST.playing = false; ST.done = true;
+        try { AudioBus.release('story'); } catch (e) { }
+        var p2 = document.getElementById('stpPlay');
+        if (p2) p2.classList.remove('on');
+        var t2 = document.getElementById('stpPlayT');
+        if (t2) t2.textContent = 'اسمع تاني';
+        var s2 = document.getElementById('stpState');
+        if (s2) s2.textContent = 'خلصت القصة';
+        var d2 = document.querySelectorAll('#stPlay .stp-dots i');
+        Array.prototype.forEach.call(d2, function (d) { d.classList.add('on'); });
+        if (cfg.pauseAfter === 3) { ST.pausedAt = true; stShowPause(); }
+        return;
+      }
+      if (seg === cfg.pauseAfter) { ST.pausedAt = true; stShowPause(); return; }
+      stPlay(seg + 1);
+    };
+    a.onerror = function () {
+      var s3 = document.getElementById('stpState');
+      if (s3) s3.textContent = 'الصوت مش راضي يتحمّل — اتأكد من النت';
+      stStop();
+    };
+    var pr = a.play();
+    if (pr && pr['catch']) pr['catch'](function () {
+      var s4 = document.getElementById('stpState');
+      if (s4) s4.textContent = 'دوس «اسمع القصة» عشان الصوت يبدأ';
+      stStop();
+    });
+  }
+
+  function stHighlight(seg) {
+    var body = document.getElementById('storyBody');
+    if (!body) return;
+    Array.prototype.forEach.call(body.children, function (p, k) {
+      p.classList.toggle('cur', k === seg - 1);
+      p.classList.toggle('dim', k !== seg - 1);
+    });
+  }
+
+  function stOpen(i) {
+    ST.i = i; ST.seg = 0; ST.playing = false; ST.done = false; ST.pausedAt = false;
+    if (ST.snd) { try { ST.snd.pause(); } catch (e) { } ST.snd = null; }
+    var cfg = stCfg(i);
+    var art = cfg && window.STORY_ART && window.STORY_ART[cfg.art];
+    if (art) {
+      var hero = document.getElementById('stHero');
+      if (hero) {
+        hero.innerHTML = '<div class="st-art">' + art + '</div>' +
+          '<div class="st-hero-n">' + D.stories[i].name + '</div>' +
+          '<div class="st-hero-t">' + D.stories[i].tag + '</div>';
+      }
+    }
+    stRender();
+    var body = document.getElementById('storyBody');
+    if (body) Array.prototype.forEach.call(body.children, function (p) { p.classList.remove('cur', 'dim'); });
+  }
+  window.__stOpen = stOpen;
+  window.__stStop = function () { try { stStop(); } catch (e) { } };
+  window.__stState = function () {
+    return { i: ST.i, seg: ST.seg, playing: ST.playing, done: ST.done, pausedAt: !!ST.pausedAt,
+      t: ST.snd ? ST.snd.currentTime : -1, dur: ST.snd ? ST.snd.duration : -1,
+      paused: ST.snd ? ST.snd.paused : null, src: ST.snd ? ST.snd.currentSrc : '' };
+  };
+  window.__stPlay = stPlay;
+
+  AudioBus.reg('story', {
+    stop: function () { stStop(); },
+    active: function () { try { return !!(ST.snd && !ST.snd.paused); } catch (e) { return false; } } });
 
   /* ---------------- تسميع بصوتك ---------------- */
   var vcS = 1, vcA = 1, vcRec = null, vcOn = false, vcExp = [], vcSt = [], vcLastOk = -1, vcTried = 0;
@@ -9140,7 +9328,7 @@ window.__D2=null;window.__DM2=null;</script>
   }
   setTimeout(function () { syncBar(currentScreen()); }, 1200);
   probeInstalled();
-  var APP_VERSION = 'v120';
+  var APP_VERSION = 'v121';
   (function () {
     var vb = document.getElementById('appVer');
     if (vb) vb.textContent = APP_VERSION;
@@ -9235,6 +9423,7 @@ window.__D2=null;window.__DM2=null;</script>
 <script src="stories.js"></script>
 <script src="tajweed.js"></script>
 <script src="hifz.js"></script>
+<script src="js/story-art.js"></script>
 
 <script>
 (function () {
