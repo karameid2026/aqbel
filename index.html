@@ -688,6 +688,34 @@ flex:0 1 auto;min-width:0;  display:flex;align-items:center;gap:5px;flex:0 0 aut
 .city-item.on{color:var(--gold-3);font-weight:700}
 .city-item svg{width:15px;height:15px;flex:0 0 auto}
 
+/* ---------------- v90: تحديد الموقع تلقائي ---------------- */
+.geo-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;
+  margin:2px 0 0;padding:0 14px;border:1px solid rgba(var(--glow),.5);border-radius:14px;cursor:pointer;
+  font-family:inherit;font-size:calc(13px * var(--fs));font-weight:700;color:var(--gold-3);
+  background:linear-gradient(180deg,rgba(var(--glow),.15),rgba(var(--glow),.05));
+  transition:transform .14s ease,box-shadow .18s ease}
+.geo-btn:active{transform:scale(.985)}
+.geo-btn[disabled]{opacity:.7}
+.geo-btn svg{flex:0 0 auto}
+.geo-btn .geo-sp{width:15px;height:15px;border-radius:50%;border:2px solid rgba(var(--glow),.3);
+  border-top-color:var(--gold-3);display:none;animation:geoSpin .8s linear infinite}
+.geo-btn.busy .geo-sp{display:block}
+.geo-btn.busy .geo-pin{display:none}
+@keyframes geoSpin{to{transform:rotate(360deg)}}
+.geo-card{display:none;margin:12px 0 0;padding:12px 13px;border-radius:14px;
+  border:1px solid rgba(var(--glow),.26);background:rgba(var(--glow),.07)}
+.geo-card.show{display:block}
+.geo-card .g-lbl{font-size:calc(10px * var(--fs));font-weight:600;color:var(--muted)}
+.geo-card .g-city{font-size:calc(14px * var(--fs));font-weight:700;color:var(--ink);margin-top:3px;line-height:1.7}
+.geo-card .g-coord{font-size:calc(11.5px * var(--fs));color:var(--body);margin-top:6px;font-variant-numeric:tabular-nums}
+.geo-card .g-coord b{color:var(--green-700);font-weight:700}
+.geo-card .g-time{font-size:calc(10px * var(--fs));color:var(--muted);margin-top:5px}
+.geo-card .g-flag{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:8px;
+  font-size:calc(9.5px * var(--fs));font-weight:600;color:var(--gold-3);
+  background:rgba(var(--glow),.12);border:1px solid rgba(var(--glow),.2)}
+.block p.geo-note{margin:10px 0 0;font-size:calc(10.5px * var(--fs));line-height:1.9;color:var(--muted);font-weight:500}
+
+
 .coord-row{display:flex;gap:9px;margin:6px 0}
 .coord-row label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:calc(10px * var(--fs));color:var(--muted);font-weight:600}
 .coord-row input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);
@@ -2458,6 +2486,11 @@ setTimeout(function () {
       </div>
       <div class="sr"><div class="sc" id="stripCd">--:--:--</div><div class="scp">متبقي على الأذان</div></div>
     </div>
+    <div class="block geo-quick">
+      <button class="row-item as-btn" type="button" id="geoTimesBtn">
+        <span>استخدم موقعي الحالي</span><span class="rt" id="geoTimesRt">تلقائي</span>
+      </button>
+    </div>
     <div class="block"><h3>مواقيت اليوم</h3><div id="timesList"></div></div>
     <div class="block ad-times"><button class="row-item as-btn" type="button" onclick="go('adhan')"><span>صوت الأذان وتجربته</span><span class="rt" id="adhanSummary">مش مفعّل</span></button></div>
     <button class="row-link" onclick="go('settings')">تغيير المدينة أو طريقة الحساب <svg width="14" height="14"><use href="#i-back"/></svg></button>
@@ -2468,6 +2501,18 @@ setTimeout(function () {
     <div class="page-head">
       <button class="icon-btn" onclick="go('more')" aria-label="رجوع"><svg width="17" height="17"><use href="#i-back"/></svg></button>
       <div><div class="page-title">الإعدادات</div><div class="page-sub">المدينة وطريقة الحساب</div></div>
+    </div>
+
+    <div class="block">
+      <h3>موقعك</h3>
+      <button class="geo-btn" type="button" id="geoBtn">
+        <svg class="geo-pin" width="18" height="18"><use href="#i-pin"/></svg>
+        <span class="geo-sp" aria-hidden="true"></span>
+        <span id="geoBtnTxt">حدد موقعي تلقائي</span>
+      </button>
+      <div class="geo-card" id="geoCard"></div>
+      <p class="geo-note" id="geoNote" hidden></p>
+      <p class="hint">دوس على الزرار، التطبيق ياخد موقعك من الموبايل ويظبط المواقيت على مكانك بالظبط. ولو مش مرتاح، اختار مدينتك من القايمة اللي تحت عادي.</p>
     </div>
 
     <div class="block">
@@ -3345,7 +3390,8 @@ window.__D2=null;window.__DM2=null;</script>
     marks: [],
     stats: {},
     readPages: {},
-    maxPage: 0
+    maxPage: 0,
+    geo: null
   };
 
   var S = (function () {
@@ -3375,7 +3421,8 @@ window.__D2=null;window.__DM2=null;</script>
             marks: o.marks || [],
             stats: o.stats || {},
             readPages: o.readPages || {},
-            maxPage: o.maxPage || 0
+            maxPage: o.maxPage || 0,
+            geo: (o.geo && typeof o.geo.lat === 'number' && typeof o.geo.lon === 'number') ? o.geo : null
           };
         }
       }
@@ -4622,8 +4669,9 @@ window.__D2=null;window.__DM2=null;</script>
     return '';
   }
   function curCityText() {
-    var cc = cityCc(S.city);
-    return 'المدينة الحالية: <b>' + S.city.ar + '</b>' + (cc && cc !== 'EG' ? ' — ' + ccName(cc) : '');
+    var cc = cityCc(S.city) || (S.geo && S.geo.cc) || '';
+    var showCc = cc && (cc !== 'EG' || !!S.geo);
+    return 'المدينة الحالية: <b>' + S.city.ar + '</b>' + (showCc ? ' — ' + ccName(cc) : '');
   }
   function fillCountrySelect() {
     var sel = document.getElementById('cityCountry');
@@ -4648,7 +4696,8 @@ window.__D2=null;window.__DM2=null;</script>
       if (q) {
         if (normAr(c.ar).indexOf(q) < 0 && normAr(c.gov || '').indexOf(q) < 0 && normAr(ccName(c2)).indexOf(q) < 0) return;
       } else if (c2 !== cc) return;
-      var on = (c.ar === S.city.ar && Math.abs(c.lat - S.city.lat) < 0.01 && Math.abs(c.lon - S.city.lon) < 0.01);
+      var on = (c.ar === S.city.ar && (c.cc || '') === (S.city.cc || '') && !!S.geo) ||
+        (c.ar === S.city.ar && Math.abs(c.lat - S.city.lat) < 0.01 && Math.abs(c.lon - S.city.lon) < 0.01);
       var sub = c.gov ? c.gov : (c2 !== cc ? ccName(c2) : '');
       html += '<button class="city-item' + (on ? ' on' : '') + '" data-city-idx="' + i + '">' +
         '<span>' + c.ar + (sub ? '<small>' + sub + '</small>' : '') + '</span>' +
@@ -4678,10 +4727,20 @@ window.__D2=null;window.__DM2=null;</script>
 
   function fillTz() {
     var sel = document.getElementById('inTz');
-    if (sel.options.length) return;
-    D.tzs.forEach(function (z) {
+    if (!sel) return;
+    if (!sel.options.length) {
+      D.tzs.forEach(function (z) {
+        var o = document.createElement('option');
+        o.value = z; o.textContent = z.replace(/_/g, ' ');
+        sel.appendChild(o);
+      });
+    }
+    /* المنطقة الزمنية اللي جاية من الجهاز ممكن تكون مش في القايمة */
+    [S.city.tz, deviceTz()].forEach(function (z) {
+      if (!z) return;
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === z) return;
       var o = document.createElement('option');
-      o.value = z; o.textContent = z.replace('_', ' ');
+      o.value = z; o.textContent = z.replace(/_/g, ' ');
       sel.appendChild(o);
     });
   }
@@ -4707,6 +4766,194 @@ window.__D2=null;window.__DM2=null;</script>
     applyIconStyle();
     watchIcons();
     renderPapers();
+    paintGeo();
+  }
+
+  /* ---------------- تحديد الموقع الجغرافي (v90) ----------------
+     الزرار بياخد الإحداثيات من المتصفح بعد إذن المستخدم، وبيحوّلها لاسم مدينة عربي
+     (BigDataCloud، ولو مش متاح Aladhan)، وبيختار أقرب مدينة من قايمة التطبيق.
+     المواقيت بتتحسب على إحداثيات الـGPS نفسها، والمنطقة الزمنية من الجهاز.
+     لو مفيش إذن أو مفيش نت: القايمة اليدوية زي ما هي، والاسم يبقى تقريبي. */
+  var GEO = { busy: false, maxKm: 45 };
+  var GEO_MSG = {
+    busy: 'بندوّر على موقعك…',
+    ok: 'تم تحديد موقعك — المواقيت على مكانك بالظبط',
+    approx: 'المواقيت على موقعك، والاسم تقريبي',
+    denied: 'مفيش مشكلة، تقدر تختار مدينتك من القايمة تحت.',
+    fail: 'معرفناش نجيب موقعك دلوقتي، تقدر تختار مدينتك من القايمة تحت.'
+  };
+
+  function deviceTz() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) return tz;
+    } catch (e) { }
+    return (S.city && S.city.tz) || 'Africa/Cairo';
+  }
+  function isArabicText(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+  function distKm(lat1, lon1, lat2, lon2) {
+    var R = 6371;
+    var dLat = (lat2 - lat1) * DEG, dLon = (lon2 - lon1) * DEG;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * DEG) * Math.cos(lat2 * DEG) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  function nearestCity(lat, lon) {
+    var best = null, bd = Infinity;
+    for (var i = 0; i < D.cities.length; i++) {
+      var c = D.cities[i];
+      if (typeof c.lat !== 'number' || typeof c.lon !== 'number') continue;
+      var d = distKm(lat, lon, c.lat, c.lon);
+      if (d < bd) { bd = d; best = c; }
+    }
+    return best ? { city: best, km: bd } : null;
+  }
+  function geoJson(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false, ctl = null;
+      if (typeof AbortController !== 'undefined') ctl = new AbortController();
+      var tm = setTimeout(function () {
+        done = true;
+        try { if (ctl) ctl.abort(); } catch (e) { }
+        reject(new Error('timeout'));
+      }, ms);
+      fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (done) return;
+        done = true; clearTimeout(tm); resolve(j);
+      })['catch'](function (e) {
+        if (done) return;
+        done = true; clearTimeout(tm); reject(e);
+      });
+    });
+  }
+  function reverseGeo(lat, lon) {
+    var bdc = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' +
+      lat + '&longitude=' + lon + '&localityLanguage=ar';
+    return geoJson(bdc, 7000).then(function (j) {
+      var name = String(j.city || '').trim() || String(j.locality || '').trim() ||
+        String(j.principalSubdivision || '').trim();
+      if (!name) throw new Error('empty');
+      return {
+        ar: name, cc: String(j.countryCode || '').trim().toUpperCase(),
+        country: String(j.countryName || '').trim()
+      };
+    })['catch'](function () {
+      var al = 'https://api.aladhan.com/v1/geocode?latitude=' + lat + '&longitude=' + lon;
+      return geoJson(al, 6000).then(function (j) {
+        var d = (j && j.data) || {};
+        var name = String(d.city || d.locality || d.region || '').trim();
+        if (!name) throw new Error('empty');
+        return {
+          ar: name, cc: String(d.countryCode || '').trim().toUpperCase(),
+          country: String(d.country || '').trim()
+        };
+      });
+    });
+  }
+  function geoStamp(iso) {
+    try {
+      return new Intl.DateTimeFormat('ar-EG',
+        { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  }
+  function fmtCoord(n) { return (n < 0 ? '-' : '') + Math.abs(n).toFixed(4); }
+
+  function paintGeo() {
+    var g = S.geo;
+    var t = document.getElementById('geoBtnTxt');
+    var rt = document.getElementById('geoTimesRt');
+    var card = document.getElementById('geoCard');
+    if (t) t.textContent = 'حدد موقعي تلقائي';
+    if (rt) rt.textContent = g ? 'موقعك' : 'تلقائي';
+    if (!card) return;
+    if (!g) { card.className = 'geo-card'; card.innerHTML = ''; return; }
+    var cc = g.cc || cityCc(S.city) || '';
+    var country = CC_NAME[cc] || g.country || '';
+    var when = geoStamp(g.at);
+    card.className = 'geo-card show';
+    card.innerHTML =
+      '<div class="g-city">' + (g.ar || S.city.ar) + (country ? '، ' + country : '') + '</div>' +
+      '<div class="g-coord">الإحداثيات: <b dir="ltr">' + fmtCoord(g.lat) + ', ' + fmtCoord(g.lon) + '</b></div>' +
+      (when ? '<div class="g-time">آخر تحديث: ' + when + '</div>' : '') +
+      (g.approx ? '<span class="g-flag">الاسم تقريبي — المواقيت على إحداثياتك</span>' : '');
+  }
+  function geoNote(msg) {
+    var el = document.getElementById('geoNote');
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.textContent = ''; el.hidden = true; }
+  }
+
+  function geoApply(lat, lon, acc) {
+    var tz = deviceTz();
+    var near = nearestCity(lat, lon);
+    var useNear = !!(near && near.km <= GEO.maxKm);
+    return reverseGeo(lat, lon)['catch'](function () { return null; }).then(function (g) {
+      var arabic = !!(g && isArabicText(g.ar));
+      var cc = (useNear ? (near.city.cc || '') : ((g && g.cc) || (near && near.city.cc))) || S.city.cc || '';
+      var name = (useNear ? near.city.ar : '') || (arabic ? g.ar : '') ||
+        (near && near.city.ar) || 'موقعي';
+      var approx = !(g && arabic);
+      S.city = { ar: name, lat: lat, lon: lon, tz: tz, cc: cc };
+      /* طريقة الحساب بتتبع البلد زي باقي التطبيق؛ ولو البلد مش متسجل بنستعمل رابطة العالم الإسلامي */
+      var mm = CC_METHOD[cc] || 'mwl';
+      if (mm && hasMethod(mm)) S.method = mm;
+      S.geo = {
+        lat: lat, lon: lon, ar: name, cc: cc, country: (g && g.country) || '', tz: tz,
+        at: new Date().toISOString(), approx: approx, acc: Math.round(acc || 0),
+        near: near ? near.city.ar : '', km: near ? Math.round(near.km) : null
+      };
+      save();
+      loadDay(true);
+      var iLat = document.getElementById('inLat'), iLon = document.getElementById('inLon');
+      if (iLat) iLat.value = fmtCoord(lat);
+      if (iLon) iLon.value = fmtCoord(lon);
+      fillTz();
+      var tzSel = document.getElementById('inTz');
+      if (tzSel) tzSel.value = tz;
+      var cSel = fillCountrySelect();
+      if (cSel && cc) cSel.value = cc;
+      renderCities();
+      renderMethods();
+      renderHome();
+      var ccEl = document.getElementById('curCity');
+      if (ccEl) ccEl.innerHTML = curCityText();
+      paintGeo();
+      geoNote('');
+      toast(approx ? GEO_MSG.approx : GEO_MSG.ok);
+    });
+  }
+
+  function geoStart() {
+    if (GEO.busy) return;
+    var btn = document.getElementById('geoBtn'), btn2 = document.getElementById('geoTimesBtn');
+    var t = document.getElementById('geoBtnTxt');
+    if (!navigator.geolocation) { geoNote(GEO_MSG.fail); toast(GEO_MSG.fail); return; }
+    GEO.busy = true;
+    if (btn) { btn.classList.add('busy'); btn.disabled = true; }
+    if (btn2) btn2.disabled = true;
+    if (t) t.textContent = GEO_MSG.busy;
+    geoNote('');
+    function finish() {
+      GEO.busy = false;
+      if (btn) { btn.classList.remove('busy'); btn.disabled = false; }
+      if (btn2) btn2.disabled = false;
+      paintGeo();
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var c = pos.coords || {};
+      geoApply(c.latitude, c.longitude, c.accuracy)['catch'](function () {
+        toast(GEO_MSG.fail);
+      }).then(finish, finish);
+    }, function (err) {
+      finish();
+      var msg = (err && err.code === 1) ? GEO_MSG.denied : GEO_MSG.fail;
+      geoNote(msg);
+      toast(msg);
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
   }
 
   /* ---------------- sources ---------------- */
@@ -4724,7 +4971,8 @@ window.__D2=null;window.__DM2=null;</script>
       ['إذاعة القرآن الكريم من القاهرة', 'البث المباشر بيتبعت من استضافة RadioJar، والتطبيق بيوصّل عليه مباشرة. البث مش ملف عندنا، ومحتاج إنترنت.', 'https://stream.radiojar.com/8s5u5tpdtwzuv'],
       ['حجم الملف', 'كل النصوص (القرآن والأذكار والتفسير) محفوظة جوه الملف مضغوطة، وبتتفك على الجهاز لحظة الفتح. مفيش أي حاجة بتتحمّل من الإنترنت غير الصوت.', ''],
       ['مواقيت الصلاة', 'حساب فلكي على الجهاز: زوايا الفجر والعشاء حسب طريقة الحساب المختارة، والعصر حسب المذهب المختار، والتوقيت الزمني للمدينة المختارة بما فيه التوقيت الصيفي.', ''],
-      ['المدن والإحداثيات', 'قاعدة GeoNames (cities15000) للإحداثيات والمناطق الزمنية.', 'https://geonames.org'],
+      ['تحديد الموقع تلقائي', 'لو دُست «حدد موقعي تلقائي»، التطبيق بياخد إحداثياتك من المتصفح بعد موافقتك، وبيبعتها لخدمة أسماء المدن (BigDataCloud، ولو مش متاحة بيجرّب Aladhan) عشان تتحوّل لاسم مدينة عربي. لو مفيش إنترنت بيكتب أقرب مدينة من قايمة التطبيق والاسم يبقى تقريبي. آخر موقع محفوظ على جهازك، والمواقيت بتتحسب على إحداثياتك.', 'https://www.bigdatacloud.com'],
+    ['المدن والإحداثيات', 'قاعدة GeoNames (cities15000) للإحداثيات والمناطق الزمنية.', 'https://geonames.org'],
       ['الخطوط', 'Amiri و IBM Plex Sans Arabic، مرخّصة بترخيص SIL Open Font License، ومدمجة جوه التطبيق.', 'https://fonts.google.com']
     ];
     var html = '';
@@ -6629,11 +6877,12 @@ window.__D2=null;window.__DM2=null;</script>
         var picked = D.cities[+city.getAttribute('data-city-idx')];
         if (picked) {
           S.city = { ar: picked.ar, lat: picked.lat, lon: picked.lon, tz: picked.tz, cc: picked.cc || '' };
+          S.geo = null;
           /* طريقة الحساب بتتبع البلد */
           var mm = CC_METHOD[S.city.cc];
           if (mm && hasMethod(mm)) S.method = mm;
         }
-        save(); loadDay(true); renderCities(); renderMethods(); renderHome();
+        save(); loadDay(true); renderCities(); renderMethods(); renderHome(); paintGeo(); geoNote('');
         var cc2 = document.getElementById('curCity');
         if (cc2) cc2.innerHTML = curCityText();
         toast('المدينة: ' + S.city.ar);
@@ -6677,6 +6926,11 @@ window.__D2=null;window.__DM2=null;</script>
     var search = document.getElementById('surahSearch');
     search.addEventListener('input', renderSurahList);
     document.getElementById('citySearch').addEventListener('input', renderCities);
+    var gBtn = document.getElementById('geoBtn');
+    if (gBtn) gBtn.addEventListener('click', geoStart);
+    var gBtn2 = document.getElementById('geoTimesBtn');
+    if (gBtn2) gBtn2.addEventListener('click', geoStart);
+
     var ccSel = document.getElementById('cityCountry');
     if (ccSel) ccSel.addEventListener('change', function () {
       var si = document.getElementById('citySearch');
@@ -6692,7 +6946,10 @@ window.__D2=null;window.__DM2=null;</script>
         toast('الإحداثيات مش صحيحة'); return;
       }
       S.city = { ar: 'إحداثيات مخصصة', lat: lat, lon: lon, tz: tz, cc: '' };
-      save(); loadDay(true); renderHome(); renderCities();
+      S.geo = null;
+      save(); loadDay(true); renderHome(); renderCities(); paintGeo(); geoNote('');
+      var ccM = document.getElementById('curCity');
+      if (ccM) ccM.innerHTML = curCityText();
       toast('تم استخدام الإحداثيات: ' + lat.toFixed(2) + ' ، ' + lon.toFixed(2));
     });
 
