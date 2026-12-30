@@ -4780,7 +4780,7 @@ window.__D2=null;window.__DM2=null;</script>
     busy: 'بندوّر على موقعك…',
     ok: 'تم تحديد موقعك — المواقيت على مكانك بالظبط',
     approx: 'المواقيت على موقعك، والاسم تقريبي',
-    denied: 'مفيش مشكلة، تقدر تختار مدينتك من القايمة تحت.',
+    denied: 'مفيش إذن للموقع. من إعدادات الموبايل فعّل «الموقع» للتطبيق، أو اختار مدينتك من القايمة تحت.',
     fail: 'معرفناش نجيب موقعك دلوقتي، تقدر تختار مدينتك من القايمة تحت.'
   };
 
@@ -4865,6 +4865,27 @@ window.__D2=null;window.__DM2=null;</script>
     } catch (e) { return ''; }
   }
   function fmtCoord(n) { return (n < 0 ? '-' : '') + Math.abs(n).toFixed(4); }
+
+  /* ---- جسر تطبيق الأندرويد: التطبيق بيبعت الإحداثيات جاهزة من الموبايل ---- */
+  window.aqbelSetLocation = function (lat, lon) {
+    lat = parseFloat(lat); lon = parseFloat(lon);
+    if (!isFinite(lat) || !isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return false;
+    GEO.busy = false;
+    try {
+      var b = document.getElementById('geoBtn');
+      if (b) { b.disabled = false; b.classList.remove('busy'); }
+      var b2 = document.getElementById('geoTimesBtn');
+      if (b2) b2.disabled = false;
+    } catch (e) { }
+    geoNote('');
+    geoApply(lat, lon, 0, {}).then(function () {
+      geoWatchStart();
+      toast(GEO_MSG.ok);
+    }, function () {
+      toast(GEO_MSG.fail);
+    });
+    return true;
+  };
 
   function paintGeo() {
     var g = S.geo;
@@ -4962,19 +4983,25 @@ window.__D2=null;window.__DM2=null;</script>
       if (btn2) btn2.disabled = false;
       paintGeo();
     }
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      var c = pos.coords || {};
-      geoApply(c.latitude, c.longitude, c.accuracy).then(function () {
-        geoWatchStart();
-      }, function () {
-        toast(GEO_MSG.fail);
-      }).then(finish, finish);
-    }, function (err) {
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var c = pos.coords || {};
+        geoApply(c.latitude, c.longitude, c.accuracy).then(function () {
+          geoWatchStart();
+        }, function () {
+          toast(GEO_MSG.fail);
+        }).then(finish, finish);
+      }, function (err) {
+        finish();
+        var msg = (err && err.code === 1) ? GEO_MSG.denied : GEO_MSG.fail;
+        geoNote(msg);
+        toast(msg);
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+    } catch (e) {
       finish();
-      var msg = (err && err.code === 1) ? GEO_MSG.denied : GEO_MSG.fail;
-      geoNote(msg);
-      toast(msg);
-    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+      geoNote(GEO_MSG.fail);
+      toast(GEO_MSG.fail);
+    }
   }
 
 
